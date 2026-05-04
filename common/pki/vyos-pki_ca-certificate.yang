@@ -1,0 +1,38 @@
+module vyos-pki_ca-certificate {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pki/ca-certificate";
+
+  prefix "mc-pki_ca-certificate";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pki/ca-certificate.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ca-certificate {
+    leaf ca-certificate {
+      description
+        "
+        Certificate Authority in PKI configuration
+        pki ca
+        txt
+        Name of CA in PKI configuration
+        ";
+
+      type string;
+    }
+  }
+}

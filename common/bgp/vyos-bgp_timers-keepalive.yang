@@ -1,0 +1,40 @@
+module vyos-bgp_timers-keepalive {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/timers-keepalive";
+
+  prefix "mc-bgp_timers-keepalive";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/timers-keepalive.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timers-keepalive {
+    leaf keepalive {
+      description
+        "
+        BGP keepalive interval for this neighbor
+        u32:1-65535
+        Keepalive interval in seconds
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

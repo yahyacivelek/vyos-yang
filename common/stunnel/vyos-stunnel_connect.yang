@@ -1,0 +1,33 @@
+module vyos-stunnel_connect {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/stunnel/connect";
+
+  prefix "mc-stunnel_connect";
+
+  import vyos-port-number { prefix mc-port-number; }
+  import vyos-stunnel_address { prefix mc-stunnel_address; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    stunnel/connect.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping connect {
+    uses mc-stunnel_address:address;
+
+    uses mc-port-number:port-number;
+
+  }
+}

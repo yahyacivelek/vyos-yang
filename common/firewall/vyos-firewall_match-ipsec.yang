@@ -1,0 +1,55 @@
+module vyos-firewall_match-ipsec {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/match-ipsec";
+
+  prefix "mc-firewall_match-ipsec";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/match-ipsec.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping match-ipsec {
+    container match-ipsec-in {
+      description
+        "
+        Inbound traffic that was IPsec encapsulated
+        ";
+
+    }
+    container match-none-in {
+      description
+        "
+        Inbound traffic that was not IPsec encapsulated
+        ";
+
+    }
+    container match-ipsec-out {
+      description
+        "
+        Outbound traffic to be IPsec encapsulated
+        ";
+
+    }
+    container match-none-out {
+      description
+        "
+        Outbound traffic that will not be IPsec encapsulated
+        ";
+
+    }
+  }
+}

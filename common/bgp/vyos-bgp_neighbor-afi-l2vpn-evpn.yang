@@ -1,0 +1,97 @@
+module vyos-bgp_neighbor-afi-l2vpn-evpn {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-afi-l2vpn-evpn";
+
+  prefix "mc-bgp_neighbor-afi-l2vpn-evpn";
+
+  import vyos-bgp_afi-soft-reconfiguration { prefix mc-bgp_afi-soft-reconfiguration; }
+  import vyos-bgp_afi-route-server-client { prefix mc-bgp_afi-route-server-client; }
+  import vyos-bgp_afi-route-reflector-client { prefix mc-bgp_afi-route-reflector-client; }
+  import vyos-bgp_afi-route-map { prefix mc-bgp_afi-route-map; }
+  import vyos-bgp_afi-nexthop-self { prefix mc-bgp_afi-nexthop-self; }
+  import vyos-bgp_afi-attribute-unchanged { prefix mc-bgp_afi-attribute-unchanged; }
+  import vyos-bgp_afi-allowas-in { prefix mc-bgp_afi-allowas-in; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-afi-l2vpn-evpn.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-afi-l2vpn-evpn {
+    container allowas-in {
+      description
+        "
+        Accept route that contains the local-as in the as-path
+        ";
+
+      uses mc-bgp_afi-allowas-in:afi-allowas-in;
+
+    }
+    container attribute-unchanged {
+      description
+        "
+        BGP attributes are sent unchanged
+        ";
+
+      uses mc-bgp_afi-attribute-unchanged:afi-attribute-unchanged;
+
+    }
+    container nexthop-self {
+      description
+        "
+        Disable the next hop calculation for this peer
+        ";
+
+      uses mc-bgp_afi-nexthop-self:afi-nexthop-self;
+
+    }
+    container route-map {
+      description
+        "
+        Route-map to filter route updates to/from this peer
+        ";
+
+      uses mc-bgp_afi-route-map:afi-route-map;
+
+    }
+    container route-reflector-client {
+      description
+        "
+        Peer is a route reflector client
+        ";
+
+      uses mc-bgp_afi-route-reflector-client:afi-route-reflector-client;
+
+    }
+    container route-server-client {
+      description
+        "
+        Peer is a route server client
+        ";
+
+      uses mc-bgp_afi-route-server-client:afi-route-server-client;
+
+    }
+    container soft-reconfiguration {
+      description
+        "
+        Soft reconfiguration for peer
+        ";
+
+      uses mc-bgp_afi-soft-reconfiguration:afi-soft-reconfiguration;
+
+    }
+  }
+}

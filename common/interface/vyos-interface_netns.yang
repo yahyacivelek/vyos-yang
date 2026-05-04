@@ -1,0 +1,38 @@
+module vyos-interface_netns {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/netns";
+
+  prefix "mc-interface_netns";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/netns.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping netns {
+    leaf netns {
+      description
+        "
+        Network namespace name
+        txt
+        Network namespace name
+        netns name
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+module vyos-bgp_neighbor-capability {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-capability";
+
+  prefix "mc-bgp_neighbor-capability";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-capability.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-capability {
+    container dynamic {
+      description
+        "
+        Advertise dynamic capability to this neighbor
+        ";
+
+    }
+    container extended-nexthop {
+      description
+        "
+        Advertise extended-nexthop capability to this neighbor
+        ";
+
+    }
+    container software-version {
+      description
+        "
+        Advertise Software Version capability to the peer
+        ";
+
+    }
+  }
+}

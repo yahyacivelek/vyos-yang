@@ -1,0 +1,40 @@
+module vyos-firewall_eq {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/eq";
+
+  prefix "mc-firewall_eq";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/eq.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping eq {
+    leaf eq {
+      description
+        "
+        Match on equal value
+        u32:0-255
+        Equal to value
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+  }
+}

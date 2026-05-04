@@ -1,0 +1,78 @@
+module vyos-merged_source-destination-group-ipv6_and_source-destination-dynamic-group-ipv6_and_source-destination-remote-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/source-destination-group-ipv6_and_source-destination-dynamic-group-ipv6_and_source-destination-remote-group";
+
+  prefix "mc-merged_source-destination-group-ipv6_and_source-destination-dynamic-group-ipv6_and_source-destination-remote-group";
+
+  import vyos-firewall_port-group { prefix mc-firewall_port-group; }
+  import vyos-firewall_mac-group { prefix mc-firewall_mac-group; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/source-destination-group-ipv6_and_source-destination-dynamic-group-ipv6_and_source-destination-remote-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-destination-group-ipv6_and_source-destination-dynamic-group-ipv6_and_source-destination-remote-group {
+    leaf address-group {
+      description
+        "
+        Group of addresses
+        firewall group ipv6-address-group
+        ";
+
+      type string;
+    }
+    leaf network-group {
+      description
+        "
+        Group of networks
+        firewall group ipv6-network-group
+        ";
+
+      type string;
+    }
+    uses mc-firewall_mac-group:mac-group;
+
+    leaf domain-group {
+      description
+        "
+        Group of domains
+        firewall group domain-group
+        ";
+
+      type string;
+    }
+    uses mc-firewall_port-group:port-group;
+
+    leaf dynamic-address-group {
+      description
+        "
+        Group of dynamic ipv6 addresses
+        firewall group dynamic-group ipv6-address-group
+        ";
+
+      type string;
+    }
+    leaf remote-group {
+      description
+        "
+        Group of remote addresses
+        firewall group remote-group
+        ";
+
+      type string;
+    }
+  }
+}

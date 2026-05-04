@@ -1,0 +1,39 @@
+module vyos-ssh-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ssh-group";
+
+  prefix "mc-ssh-group";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ssh-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ssh-group {
+    leaf-list group {
+      description
+        "
+        Allow members of a group to login
+        illegal characters or more than 32 characters
+        ";
+
+      type string {
+        pattern '[a-z_][a-z0-9_-]{1,31}[$]?';
+      }
+
+    }
+  }
+}

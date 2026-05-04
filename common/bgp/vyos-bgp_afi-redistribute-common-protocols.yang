@@ -1,0 +1,33 @@
+module vyos-bgp_afi-redistribute-common-protocols {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-redistribute-common-protocols";
+
+  prefix "mc-bgp_afi-redistribute-common-protocols";
+
+  import vyos-route-map { prefix mc-route-map; }
+  import vyos-bgp_afi-redistribute-metric-route-map { prefix mc-bgp_afi-redistribute-metric-route-map; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-redistribute-common-protocols.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-redistribute-common-protocols {
+    uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+    uses mc-route-map:route-map;
+
+  }
+}

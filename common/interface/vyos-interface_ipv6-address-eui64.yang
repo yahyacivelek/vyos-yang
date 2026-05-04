@@ -1,0 +1,38 @@
+module vyos-interface_ipv6-address-eui64 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv6-address-eui64";
+
+  prefix "mc-interface_ipv6-address-eui64";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv6-address-eui64.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv6-address-eui64 {
+    leaf-list eui64 {
+      description
+        "
+        Prefix for IPv6 address with MAC-based EUI-64
+        <h:h:h:h:h:h:h:h/64>
+        IPv6 /64 network
+        EUI64 prefix length must be 64
+        ";
+
+      type string;
+    }
+  }
+}

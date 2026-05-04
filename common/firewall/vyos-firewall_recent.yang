@@ -1,0 +1,58 @@
+module vyos-firewall_recent {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/recent";
+
+  prefix "mc-firewall_recent";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/recent.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping recent {
+    leaf count {
+      description
+        "
+        Source addresses seen more than N times
+        u32:1-255
+        Source addresses seen more than N times
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+    leaf time {
+      description
+        "
+        Source addresses seen in the last second/minute/hour
+        second minute hour
+        second
+        Source addresses seen COUNT times in the last second
+        minute
+        Source addresses seen COUNT times in the last minute
+        hour
+        Source addresses seen COUNT times in the last hour
+        ";
+
+      type string {
+        pattern '(second|minute|hour)';
+      }
+
+    }
+  }
+}

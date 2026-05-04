@@ -1,0 +1,38 @@
+module vyos-source-address-ipv4 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/source-address-ipv4";
+
+  prefix "mc-source-address-ipv4";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    source-address-ipv4.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-address-ipv4 {
+    leaf source-address {
+      description
+        "
+        IPv4 address used to initiate connection
+        ${vyos_completion_dir}/list_local_ips.sh --ipv4
+        ipv4
+        IPv4 source address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

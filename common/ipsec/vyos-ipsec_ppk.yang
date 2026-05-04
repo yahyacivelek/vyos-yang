@@ -1,0 +1,44 @@
+module vyos-ipsec_ppk {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/ppk";
+
+  prefix "mc-ipsec_ppk";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/ppk.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ppk {
+    leaf id {
+      description
+        "
+        Post-quantum preshared key for this connection
+        txt
+        ID used for PPK
+        ";
+
+      type string;
+    }
+    container required {
+      description
+        "
+        Require a valid PPK for connection to establish
+        ";
+
+    }
+  }
+}

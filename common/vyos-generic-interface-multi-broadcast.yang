@@ -1,0 +1,43 @@
+module vyos-generic-interface-multi-broadcast {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/generic-interface-multi-broadcast";
+
+  prefix "mc-generic-interface-multi-broadcast";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    generic-interface-multi-broadcast.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping generic-interface-multi-broadcast {
+    leaf-list interface {
+      description
+        "
+        Interface
+        ${vyos_completion_dir}/list_interfaces --broadcast
+        txt
+        Interface name
+        include start from constraint/interface-name.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '(bond|br|dum|en|ersp|eth|gnv|ifb|ipoe|lan|l2tp|l2tpeth|macsec|peth|ppp|pppoe|pptp|sstp|sstpc|tun|veth|vpptap|vpptun|vti|vtun|vxlan|wg|wlan|wwan)[0-9]+(.\d+)?|pod-[-_a-zA-Z0-9]{1,11}|lo';
+      }
+
+    }
+  }
+}

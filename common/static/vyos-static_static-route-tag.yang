@@ -1,0 +1,40 @@
+module vyos-static_static-route-tag {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/static/static-route-tag";
+
+  prefix "mc-static_static-route-tag";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    static/static-route-tag.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping static-route-tag {
+    leaf tag {
+      description
+        "
+        Tag value for this route
+        u32:1-4294967295
+        Tag value for this route
+        ";
+
+      type uint32 {
+        range "1..4294967295";
+      }
+
+    }
+  }
+}

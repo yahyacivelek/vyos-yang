@@ -1,0 +1,45 @@
+module vyos-accel-ppp_thread-count {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/thread-count";
+
+  prefix "mc-accel-ppp_thread-count";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/thread-count.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping thread-count {
+    leaf thread-count {
+      description
+        "
+        Number of working threads
+        all half
+        all
+        Use all available CPU cores
+        half
+        Use half of available CPU cores
+        u32:1-512
+        Thread count
+        ";
+
+      type string {
+        pattern '(all|half)';
+      }
+
+    }
+  }
+}

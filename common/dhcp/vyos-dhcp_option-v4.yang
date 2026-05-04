@@ -1,0 +1,284 @@
+module vyos-dhcp_option-v4 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/option-v4";
+
+  prefix "mc-dhcp_option-v4";
+
+  import vyos-name-server-ipv4 { prefix mc-name-server-ipv4; }
+  import vyos-dhcp_ntp-server { prefix mc-dhcp_ntp-server; }
+  import vyos-dhcp_domain-search { prefix mc-dhcp_domain-search; }
+  import vyos-dhcp_domain-name { prefix mc-dhcp_domain-name; }
+  import vyos-dhcp_captive-portal { prefix mc-dhcp_captive-portal; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/option-v4.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping option-v4 {
+    uses mc-dhcp_captive-portal:captive-portal;
+
+    uses mc-dhcp_domain-name:domain-name;
+
+    uses mc-dhcp_domain-search:domain-search;
+
+    uses mc-dhcp_ntp-server:ntp-server;
+
+    uses mc-name-server-ipv4:name-server-ipv4;
+
+    leaf bootfile-name {
+      description
+        "
+        Bootstrap file name
+        ";
+
+      type string {
+        pattern '[\p{IsBasicLatin}]{1,253}';
+      }
+
+    }
+    leaf bootfile-server {
+      description
+        "
+        Server from which the initial boot file is to be loaded
+        ipv4
+        Bootfile server IPv4 address
+        hostname
+        Bootfile server FQDN
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf bootfile-size {
+      description
+        "
+        Bootstrap file size
+        u32:1-16
+        Bootstrap file size in 512 byte blocks
+        ";
+
+      type uint32 {
+        range "1..16";
+      }
+
+    }
+    leaf client-prefix-length {
+      description
+        "
+        Specifies the clients subnet mask as per RFC 950. If unset, subnet declaration is used.
+        u32:0-32
+        DHCP client prefix length must be 0 to 32
+        DHCP client prefix length must be 0 to 32
+        ";
+
+      type uint32 {
+        range "0..32";
+      }
+
+    }
+    leaf capwap-controller {
+      description
+        "
+        IP address of CAPWAP access controller (Option 138)
+        ipv4
+        CAPWAP AC controller
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf default-router {
+      description
+        "
+        IP address of default router
+        ipv4
+        Default router IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf interface-mtu {
+      description
+        "
+        Interface MTU
+        u16:576-9000
+        Client interface MTU
+        ";
+
+      type uint32 {
+        range "576..9000";
+      }
+
+    }
+    container ip-forwarding {
+      description
+        "
+        Enable IP forwarding on client
+        ";
+
+    }
+    leaf ipv6-only-preferred {
+      description
+        "
+        Disable IPv4 on IPv6 only hosts (RFC 8925)
+        u32
+        Seconds
+        Seconds must be between 0 and 4294967295 (49 days)
+        ";
+
+      type uint32;
+    }
+    leaf-list pop-server {
+      description
+        "
+        IP address of POP3 server
+        ipv4
+        POP3 server IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf server-identifier {
+      description
+        "
+        Address for DHCP server identifier
+        ipv4
+        DHCP server identifier IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf-list smtp-server {
+      description
+        "
+        IP address of SMTP server
+        ipv4
+        SMTP server IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    list static-route {
+      description
+        "
+        Classless static route destination subnet
+        ipv4net
+        IPv4 address and prefix length
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf next-hop {
+        description
+          "
+          IP address of router to be used to reach the destination subnet
+          ipv4
+          IPv4 address of router
+          ";
+
+        type oc-inet:ipv4-address;
+      }
+    }
+    leaf tftp-server-name {
+      description
+        "
+        TFTP server name
+        ipv4
+        TFTP server IPv4 address
+        hostname
+        TFTP server FQDN
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf time-offset {
+      description
+        "
+        Client subnet offset in seconds from Coordinated Universal Time (UTC)
+        [-]N
+        Time offset (number, may be negative)
+        Invalid time offset value
+        ";
+
+      type string {
+        pattern '-?[0-9]+';
+      }
+
+    }
+    leaf-list time-server {
+      description
+        "
+        IP address of time server
+        ipv4
+        Time server IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf time-zone {
+      description
+        "
+        Time zone to send to clients. Uses RFC4833 options 100 and 101
+        timedatectl list-timezones
+        ";
+
+      type string;
+    }
+    container vendor-option {
+      description
+        "
+        Vendor Specific Options
+        ";
+
+      container ubiquiti {
+        description
+          "
+          Ubiquiti specific parameters
+          ";
+
+        leaf unifi-controller {
+          description
+            "
+            Address of UniFi controller
+            ipv4
+            IP address of UniFi controller
+            ";
+
+          type oc-inet:ipv4-address;
+        }
+      }
+    }
+    leaf-list wins-server {
+      description
+        "
+        IP address for Windows Internet Name Service (WINS) server
+        ipv4
+        WINS server IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+    leaf wpad-url {
+      description
+        "
+        Web Proxy Autodiscovery (WPAD) URL
+        ";
+
+      type string;
+    }
+  }
+}

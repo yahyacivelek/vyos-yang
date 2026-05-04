@@ -1,0 +1,39 @@
+module vyos-interface_tunnel-remote {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/tunnel-remote";
+
+  prefix "mc-interface_tunnel-remote";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/tunnel-remote.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tunnel-remote {
+    leaf remote {
+      description
+        "
+        Tunnel remote address
+        ipv4
+        Tunnel remote IPv4 address
+        ipv6
+        Tunnel remote IPv6 address
+        ";
+
+      type oc-inet:ip-address;
+    }
+  }
+}

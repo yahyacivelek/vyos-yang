@@ -1,0 +1,64 @@
+module vyos-bgp_route-target-both {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/route-target-both";
+
+  prefix "mc-bgp_route-target-both";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/route-target-both.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping route-target-both {
+    container vpn {
+      description
+        "
+        Between current address-family and VPN
+        ";
+
+      leaf both {
+        description
+          "
+          Route Target both import and export
+          txt
+          Space separated route target list (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+          ";
+
+        type string;
+      }
+      leaf import {
+        description
+          "
+          Route Target import
+          txt
+          Space separated route target list (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+          ";
+
+        type string;
+      }
+      leaf export {
+        description
+          "
+          Route Target export
+          txt
+          Space separated route target list (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+          ";
+
+        type string;
+      }
+    }
+  }
+}

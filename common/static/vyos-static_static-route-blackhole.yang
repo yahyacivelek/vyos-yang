@@ -1,0 +1,33 @@
+module vyos-static_static-route-blackhole {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/static/static-route-blackhole";
+
+  prefix "mc-static_static-route-blackhole";
+
+  import vyos-static_static-route-tag { prefix mc-static_static-route-tag; }
+  import vyos-static_static-route-distance { prefix mc-static_static-route-distance; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    static/static-route-blackhole.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping static-route-blackhole {
+    uses mc-static_static-route-distance:static-route-distance;
+
+    uses mc-static_static-route-tag:static-route-tag;
+
+  }
+}

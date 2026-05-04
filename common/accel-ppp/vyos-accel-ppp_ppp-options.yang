@@ -1,0 +1,124 @@
+module vyos-accel-ppp_ppp-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/ppp-options";
+
+  prefix "mc-accel-ppp_ppp-options";
+
+  import vyos-accel-ppp_ppp-options-ipv6-interface-id { prefix mc-accel-ppp_ppp-options-ipv6-interface-id; }
+  import vyos-accel-ppp_ppp-options-ipv6 { prefix mc-accel-ppp_ppp-options-ipv6; }
+  import vyos-accel-ppp_ppp-interface-cache { prefix mc-accel-ppp_ppp-interface-cache; }
+  import vyos-accel-ppp_lcp-echo-timeout { prefix mc-accel-ppp_lcp-echo-timeout; }
+  import vyos-accel-ppp_lcp-echo-interval-failure { prefix mc-accel-ppp_lcp-echo-interval-failure; }
+  import vyos-accel-ppp_ppp-mppe { prefix mc-accel-ppp_ppp-mppe; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/ppp-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ppp-options {
+    leaf min-mtu {
+      description
+        "
+        Minimum acceptable MTU (68-65535)
+        ";
+
+      type string;
+    }
+    leaf mru {
+      description
+        "
+        Preferred MRU (68-65535)
+        ";
+
+      type string;
+    }
+    container disable-ccp {
+      description
+        "
+        Disable Compression Control Protocol (CCP)
+        ";
+
+    }
+    uses mc-accel-ppp_ppp-mppe:ppp-mppe;
+
+    uses mc-accel-ppp_lcp-echo-interval-failure:lcp-echo-interval-failure;
+
+    leaf lcp-echo-failure {
+      description
+        "
+        Maximum number of Echo-Requests may be sent without valid reply
+        ";
+
+      type string;
+    }
+    uses mc-accel-ppp_lcp-echo-timeout:lcp-echo-timeout;
+
+    uses mc-accel-ppp_ppp-interface-cache:ppp-interface-cache;
+
+    leaf ipv4 {
+      description
+        "
+        IPv4 (IPCP) negotiation algorithm
+        invalid value
+        deny
+        Do not negotiate IPv4
+        allow
+        Negotiate IPv4 only if client requests
+        prefer
+        Ask client for IPv4 negotiation, do not fail if it rejects
+        require
+        Require IPv4 negotiation
+        deny allow prefer require
+        ";
+
+      type string {
+        pattern '(deny|allow|prefer|require)';
+      }
+
+    }
+    uses mc-accel-ppp_ppp-options-ipv6:ppp-options-ipv6;
+
+    uses mc-accel-ppp_ppp-options-ipv6-interface-id:ppp-options-ipv6-interface-id;
+
+    leaf ipv6-peer-interface-id {
+      description
+        "
+        Peer interface identifier for IPv6
+        random calling-sid ipv4-addr
+        x:x:x:x
+        Interface identifier for IPv6
+        random
+        Use a random interface identifier for IPv6
+        ipv4-addr
+        Calculate interface identifier from IPv4 address, for example 192:168:0:1
+        calling-sid
+        Calculate interface identifier from calling-station-id
+        ";
+
+      type string {
+        pattern '(random|calling-sid|ipv4-addr|((\d+){1,4}:){3}(\d+){1,4})';
+      }
+
+    }
+    container ipv6-accept-peer-interface-id {
+      description
+        "
+        Accept peer interface identifier
+        ";
+
+    }
+  }
+}

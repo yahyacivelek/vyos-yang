@@ -1,0 +1,45 @@
+module vyos-merged_neighbor-graceful-restart_and_neighbor-graceful-restart {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/neighbor-graceful-restart_and_neighbor-graceful-restart";
+
+  prefix "mc-merged_neighbor-graceful-restart_and_neighbor-graceful-restart";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/neighbor-graceful-restart_and_neighbor-graceful-restart.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-graceful-restart_and_neighbor-graceful-restart {
+    leaf graceful-restart {
+      description
+        "
+        BGP graceful restart functionality
+        enable disable restart-helper
+        enable
+        Enable BGP graceful restart at peer level
+        disable
+        Disable BGP graceful restart at peer level
+        restart-helper
+        Enable BGP graceful restart helper only functionality
+        ";
+
+      type string {
+        pattern '(enable|disable|restart-helper)';
+      }
+
+    }
+  }
+}

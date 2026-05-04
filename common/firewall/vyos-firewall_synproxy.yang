@@ -1,0 +1,60 @@
+module vyos-firewall_synproxy {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/synproxy";
+
+  prefix "mc-firewall_synproxy";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/synproxy.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping synproxy {
+    container tcp {
+      description
+        "
+        TCP synproxy options
+        ";
+
+      leaf mss {
+        description
+          "
+          TCP Maximum segment size
+          u32:501-65535
+          Maximum segment size for synproxy connections
+          ";
+
+        type uint32 {
+          range "501..65535";
+        }
+
+      }
+      leaf window-scale {
+        description
+          "
+          TCP window scale for synproxy connections
+          u32:1-14
+          TCP window scale
+          ";
+
+        type uint32 {
+          range "1..14";
+        }
+
+      }
+    }
+  }
+}

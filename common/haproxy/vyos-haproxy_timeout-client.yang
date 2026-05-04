@@ -1,0 +1,40 @@
+module vyos-haproxy_timeout-client {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/timeout-client";
+
+  prefix "mc-haproxy_timeout-client";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/timeout-client.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timeout-client {
+    leaf client {
+      description
+        "
+        Maximum inactivity time on the client side
+        u32:1-3600
+        Timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..3600";
+      }
+
+    }
+  }
+}

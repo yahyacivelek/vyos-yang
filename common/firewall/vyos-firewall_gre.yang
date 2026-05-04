@@ -1,0 +1,122 @@
+module vyos-firewall_gre {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/gre";
+
+  prefix "mc-firewall_gre";
+
+  import vyos-interface_parameters-key { prefix mc-interface_parameters-key; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/gre.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping gre {
+    container flags {
+      description
+        "
+        GRE flag bits to match
+        ";
+
+      container key {
+        description
+          "
+          Header includes optional key field
+          ";
+
+        container unset {
+          description
+            "
+            Header does not include optional key field
+            ";
+
+        }
+      }
+      container checksum {
+        description
+          "
+          Header includes optional checksum
+          ";
+
+        container unset {
+          description
+            "
+            Header does not include optional checksum
+            ";
+
+        }
+      }
+      container sequence {
+        description
+          "
+          Header includes a sequence number field
+          ";
+
+        container unset {
+          description
+            "
+            Header does not include a sequence number field
+            ";
+
+        }
+      }
+    }
+    leaf inner-proto {
+      description
+        "
+        EtherType of encapsulated packet
+        ip ip6 arp 802.1q 802.1ad
+        u32:0-65535
+        Ethernet protocol number
+        u32:0x0-0xffff
+        Ethernet protocol number (hex)
+        ip
+        IPv4
+        ip6
+        IPv6
+        arp
+        Address Resolution Protocol
+        802.1q
+        VLAN-tagged frames (IEEE 802.1q)
+        802.1ad
+        Provider Bridging (IEEE 802.1ad, Q-in-Q)
+        gretap
+        Transparent Ethernet Bridging (L2 Ethernet over GRE, gretap)
+        ";
+
+      type uint32 {
+        range "0..65535";
+      }
+
+    }
+    uses mc-interface_parameters-key:parameters-key;
+
+    leaf version {
+      description
+        "
+        GRE Version
+        gre
+        Standard GRE
+        pptp
+        Point to Point Tunnelling Protocol
+        ";
+
+      type string {
+        pattern '(gre|pptp)';
+      }
+
+    }
+  }
+}

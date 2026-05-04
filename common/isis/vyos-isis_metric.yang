@@ -1,0 +1,40 @@
+module vyos-isis_metric {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/metric";
+
+  prefix "mc-isis_metric";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/metric.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping metric {
+    leaf metric {
+      description
+        "
+        Set default metric for circuit
+        u32:0-16777215
+        Default metric value
+        ";
+
+      type uint32 {
+        range "0..16777215";
+      }
+
+    }
+  }
+}

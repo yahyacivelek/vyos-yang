@@ -1,0 +1,44 @@
+module vyos-bgp_afi-rd {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-rd";
+
+  prefix "mc-bgp_afi-rd";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-rd.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-rd {
+    container vpn {
+      description
+        "
+        Between current address-family and VPN
+        ";
+
+      leaf export {
+        description
+          "
+          For routes leaked from current address-family to VPN
+          ASN:NN_OR_IP-ADDRESS:NN
+          Route Distinguisher, (x.x.x.x:yyy|xxxx:yyyy)
+          ";
+
+        type string;
+      }
+    }
+  }
+}

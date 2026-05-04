@@ -1,0 +1,37 @@
+module vyos-dhcp_ntp-server {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/ntp-server";
+
+  prefix "mc-dhcp_ntp-server";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/ntp-server.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ntp-server {
+    leaf-list ntp-server {
+      description
+        "
+        IP address of NTP server
+        ipv4
+        NTP server IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

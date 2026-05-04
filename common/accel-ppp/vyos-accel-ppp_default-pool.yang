@@ -1,0 +1,43 @@
+module vyos-accel-ppp_default-pool {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/default-pool";
+
+  prefix "mc-accel-ppp_default-pool";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/default-pool.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping default-pool {
+    leaf default-pool {
+      description
+        "
+        Default client IP pool name
+        ${COMP_WORDS[@]:1:${#COMP_WORDS[@]}-3} client-ip-pool
+        txt
+        Default IP pool
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,100 @@
+module vyos-accel-ppp_client-ipv6-pool {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/client-ipv6-pool";
+
+  prefix "mc-accel-ppp_client-ipv6-pool";
+
+  import vyos-constraint_alpha-numeric-hyphen-underscore-dot { prefix mc-constraint_alpha-numeric-hyphen-underscore-dot; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/client-ipv6-pool.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping client-ipv6-pool {
+    list client-ipv6-pool {
+      description
+        "
+        Pool of client IPv6 addresses
+        txt
+        Name of IPv6 pool
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-constraint_alpha-numeric-hyphen-underscore-dot:alpha-numeric-hyphen-underscore-dot;
+
+      list prefix {
+        description
+          "
+          Pool of addresses used to assign to clients
+          ipv6net
+          IPv6 address and prefix length
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        leaf mask {
+          description
+            "
+            Prefix length used for individual client
+            u32:48-128
+            Client prefix length
+            ";
+
+          type uint32 {
+            range "48..128";
+          }
+
+        }
+      }
+      list delegate {
+        description
+          "
+          Subnet used to delegate prefix through DHCPv6-PD (RFC3633)
+          ipv6net
+          IPv6 address and prefix length
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        leaf delegation-prefix {
+          description
+            "
+            Prefix length delegated to client
+            u32:32-64
+            Delegated prefix length
+            ";
+
+          type uint32 {
+            range "32..64";
+          }
+
+        }
+      }
+    }
+  }
+}

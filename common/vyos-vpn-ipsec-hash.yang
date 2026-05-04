@@ -1,0 +1,65 @@
+module vyos-vpn-ipsec-hash {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpn-ipsec-hash";
+
+  prefix "mc-vpn-ipsec-hash";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpn-ipsec-hash.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping vpn-ipsec-hash {
+    leaf hash {
+      description
+        "
+        Hash algorithm
+        md5 md5_128 sha1 sha1_160 sha256 sha256_96 sha384 sha512 aesxcbc aescmac aes128gmac aes192gmac aes256gmac
+        md5
+        MD5 HMAC
+        md5_128
+        MD5_128 HMAC
+        sha1
+        SHA1 HMAC
+        sha1_160
+        SHA1_160 HMAC
+        sha256
+        SHA2_256_128 HMAC
+        sha256_96
+        SHA2_256_96 HMAC
+        sha384
+        SHA2_384_192 HMAC
+        sha512
+        SHA2_512_256 HMAC
+        aesxcbc
+        AES XCBC
+        aescmac
+        AES CMAC
+        aes128gmac
+        128-bit AES-GMAC
+        aes192gmac
+        192-bit AES-GMAC
+        aes256gmac
+        256-bit AES-GMAC
+        ";
+
+      type string {
+        pattern '(md5|md5_128|sha1|sha1_160|sha256|sha256_96|sha384|sha512|aesxcbc|aescmac|aes128gmac|aes192gmac|aes256gmac)';
+      }
+
+    }
+  }
+}

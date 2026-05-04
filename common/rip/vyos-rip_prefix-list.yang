@@ -1,0 +1,49 @@
+module vyos-rip_prefix-list {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/rip/prefix-list";
+
+  prefix "mc-rip_prefix-list";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    rip/prefix-list.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping prefix-list {
+    leaf in {
+      description
+        "
+        Prefix-list to apply to input packets
+        txt
+        Prefix-list to apply to input packets
+        policy prefix-list6
+        ";
+
+      type string;
+    }
+    leaf out {
+      description
+        "
+        Prefix-list to apply to output packets
+        txt
+        Prefix-list to apply to output packets
+        policy prefix-list6
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+module vyos-auth-psk-id {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/auth-psk-id";
+
+  prefix "mc-auth-psk-id";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    auth-psk-id.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping auth-psk-id {
+    leaf id {
+      description
+        "
+        ID for authentication
+        txt
+        ID used for authentication
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+module vyos-isis_exclude-interface {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/exclude-interface";
+
+  prefix "mc-isis_exclude-interface";
+
+  import vyos-generic-interface-multi { prefix mc-generic-interface-multi; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/exclude-interface.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping exclude-interface {
+    uses mc-generic-interface-multi:generic-interface-multi;
+
+  }
+}

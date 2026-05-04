@@ -1,0 +1,88 @@
+module vyos-accel-ppp_auth-local-users {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/auth-local-users";
+
+  prefix "mc-accel-ppp_auth-local-users";
+
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/auth-local-users.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping auth-local-users {
+    list username {
+      description
+        "
+        User name for authentication
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      leaf password {
+        description
+          "
+          Password for authentication
+          ";
+
+        type string;
+      }
+      leaf static-ip {
+        description
+          "
+          Static client IP address
+          ";
+
+        type string;
+      }
+      container rate-limit {
+        description
+          "
+          Upload/Download speed limits
+          ";
+
+        leaf upload {
+          description
+            "
+            Upload bandwidth limit in kbits/sec
+            ";
+
+          type string;
+        }
+        leaf download {
+          description
+            "
+            Download bandwidth limit in kbits/sec
+            ";
+
+          type string;
+        }
+      }
+    }
+  }
+}

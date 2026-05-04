@@ -1,0 +1,43 @@
+module vyos-ipsec_local-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/local-address";
+
+  prefix "mc-ipsec_local-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/local-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping local-address {
+    leaf local-address {
+      description
+        "
+        IPv4 or IPv6 address of a local interface to use for VPN
+        any
+        ${vyos_completion_dir}/list_local_ips.sh --both
+        ipv4
+        IPv4 address of a local interface for VPN
+        ipv6
+        IPv6 address of a local interface for VPN
+        any
+        Allow any IPv4 address present on the system to be used for VPN
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

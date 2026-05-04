@@ -1,0 +1,66 @@
+module vyos-rip_timers {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/rip/timers";
+
+  prefix "mc-rip_timers";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    rip/timers.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timers {
+    leaf garbage-collection {
+      description
+        "
+        Garbage collection timer
+        u32:5-2147483647
+        Garbage collection time
+        ";
+
+      type uint32 {
+        range "5..2147483647";
+      }
+
+    }
+    leaf timeout {
+      description
+        "
+        Routing information timeout timer
+        u32:5-2147483647
+        Routing information timeout timer
+        ";
+
+      type uint32 {
+        range "5..2147483647";
+      }
+
+    }
+    leaf update {
+      description
+        "
+        Routing table update timer
+        u32:5-2147483647
+        Routing table update timer in seconds
+        ";
+
+      type uint32 {
+        range "5..2147483647";
+      }
+
+    }
+  }
+}

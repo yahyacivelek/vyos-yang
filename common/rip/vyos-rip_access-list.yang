@@ -1,0 +1,49 @@
+module vyos-rip_access-list {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/rip/access-list";
+
+  prefix "mc-rip_access-list";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    rip/access-list.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping access-list {
+    leaf in {
+      description
+        "
+        Access list to apply to input packets
+        policy access-list6
+        txt
+        Name of IPv6 access-list
+        ";
+
+      type string;
+    }
+    leaf out {
+      description
+        "
+        Access list to apply to output packets
+        policy access-list6
+        txt
+        Name of IPv6 access-list
+        ";
+
+      type string;
+    }
+  }
+}

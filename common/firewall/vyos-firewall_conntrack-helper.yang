@@ -1,0 +1,55 @@
+module vyos-firewall_conntrack-helper {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/conntrack-helper";
+
+  prefix "mc-firewall_conntrack-helper";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/conntrack-helper.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping conntrack-helper {
+    leaf-list conntrack-helper {
+      description
+        "
+        Match related traffic from conntrack helpers
+        ftp h323 pptp nfs sip tftp sqlnet
+        ftp
+        Related traffic from FTP helper
+        h323
+        Related traffic from H.323 helper
+        pptp
+        Related traffic from PPTP helper
+        nfs
+        Related traffic from NFS helper
+        rtsp
+        Related traffic from RTSP helper
+        sip
+        Related traffic from SIP helper
+        tftp
+        Related traffic from TFTP helper
+        sqlnet
+        Related traffic from SQLNet helper
+        ";
+
+      type string {
+        pattern '(ftp|h323|pptp|nfs|rtsp|sip|tftp|sqlnet)';
+      }
+
+    }
+  }
+}

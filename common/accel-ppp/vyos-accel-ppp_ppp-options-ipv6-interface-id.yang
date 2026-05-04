@@ -1,0 +1,43 @@
+module vyos-accel-ppp_ppp-options-ipv6-interface-id {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/ppp-options-ipv6-interface-id";
+
+  prefix "mc-accel-ppp_ppp-options-ipv6-interface-id";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/ppp-options-ipv6-interface-id.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ppp-options-ipv6-interface-id {
+    leaf ipv6-interface-id {
+      description
+        "
+        Fixed or random interface identifier for IPv6
+        random
+        random
+        Random interface identifier for IPv6
+        x:x:x:x
+        specify interface identifier for IPv6
+        ";
+
+      type string {
+        pattern '(random|((\d+){1,4}:){3}(\d+){1,4})';
+      }
+
+    }
+  }
+}

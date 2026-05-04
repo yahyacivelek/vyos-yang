@@ -1,0 +1,45 @@
+module vyos-interface_source-validation {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/source-validation";
+
+  prefix "mc-interface_source-validation";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/source-validation.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-validation {
+    leaf source-validation {
+      description
+        "
+        Source validation by reversed path (RFC3704)
+        strict loose disable
+        strict
+        Enable Strict Reverse Path Forwarding as defined in RFC3704
+        loose
+        Enable Loose Reverse Path Forwarding as defined in RFC3704
+        disable
+        No source validation
+        ";
+
+      type string {
+        pattern '(strict|loose|disable)';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,47 @@
+module vyos-nat-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/nat-address";
+
+  prefix "mc-nat-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    nat-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat-address {
+    leaf address {
+      description
+        "
+        IP address, subnet, or range
+        ipv4
+        IPv4 address to match
+        ipv4net
+        IPv4 prefix to match
+        ipv4range
+        IPv4 address range to match
+        !ipv4
+        Match everything except the specified address
+        !ipv4net
+        Match everything except the specified prefix
+        !ipv4range
+        Match everything except the specified range
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

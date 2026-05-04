@@ -1,0 +1,40 @@
+module vyos-bgp_afi-route-map-vpn {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-route-map-vpn";
+
+  prefix "mc-bgp_afi-route-map-vpn";
+
+  import vyos-bgp_afi-route-map-import { prefix mc-bgp_afi-route-map-import; }
+  import vyos-bgp_afi-route-map-export { prefix mc-bgp_afi-route-map-export; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-route-map-vpn.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-route-map-vpn {
+    container vpn {
+      description
+        "
+        Between current address-family and VPN
+        ";
+
+      uses mc-bgp_afi-route-map-export:afi-route-map-export;
+
+      uses mc-bgp_afi-route-map-import:afi-route-map-import;
+
+    }
+  }
+}

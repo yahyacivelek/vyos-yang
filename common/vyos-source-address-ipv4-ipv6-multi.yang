@@ -1,0 +1,40 @@
+module vyos-source-address-ipv4-ipv6-multi {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/source-address-ipv4-ipv6-multi";
+
+  prefix "mc-source-address-ipv4-ipv6-multi";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    source-address-ipv4-ipv6-multi.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-address-ipv4-ipv6-multi {
+    leaf-list source-address {
+      description
+        "
+        Source IP address used to initiate connection
+        ${vyos_completion_dir}/list_local_ips.sh --both
+        ipv4
+        IPv4 source address
+        ipv6
+        IPv6 source address
+        ";
+
+      type oc-inet:ip-address;
+    }
+  }
+}

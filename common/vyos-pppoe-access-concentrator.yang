@@ -1,0 +1,41 @@
+module vyos-pppoe-access-concentrator {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pppoe-access-concentrator";
+
+  prefix "mc-pppoe-access-concentrator";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pppoe-access-concentrator.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping pppoe-access-concentrator {
+    leaf access-concentrator {
+      description
+        "
+        Access concentrator name
+        include start from constraint/alpha-numeric-hyphen-underscore.xml.i
+        include end
+        Access-concentrator name can only contain alpha-numeric letters, hyphen and underscores(max. 100 characters)
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9]+';
+      }
+
+    }
+  }
+}

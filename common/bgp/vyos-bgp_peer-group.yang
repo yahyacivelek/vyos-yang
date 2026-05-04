@@ -1,0 +1,38 @@
+module vyos-bgp_peer-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/peer-group";
+
+  prefix "mc-bgp_peer-group";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/peer-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping peer-group {
+    leaf peer-group {
+      description
+        "
+        Peer group for this peer
+        ${COMP_WORDS[@]:1:${#COMP_WORDS[@]}-5} peer-group
+        txt
+        Peer-group name
+        ";
+
+      type string;
+    }
+  }
+}

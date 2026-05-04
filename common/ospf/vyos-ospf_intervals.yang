@@ -1,0 +1,40 @@
+module vyos-ospf_intervals {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/intervals";
+
+  prefix "mc-ospf_intervals";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/intervals.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping intervals {
+    leaf dead-interval {
+      description
+        "
+        Interval after which a neighbor is declared dead
+        u32:1-65535
+        Neighbor dead interval (seconds)
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

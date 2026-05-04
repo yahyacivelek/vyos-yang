@@ -1,0 +1,41 @@
+module vyos-qos_codel-quantum {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/codel-quantum";
+
+  prefix "mc-qos_codel-quantum";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/codel-quantum.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping codel-quantum {
+    leaf codel-quantum {
+      description
+        "
+        Deficit in the fair queuing algorithm
+        u32:0-1048576
+        Number of bytes used as 'deficit'
+        Interval must be in range 0 to 1048576
+        ";
+
+      type uint32 {
+        range "0..1048576";
+      }
+
+    }
+  }
+}

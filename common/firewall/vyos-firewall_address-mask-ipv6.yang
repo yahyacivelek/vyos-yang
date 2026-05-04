@@ -1,0 +1,37 @@
+module vyos-firewall_address-mask-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/address-mask-ipv6";
+
+  prefix "mc-firewall_address-mask-ipv6";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/address-mask-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping address-mask-ipv6 {
+    leaf address-mask {
+      description
+        "
+        IP mask
+        ipv6
+        IP mask to apply
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+  }
+}

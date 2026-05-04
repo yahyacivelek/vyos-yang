@@ -1,0 +1,54 @@
+module vyos-firewall_nat-balance {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/nat-balance";
+
+  prefix "mc-firewall_nat-balance";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/nat-balance.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat-balance {
+    list backend {
+      description
+        "
+        Translated IP address
+        ipv4
+        IPv4 address to match
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf weight {
+        description
+          "
+          Set probability for this output value
+          u32:1-100
+          Set probability for this output value
+          ";
+
+        type uint32 {
+          range "1..100";
+        }
+
+      }
+    }
+  }
+}

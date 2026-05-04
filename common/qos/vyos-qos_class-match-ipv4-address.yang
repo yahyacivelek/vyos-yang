@@ -1,0 +1,39 @@
+module vyos-qos_class-match-ipv4-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/class-match-ipv4-address";
+
+  prefix "mc-qos_class-match-ipv4-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/class-match-ipv4-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping class-match-ipv4-address {
+    leaf address {
+      description
+        "
+        IPv4 destination address for this match
+        ipv4
+        IPv4 address
+        ipv4net
+        IPv4 prefix
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

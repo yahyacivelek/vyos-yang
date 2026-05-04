@@ -1,0 +1,38 @@
+module vyos-pki_openssh-key {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pki/openssh-key";
+
+  prefix "mc-pki_openssh-key";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pki/openssh-key.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping openssh-key {
+    leaf key {
+      description
+        "
+        OpenSSH key in PKI configuration
+        pki openssh
+        txt
+        Name of OpenSSH key in PKI configuration
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+module vyos-ospf_authentication {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/authentication";
+
+  prefix "mc-ospf_authentication";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/authentication.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping authentication {
+    container md5 {
+      description
+        "
+        MD5 key id
+        ";
+
+      list key-id {
+        description
+          "
+          MD5 key id
+          u32:1-255
+          MD5 key id
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        leaf md5-key {
+          description
+            "
+            MD5 authentication type
+            txt
+            MD5 Key (16 characters or less)
+            Password must be 16 characters or less
+            ";
+
+          type string {
+            pattern '[^ \t\n\r]{1,16}';
+          }
+
+        }
+      }
+    }
+    container null {
+      description
+        "
+        Use null authentication
+        ";
+
+    }
+    leaf plaintext-password {
+      description
+        "
+        Plain text password
+        txt
+        Plain text password (8 characters or less)
+        Password must be 8 characters or less
+        ";
+
+      type string {
+        pattern '[^ \t\n\r]{1,8}';
+      }
+
+    }
+  }
+}

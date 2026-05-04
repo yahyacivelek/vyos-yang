@@ -1,0 +1,36 @@
+module vyos-pki_cli-certificate-base64 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pki/cli-certificate-base64";
+
+  prefix "mc-pki_cli-certificate-base64";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pki/cli-certificate-base64.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping cli-certificate-base64 {
+    leaf certificate {
+      description
+        "
+        Certificate in PEM format
+        Certificate is not base64-encoded
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+module vyos-interface_tunnel-parameters-tos {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/tunnel-parameters-tos";
+
+  prefix "mc-interface_tunnel-parameters-tos";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/tunnel-parameters-tos.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tunnel-parameters-tos {
+    leaf tos {
+      description
+        "
+        Specifies TOS value to use in outgoing packets
+        u32:0-99
+        Type of Service (TOS)
+        TOS must be between 0 and 99
+        ";
+
+      type uint32 {
+        range "0..99";
+      }
+
+    }
+  }
+}

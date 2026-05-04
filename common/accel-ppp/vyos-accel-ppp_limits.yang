@@ -1,0 +1,55 @@
+module vyos-accel-ppp_limits {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/limits";
+
+  prefix "mc-accel-ppp_limits";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/limits.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping limits {
+    leaf connection-limit {
+      description
+        "
+        Acceptable rate of connections (e.g. 1/min, 60/sec)
+        illegal value
+        ";
+
+      type string {
+        pattern '[0-9]+/(min|sec)';
+      }
+
+    }
+    leaf burst {
+      description
+        "
+        Burst count
+        ";
+
+      type string;
+    }
+    leaf timeout {
+      description
+        "
+        Timeout in seconds
+        ";
+
+      type string;
+    }
+  }
+}

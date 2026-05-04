@@ -1,0 +1,36 @@
+module vyos-firewall_port-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/port-group";
+
+  prefix "mc-firewall_port-group";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/port-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping port-group {
+    leaf port-group {
+      description
+        "
+        Group of ports
+        firewall group port-group
+        ";
+
+      type string;
+    }
+  }
+}

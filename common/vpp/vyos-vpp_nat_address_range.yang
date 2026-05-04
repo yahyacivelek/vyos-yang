@@ -1,0 +1,39 @@
+module vyos-vpp_nat_address_range {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/nat_address_range";
+
+  prefix "mc-vpp_nat_address_range";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/nat_address_range.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat_address_range {
+    leaf-list address {
+      description
+        "
+        IP address or range
+        ipv4
+        IPv4 address
+        ipv4range
+        IPv4 address range
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

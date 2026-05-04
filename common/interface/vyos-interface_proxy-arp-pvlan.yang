@@ -1,0 +1,34 @@
+module vyos-interface_proxy-arp-pvlan {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/proxy-arp-pvlan";
+
+  prefix "mc-interface_proxy-arp-pvlan";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/proxy-arp-pvlan.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping proxy-arp-pvlan {
+    container proxy-arp-pvlan {
+      description
+        "
+        Enable private VLAN proxy ARP on this interface
+        ";
+
+    }
+  }
+}

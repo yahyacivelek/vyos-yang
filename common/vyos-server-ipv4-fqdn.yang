@@ -1,0 +1,39 @@
+module vyos-server-ipv4-fqdn {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/server-ipv4-fqdn";
+
+  prefix "mc-server-ipv4-fqdn";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    server-ipv4-fqdn.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping server-ipv4-fqdn {
+    leaf server {
+      description
+        "
+        Remote server to connect to
+        ipv4
+        Server IPv4 address
+        hostname
+        Server hostname/FQDN
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

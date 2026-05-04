@@ -1,0 +1,39 @@
+module vyos-policy_local-route_rule_ipv4_address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/local-route_rule_ipv4_address";
+
+  prefix "mc-policy_local-route_rule_ipv4_address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/local-route_rule_ipv4_address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping local-route_rule_ipv4_address {
+    leaf-list address {
+      description
+        "
+        IPv4 address or prefix
+        ipv4
+        Address to match against
+        ipv4net
+        Prefix to match against
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

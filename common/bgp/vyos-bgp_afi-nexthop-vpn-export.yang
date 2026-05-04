@@ -1,0 +1,46 @@
+module vyos-bgp_afi-nexthop-vpn-export {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-nexthop-vpn-export";
+
+  prefix "mc-bgp_afi-nexthop-vpn-export";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-nexthop-vpn-export.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-nexthop-vpn-export {
+    container vpn {
+      description
+        "
+        Between current address-family and vpn
+        ";
+
+      leaf export {
+        description
+          "
+          For routes leaked from current address-family to vpn
+          ipv4
+          BGP neighbor IP address
+          ipv6
+          BGP neighbor IPv6 address
+          ";
+
+        type oc-inet:ip-address;
+      }
+    }
+  }
+}

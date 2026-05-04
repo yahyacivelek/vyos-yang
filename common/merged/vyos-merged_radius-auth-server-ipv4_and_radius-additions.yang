@@ -1,0 +1,232 @@
+module vyos-merged_radius-auth-server-ipv4_and_radius-additions {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/radius-auth-server-ipv4_and_radius-additions";
+
+  prefix "mc-merged_radius-auth-server-ipv4_and_radius-additions";
+
+  import vyos-port-number { prefix mc-port-number; }
+  import vyos-radius-nas-ip-address { prefix mc-radius-nas-ip-address; }
+  import vyos-radius-nas-identifier { prefix mc-radius-nas-identifier; }
+  import vyos-radius-priority { prefix mc-radius-priority; }
+  import vyos-accel-ppp_radius-additions-disable-accounting { prefix mc-accel-ppp_radius-additions-disable-accounting; }
+  import vyos-radius-server-auth-port { prefix mc-radius-server-auth-port; }
+  import vyos-radius-server-key { prefix mc-radius-server-key; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-source-address-ipv4 { prefix mc-source-address-ipv4; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/radius-auth-server-ipv4_and_radius-additions.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-auth-server-ipv4_and_radius-additions {
+    uses mc-source-address-ipv4:source-address-ipv4;
+
+    list server {
+      description
+        "
+        RADIUS server configuration
+        ipv4
+        RADIUS server IPv4 address
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      uses mc-radius-server-key:radius-server-key;
+
+      uses mc-radius-server-auth-port:radius-server-auth-port;
+
+      leaf port {
+        description
+          "
+          Port number used by connection
+          u32:1-65535
+          Numeric IP port
+          Port number must be in range 1 to 65535
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+      leaf acct-port {
+        description
+          "
+          Accounting port
+          u32:1-65535
+          Numeric IP port
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+      container disable-accounting {
+        description
+          "
+          Disable accounting
+          ";
+
+        uses mc-accel-ppp_radius-additions-disable-accounting:radius-additions-disable-accounting;
+
+      }
+      leaf fail-time {
+        description
+          "
+          Mark server unavailable for <n> seconds on failure
+          u32:0-600
+          Fail time penalty
+          Fail time must be between 0 and 600 seconds
+          ";
+
+        type uint32 {
+          range "0..600";
+        }
+
+      }
+      uses mc-radius-priority:radius-priority;
+
+      container backup {
+        description
+          "
+          Use backup server if other servers are not available
+          ";
+
+      }
+    }
+    leaf accounting-interim-interval {
+      description
+        "
+        Interval in seconds to send accounting information
+        u32:1-3600
+        Interval in seconds to send accounting information
+        Interval value must be between 1 and 3600 seconds
+        ";
+
+      type uint32 {
+        range "1..3600";
+      }
+
+    }
+    leaf acct-interim-jitter {
+      description
+        "
+        Maximum jitter value in seconds to be applied to accounting information interval
+        u32:1-60
+        Maximum jitter value in seconds
+        Jitter value must be between 1 and 60 seconds
+        ";
+
+      type uint32 {
+        range "1..60";
+      }
+
+    }
+    leaf timeout {
+      description
+        "
+        Timeout in seconds to wait response from RADIUS server
+        u32:1-60
+        Timeout in seconds
+        Timeout must be between 1 and 60 seconds
+        ";
+
+      type uint32 {
+        range "1..60";
+      }
+
+    }
+    leaf acct-timeout {
+      description
+        "
+        Timeout for Interim-Update packets, terminate session afterwards
+        u32:0-60
+        Timeout in seconds, 0 to keep active
+        Timeout must be between 0 and 60 seconds
+        ";
+
+      type uint32 {
+        range "0..60";
+      }
+
+    }
+    leaf max-try {
+      description
+        "
+        Number of tries to send Access-Request/Accounting-Request queries
+        u32:1-20
+        Maximum tries
+        Maximum tries must be between 1 and 20
+        ";
+
+      type uint32 {
+        range "1..20";
+      }
+
+    }
+    uses mc-radius-nas-identifier:radius-nas-identifier;
+
+    uses mc-radius-nas-ip-address:radius-nas-ip-address;
+
+    container preallocate-vif {
+      description
+        "
+        Enable attribute NAS-Port-Id in Access-Request
+        ";
+
+    }
+    container dynamic-author {
+      description
+        "
+        Dynamic Authorization Extension/Change of Authorization server
+        ";
+
+      leaf server {
+        description
+          "
+          IP address for Dynamic Authorization Extension server (DM/CoA)
+          ipv4
+          IPv4 address for dynamic authorization server
+          ";
+
+        type oc-inet:ipv4-address;
+      }
+      uses mc-port-number:port-number;
+
+      leaf key {
+        description
+          "
+          Shared secret for Dynamic Authorization Extension server
+          ";
+
+        type string;
+      }
+    }
+  }
+}

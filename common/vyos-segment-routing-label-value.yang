@@ -1,0 +1,40 @@
+module vyos-segment-routing-label-value {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/segment-routing-label-value";
+
+  prefix "mc-segment-routing-label-value";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    segment-routing-label-value.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping segment-routing-label-value {
+    leaf low-label-value {
+      description
+        "
+        MPLS label lower bound
+        u32:16-1048575
+        Label value (recommended minimum value: 300)
+        ";
+
+      type uint32 {
+        range "16..1048575";
+      }
+
+    }
+  }
+}

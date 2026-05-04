@@ -1,0 +1,34 @@
+module vyos-interface_enable-arp-announce {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/enable-arp-announce";
+
+  prefix "mc-interface_enable-arp-announce";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/enable-arp-announce.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping enable-arp-announce {
+    container enable-arp-announce {
+      description
+        "
+        Enable ARP announce on this interface
+        ";
+
+    }
+  }
+}

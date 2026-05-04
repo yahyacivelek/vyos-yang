@@ -1,0 +1,407 @@
+module vyos-firewall_bridge-hook-forward {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/bridge-hook-forward";
+
+  prefix "mc-firewall_bridge-hook-forward";
+
+  import vyos-merged_set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl_and_set-packet-modifications-hop-limit { prefix mc-merged_set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl_and_set-packet-modifications-hop-limit; }
+  import vyos-firewall_outbound-interface { prefix mc-firewall_outbound-interface; }
+  import vyos-firewall_inbound-interface { prefix mc-firewall_inbound-interface; }
+  import vyos-firewall_state { prefix mc-firewall_state; }
+  import vyos-firewall_connection-status { prefix mc-firewall_connection-status; }
+  import vyos-firewall_connection-mark { prefix mc-firewall_connection-mark; }
+  import vyos-firewall_action { prefix mc-firewall_action; }
+  import vyos-firewall_source-destination-group-inet { prefix mc-firewall_source-destination-group-inet; }
+  import vyos-firewall_port { prefix mc-firewall_port; }
+  import vyos-firewall_address-mask-inet { prefix mc-firewall_address-mask-inet; }
+  import vyos-firewall_address-inet { prefix mc-firewall_address-inet; }
+  import vyos-firewall_mac-address { prefix mc-firewall_mac-address; }
+  import vyos-firewall_ttl { prefix mc-firewall_ttl; }
+  import vyos-firewall_time { prefix mc-firewall_time; }
+  import vyos-merged_tcp-flags_and_tcp-mss { prefix mc-merged_tcp-flags_and_tcp-mss; }
+  import vyos-firewall_protocol { prefix mc-firewall_protocol; }
+  import vyos-firewall_packet-options { prefix mc-firewall_packet-options; }
+  import vyos-firewall_nft-queue { prefix mc-firewall_nft-queue; }
+  import vyos-firewall_match-vlan { prefix mc-firewall_match-vlan; }
+  import vyos-firewall_match-ipsec { prefix mc-firewall_match-ipsec; }
+  import vyos-firewall_match-ether-type { prefix mc-firewall_match-ether-type; }
+  import vyos-firewall_rule-log-options { prefix mc-firewall_rule-log-options; }
+  import vyos-firewall_log { prefix mc-firewall_log; }
+  import vyos-firewall_limit { prefix mc-firewall_limit; }
+  import vyos-firewall_icmpv6 { prefix mc-firewall_icmpv6; }
+  import vyos-firewall_icmp { prefix mc-firewall_icmp; }
+  import vyos-firewall_hop-limit { prefix mc-firewall_hop-limit; }
+  import vyos-firewall_fragment { prefix mc-firewall_fragment; }
+  import vyos-firewall_firewall-mark { prefix mc-firewall_firewall-mark; }
+  import vyos-firewall_dscp { prefix mc-firewall_dscp; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-firewall_common-rule-bridge { prefix mc-firewall_common-rule-bridge; }
+  import vyos-generic-description { prefix mc-generic-description; }
+  import vyos-firewall_default-log { prefix mc-firewall_default-log; }
+  import vyos-firewall_default-action-base-chains { prefix mc-firewall_default-action-base-chains; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/bridge-hook-forward.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping bridge-hook-forward {
+    container filter {
+      description
+        "
+        Bridge firewall forward filter
+        ";
+
+      uses mc-firewall_default-action-base-chains:default-action-base-chains;
+
+      container default-log {
+        description
+          "
+          Log packets hitting default-action
+          ";
+
+        uses mc-firewall_default-log:default-log;
+
+      }
+      uses mc-generic-description:generic-description;
+
+      list rule {
+        description
+          "
+          Bridge Firewall forward filter rule number
+          u32:1-999999
+          Number for this firewall rule
+          Firewall rule number must be between 1 and 999999
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-firewall_common-rule-bridge:common-rule-bridge;
+
+        leaf description {
+          description
+            "
+            Description
+            txt
+            Description
+            Description too long (limit 255 characters)
+            ";
+
+          type string {
+            pattern '.{0,255}';
+          }
+
+        }
+        container disable {
+          description
+            "
+            Disable instance
+            ";
+
+          uses mc-generic-disable-node:generic-disable-node;
+
+        }
+        uses mc-firewall_dscp:dscp;
+
+        leaf-list dscp-exclude {
+          description
+            "
+            DSCP value not to match
+            u32:0-63
+            DSCP value not to match
+            <start-end>
+            DSCP range not to match
+            ";
+
+          type uint32 {
+            range "0..63";
+          }
+
+        }
+        uses mc-firewall_firewall-mark:firewall-mark;
+
+        container fragment {
+          description
+            "
+            IP fragment match
+            ";
+
+          uses mc-firewall_fragment:fragment;
+
+        }
+        container hop-limit {
+          description
+            "
+            Hop limit
+            ";
+
+          uses mc-firewall_hop-limit:hop-limit;
+
+        }
+        container icmp {
+          description
+            "
+            ICMP type and code information
+            ";
+
+          uses mc-firewall_icmp:icmp;
+
+        }
+        container icmpv6 {
+          description
+            "
+            ICMPv6 type and code information
+            ";
+
+          uses mc-firewall_icmpv6:icmpv6;
+
+        }
+        container limit {
+          description
+            "
+            Rate limit using a token bucket filter
+            ";
+
+          uses mc-firewall_limit:limit;
+
+        }
+        container log {
+          description
+            "
+            Log packets hitting this rule
+            ";
+
+          uses mc-firewall_log:log;
+
+        }
+        container log-options {
+          description
+            "
+            Log options
+            ";
+
+          uses mc-firewall_rule-log-options:rule-log-options;
+
+        }
+        uses mc-firewall_match-ether-type:match-ether-type;
+
+        container ipsec {
+          description
+            "
+            IPsec encapsulated packets
+            ";
+
+          uses mc-firewall_match-ipsec:match-ipsec;
+
+        }
+        container vlan {
+          description
+            "
+            VLAN parameters
+            ";
+
+          uses mc-firewall_match-vlan:match-vlan;
+
+        }
+        uses mc-firewall_nft-queue:nft-queue;
+
+        leaf-list queue-options {
+          description
+            "
+            Options used for queue target. Action queue must be defined to use this setting
+            bypass fanout
+            bypass
+            Let packets go through if userspace application cannot back off
+            fanout
+            Distribute packets between several queues
+            ";
+
+          type string {
+            pattern '(bypass|fanout)';
+          }
+
+        }
+        uses mc-firewall_packet-options:packet-options;
+
+        leaf-list packet-length-exclude {
+          description
+            "
+            Payload size in bytes, including header and data not to match
+            u32:1-65535
+            Packet length not to match
+            <start-end>
+            Packet length range not to match
+            ";
+
+          type uint32 {
+            range "1..65535";
+          }
+
+        }
+        leaf packet-type {
+          description
+            "
+            Packet type
+            broadcast host multicast other
+            broadcast
+            Match broadcast packet type
+            host
+            Match host packet type, addressed to local host
+            multicast
+            Match multicast packet type
+            other
+            Match packet addressed to another host
+            ";
+
+          type string {
+            pattern '(broadcast|host|multicast|other)';
+          }
+
+        }
+        uses mc-firewall_protocol:protocol;
+
+        container tcp {
+          description
+            "
+            TCP options to match
+            ";
+
+          uses mc-merged_tcp-flags_and_tcp-mss:tcp-flags_and_tcp-mss;
+
+        }
+        container time {
+          description
+            "
+            Time to match rule
+            ";
+
+          uses mc-firewall_time:time;
+
+        }
+        container ttl {
+          description
+            "
+            Time to live limit
+            ";
+
+          uses mc-firewall_ttl:ttl;
+
+        }
+        container destination {
+          description
+            "
+            Destination parameters
+            ";
+
+          uses mc-firewall_mac-address:mac-address;
+
+          uses mc-firewall_address-inet:address-inet;
+
+          uses mc-firewall_address-mask-inet:address-mask-inet;
+
+          uses mc-firewall_port:port;
+
+          container group {
+            description
+              "
+              Group
+              ";
+
+            uses mc-firewall_source-destination-group-inet:source-destination-group-inet;
+
+          }
+        }
+        leaf jump-target {
+          description
+            "
+            Set jump target. Action jump must be defined to use this setting
+            firewall bridge name
+            ";
+
+          type string;
+        }
+        container source {
+          description
+            "
+            Source parameters
+            ";
+
+          uses mc-firewall_mac-address:mac-address;
+
+          uses mc-firewall_address-inet:address-inet;
+
+          uses mc-firewall_address-mask-inet:address-mask-inet;
+
+          uses mc-firewall_port:port;
+
+          container group {
+            description
+              "
+              Group
+              ";
+
+            uses mc-firewall_source-destination-group-inet:source-destination-group-inet;
+
+          }
+        }
+        uses mc-firewall_action:action;
+
+        uses mc-firewall_connection-mark:connection-mark;
+
+        container connection-status {
+          description
+            "
+            Connection status
+            ";
+
+          uses mc-firewall_connection-status:connection-status;
+
+        }
+        uses mc-firewall_state:state;
+
+        container inbound-interface {
+          description
+            "
+            Match inbound-interface
+            ";
+
+          uses mc-firewall_inbound-interface:inbound-interface;
+
+        }
+        container outbound-interface {
+          description
+            "
+            Match outbound-interface
+            ";
+
+          uses mc-firewall_outbound-interface:outbound-interface;
+
+        }
+        container set {
+          description
+            "
+            Packet modifications
+            ";
+
+          uses mc-merged_set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl_and_set-packet-modifications-hop-limit:set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl_and_set-packet-modifications-hop-limit;
+
+        }
+      }
+    }
+  }
+}

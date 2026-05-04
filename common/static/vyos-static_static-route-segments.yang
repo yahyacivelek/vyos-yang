@@ -1,0 +1,37 @@
+module vyos-static_static-route-segments {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/static/static-route-segments";
+
+  prefix "mc-static_static-route-segments";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    static/static-route-segments.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping static-route-segments {
+    leaf segments {
+      description
+        "
+        SRv6 segments
+        txt
+        Segs (SIDs)
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+module vyos-pim_register-suppress-time {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pim/register-suppress-time";
+
+  prefix "mc-pim_register-suppress-time";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pim/register-suppress-time.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping register-suppress-time {
+    leaf register-suppress-time {
+      description
+        "
+        Register suppress timer
+        u32:1-65535
+        Timer in seconds
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

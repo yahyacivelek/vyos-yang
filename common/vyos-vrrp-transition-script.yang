@@ -1,0 +1,59 @@
+module vyos-vrrp-transition-script {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vrrp-transition-script";
+
+  prefix "mc-vrrp-transition-script";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vrrp-transition-script.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping vrrp-transition-script {
+    leaf master {
+      description
+        "
+        Script to run on VRRP state transition to master
+        ";
+
+      type string;
+    }
+    leaf backup {
+      description
+        "
+        Script to run on VRRP state transition to backup
+        ";
+
+      type string;
+    }
+    leaf fault {
+      description
+        "
+        Script to run on VRRP state transition to fault
+        ";
+
+      type string;
+    }
+    leaf stop {
+      description
+        "
+        Script to run on VRRP state transition to stop
+        ";
+
+      type string;
+    }
+  }
+}

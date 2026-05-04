@@ -1,0 +1,40 @@
+module vyos-ospf_retransmit-window {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/retransmit-window";
+
+  prefix "mc-ospf_retransmit-window";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/retransmit-window.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping retransmit-window {
+    leaf retransmit-window {
+      description
+        "
+        Window for LSA retransmit
+        u32:20-1000
+        Retransmit LSAs expiring in this window (milliseconds)
+        ";
+
+      type uint32 {
+        range "20..1000";
+      }
+
+    }
+  }
+}

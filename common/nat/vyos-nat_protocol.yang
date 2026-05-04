@@ -1,0 +1,47 @@
+module vyos-nat_protocol {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/nat/protocol";
+
+  prefix "mc-nat_protocol";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    nat/protocol.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol {
+    leaf protocol {
+      description
+        "
+        Protocol to match (protocol name, number, or 'all')
+        ${vyos_completion_dir}/list_protocols.sh
+        all tcp_udp
+        all
+        All IP protocols
+        tcp_udp
+        Both TCP and UDP
+        u32:0-255
+        IP protocol number
+        <protocol>
+        IP protocol name
+        !<protocol>
+        IP protocol name
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+module vyos-eigrp_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/eigrp/protocol-common-config";
+
+  prefix "mc-eigrp_protocol-common-config";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    eigrp/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    leaf system-as {
+      description
+        "
+        Autonomous System Number (ASN)
+        u32:1-65535
+        Autonomous System Number
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

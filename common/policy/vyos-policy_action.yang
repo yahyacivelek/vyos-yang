@@ -1,0 +1,43 @@
+module vyos-policy_action {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/action";
+
+  prefix "mc-policy_action";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/action.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping action {
+    leaf action {
+      description
+        "
+        Action to take on entries matching this rule
+        permit deny
+        permit
+        Permit matching entries
+        deny
+        Deny matching entries
+        ";
+
+      type string {
+        pattern '(permit|deny)';
+      }
+
+    }
+  }
+}

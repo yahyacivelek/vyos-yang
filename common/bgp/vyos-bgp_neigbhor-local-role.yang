@@ -1,0 +1,58 @@
+module vyos-bgp_neigbhor-local-role {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neigbhor-local-role";
+
+  prefix "mc-bgp_neigbhor-local-role";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neigbhor-local-role.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neigbhor-local-role {
+    list local-role {
+      description
+        "
+        Local role for BGP neighbor (RFC9234)
+        customer peer provider rs-client rs-server
+        customer
+        Using Transit
+        peer
+        Public/Private Peering
+        provider
+        Providing Transit
+        rs-client
+        RS Client
+        rs-server
+        Route Server
+        BGP local-role must be one of the following: customer, peer, provider, rs-client or rs-server
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container strict {
+        description
+          "
+          Neighbor must send this exact capability, otherwise a role mismatch notification will be sent
+          ";
+
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+module vyos-isis_lfa-remote {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/lfa-remote";
+
+  prefix "mc-isis_lfa-remote";
+
+  import vyos-isis_level-1-2-leaf { prefix mc-isis_level-1-2-leaf; }
+  import vyos-constraint_alpha-numeric-hyphen-underscore { prefix mc-constraint_alpha-numeric-hyphen-underscore; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/lfa-remote.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping lfa-remote {
+    list prefix-list {
+      description
+        "
+        Filter PQ node router ID based on prefix list
+        policy prefix-list
+        txt
+        Name of IPv4/IPv6 prefix-list
+        include start from constraint/alpha-numeric-hyphen-underscore.xml.i
+        include end
+        Name of prefix-list can only contain alpha-numeric letters, hyphen and underscores
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-constraint_alpha-numeric-hyphen-underscore:alpha-numeric-hyphen-underscore;
+
+      container level-1 {
+        description
+          "
+          Match on IS-IS level-1 routes
+          ";
+
+        uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+      }
+      container level-2 {
+        description
+          "
+          Match on IS-IS level-2 routes
+          ";
+
+      }
+    }
+  }
+}

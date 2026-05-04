@@ -1,0 +1,126 @@
+module vyos-include_failover_common-failover {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/include/failover/common-failover";
+
+  prefix "mc-include_failover_common-failover";
+
+  import vyos-generic-interface { prefix mc-generic-interface; }
+  import vyos-interface_vrf { prefix mc-interface_vrf; }
+  import vyos-port-number { prefix mc-port-number; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    include/failover/common-failover.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping common-failover {
+    container check {
+      description
+        "
+        Check target options
+        ";
+
+      leaf policy {
+        description
+          "
+          Policy for check targets
+          any-available all-available
+          all-available
+          All targets must be alive
+          any-available
+          Any target must be alive
+          ";
+
+        type string {
+          pattern '(all-available|any-available)';
+        }
+
+      }
+      uses mc-port-number:port-number;
+
+      list target {
+        description
+          "
+          Check target address
+          ipv4
+          Address to check
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-interface_vrf:vrf;
+
+        uses mc-generic-interface:generic-interface;
+
+      }
+      leaf timeout {
+        description
+          "
+          Timeout between checks
+          u32:1-300
+          Timeout in seconds between checks
+          ";
+
+        type uint32 {
+          range "1..300";
+        }
+
+      }
+      leaf type {
+        description
+          "
+          Check type
+          arp icmp tcp
+          arp
+          Check target by ARP
+          icmp
+          Check target by ICMP
+          tcp
+          Check target by TCP
+          ";
+
+        type string {
+          pattern '(arp|icmp|tcp)';
+        }
+
+      }
+    }
+    uses mc-generic-interface:generic-interface;
+
+    leaf metric {
+      description
+        "
+        Route metric for this gateway
+        u32:1-255
+        Route metric
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+    container onlink {
+      description
+        "
+        The next hop is directly connected to the interface, even if it does not match interface prefix
+        ";
+
+    }
+  }
+}

@@ -1,0 +1,54 @@
+module vyos-ipsec_authentication-x509 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/authentication-x509";
+
+  prefix "mc-ipsec_authentication-x509";
+
+  import vyos-pki_ca-certificate-multi { prefix mc-pki_ca-certificate-multi; }
+  import vyos-pki_certificate-key { prefix mc-pki_certificate-key; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/authentication-x509.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping authentication-x509 {
+    uses mc-pki_certificate-key:certificate-key;
+
+    leaf certificate {
+      description
+        "
+        Certificate in PKI configuration
+        pki certificate
+        txt
+        Name of certificate in PKI configuration
+        ";
+
+      type string;
+    }
+    leaf passphrase {
+      description
+        "
+        Private key passphrase
+        txt
+        Passphrase to decrypt the private key
+        ";
+
+      type string;
+    }
+    uses mc-pki_ca-certificate-multi:ca-certificate-multi;
+
+  }
+}

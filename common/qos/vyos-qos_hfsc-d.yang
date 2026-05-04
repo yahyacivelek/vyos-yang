@@ -1,0 +1,38 @@
+module vyos-qos_hfsc-d {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/hfsc-d";
+
+  prefix "mc-qos_hfsc-d";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/hfsc-d.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping hfsc-d {
+    leaf d {
+      description
+        "
+        Service curve delay
+        <number>
+        Time in milliseconds
+        Priority must be between 0 and 65535
+        ";
+
+      type string;
+    }
+  }
+}

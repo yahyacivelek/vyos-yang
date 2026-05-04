@@ -1,0 +1,40 @@
+module vyos-qos_mtu {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/mtu";
+
+  prefix "mc-qos_mtu";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/mtu.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping mtu {
+    leaf mtu {
+      description
+        "
+        MTU size for this class
+        u32:256-65535
+        Bytes
+        ";
+
+      type uint32 {
+        range "256..65535";
+      }
+
+    }
+  }
+}

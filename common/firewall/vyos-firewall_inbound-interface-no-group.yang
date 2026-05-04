@@ -1,0 +1,46 @@
+module vyos-firewall_inbound-interface-no-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/inbound-interface-no-group";
+
+  prefix "mc-firewall_inbound-interface-no-group";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/inbound-interface-no-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping inbound-interface-no-group {
+    leaf name {
+      description
+        "
+        Match interface
+        ${vyos_completion_dir}/list_interfaces
+        vrf name
+        txt
+        Interface name
+        txt*
+        Interface name with wildcard
+        !txt
+        Inverted interface name to match
+        ";
+
+      type string {
+        pattern '(\!?)(bond|br|dum|en|ersp|eth|gnv|ifb|lan|l2tp|l2tpeth|macsec|peth|ppp|pppoe|pptp|sstp|tun|veth|vti|vtun|vxlan|wg|wlan|wwan)([0-9]?)(\*?)(.+)?|(\!?)lo';
+      }
+
+    }
+  }
+}

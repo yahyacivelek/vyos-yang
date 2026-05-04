@@ -1,0 +1,44 @@
+module vyos-dhcp_ddns-settings {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/ddns-settings";
+
+  prefix "mc-dhcp_ddns-settings";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/ddns-settings.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ddns-settings {
+    leaf send-updates {
+      description
+        "
+        Enable or disable updates for this scope
+        enable disable
+        enable
+        Enable updates for this scope
+        disable
+        Disable updates for this scope
+        Set it to either enable or disable
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+  }
+}

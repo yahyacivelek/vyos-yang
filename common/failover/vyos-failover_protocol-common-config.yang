@@ -1,0 +1,82 @@
+module vyos-failover_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/failover/protocol-common-config";
+
+  prefix "mc-failover_protocol-common-config";
+
+  import vyos-include_failover_common-failover { prefix mc-include_failover_common-failover; }
+  import vyos-constraint_interface-name { prefix mc-constraint_interface-name; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    failover/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    list route {
+      description
+        "
+        Failover IPv4 route
+        ipv4net
+        IPv4 failover route
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      list next-hop {
+        description
+          "
+          Next-hop IPv4 router address
+          ipv4
+          Next-hop router address
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+      uses mc-include_failover_common-failover:common-failover;
+
+      }
+      list dhcp-interface {
+        description
+          "
+          include end
+          DHCP interface supplying next-hop IP address
+          ${vyos_completion_dir}/list_interfaces
+          txt
+          DHCP interface name
+          include start from constraint/interface-name.xml.i
+          include end
+          include end
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-constraint_interface-name:interface-name;
+
+      uses mc-include_failover_common-failover:common-failover;
+
+      }
+    }
+  }
+}

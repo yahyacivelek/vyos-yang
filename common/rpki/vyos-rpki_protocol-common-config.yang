@@ -1,0 +1,77 @@
+module vyos-rpki_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/rpki/protocol-common-config";
+
+  prefix "mc-rpki_protocol-common-config";
+
+  import vyos-generic-username { prefix mc-generic-username; }
+  import vyos-pki_openssh-key { prefix mc-pki_openssh-key; }
+  import vyos-source-address-ipv4 { prefix mc-source-address-ipv4; }
+  import vyos-port-number { prefix mc-port-number; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    rpki/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    list cache {
+      description
+        "
+        RPKI cache server address
+        ipv4
+        IP address of RPKI server
+        ipv6
+        IPv6 address of RPKI server
+        hostname
+        Fully qualified domain name of RPKI server
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-port-number:port-number;
+
+      leaf preference {
+        description
+          "
+          Preference of the cache server
+          u32:1-255
+          Preference of the cache server
+          ";
+
+        type uint32 {
+          range "1..255";
+        }
+
+      }
+      uses mc-source-address-ipv4:source-address-ipv4;
+
+      container ssh {
+        description
+          "
+          RPKI SSH connection settings
+          ";
+
+        uses mc-pki_openssh-key:openssh-key;
+
+        uses mc-generic-username:generic-username;
+
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+module vyos-merged_set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl";
+
+  prefix "mc-merged_set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping set-packet-modifications-dscp_and_set-packet-modifications-conn-mark_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl {
+    leaf dscp {
+      description
+        "
+        Set DSCP (Packet Differentiated Services Codepoint) bits
+        u32:0-63
+        DSCP number
+        ";
+
+      type uint32 {
+        range "0..63";
+      }
+
+    }
+    leaf connection-mark {
+      description
+        "
+        Set connection mark
+        u32:0-2147483647
+        Connection mark
+        ";
+
+      type uint32 {
+        range "0..2147483647";
+      }
+
+    }
+    leaf mark {
+      description
+        "
+        Set packet mark
+        u32:1-2147483647
+        Packet mark
+        ";
+
+      type uint32 {
+        range "1..2147483647";
+      }
+
+    }
+    leaf tcp-mss {
+      description
+        "
+        Set TCP Maximum Segment Size
+        u32:500-1460
+        Explicitly set TCP MSS value
+        ";
+
+      type uint32 {
+        range "500..1460";
+      }
+
+    }
+    leaf ttl {
+      description
+        "
+        Set TTL (time to live)
+        u32:0-255
+        TTL number
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+  }
+}

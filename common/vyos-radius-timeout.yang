@@ -1,0 +1,41 @@
+module vyos-radius-timeout {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/radius-timeout";
+
+  prefix "mc-radius-timeout";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    radius-timeout.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-timeout {
+    leaf timeout {
+      description
+        "
+        Session timeout
+        u32:1-240
+        Session timeout in seconds (default: 2)
+        Timeout must be between 1 and 240 seconds
+        ";
+
+      type uint32 {
+        range "1..240";
+      }
+
+    }
+  }
+}

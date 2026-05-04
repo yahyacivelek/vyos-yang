@@ -1,0 +1,48 @@
+module vyos-dhcp_ddns-dns-server {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/ddns-dns-server";
+
+  prefix "mc-dhcp_ddns-dns-server";
+
+  import vyos-port-number { prefix mc-port-number; }
+  import vyos-interface_address-ipv4-ipv6 { prefix mc-interface_address-ipv4-ipv6; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/ddns-dns-server.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ddns-dns-server {
+    list dns-server {
+      description
+        "
+        DNS server specification
+        u32:1-999999
+        Number for this DNS server
+        DNS server number must be between 1 and 999999
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-interface_address-ipv4-ipv6:address-ipv4-ipv6;
+
+      uses mc-port-number:port-number;
+
+    }
+  }
+}

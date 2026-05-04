@@ -1,0 +1,36 @@
+module vyos-firewall_add-dynamic-address-groups {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/add-dynamic-address-groups";
+
+  prefix "mc-firewall_add-dynamic-address-groups";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/add-dynamic-address-groups.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping add-dynamic-address-groups {
+    leaf address-group {
+      description
+        "
+        Dynamic address-group
+        firewall group dynamic-group address-group
+        ";
+
+      type string;
+    }
+  }
+}

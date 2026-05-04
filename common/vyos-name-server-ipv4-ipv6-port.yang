@@ -1,0 +1,46 @@
+module vyos-name-server-ipv4-ipv6-port {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/name-server-ipv4-ipv6-port";
+
+  prefix "mc-name-server-ipv4-ipv6-port";
+
+  import vyos-port-number { prefix mc-port-number; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    name-server-ipv4-ipv6-port.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping name-server-ipv4-ipv6-port {
+    list name-server {
+      description
+        "
+        Domain Name Servers (DNS) addresses to forward queries to
+        ipv4
+        Domain Name Server (DNS) IPv4 address
+        ipv6
+        Domain Name Server (DNS) IPv6 address
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-port-number:port-number;
+
+    }
+  }
+}

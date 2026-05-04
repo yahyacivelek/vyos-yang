@@ -1,0 +1,40 @@
+module vyos-pim_dr-priority {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pim/dr-priority";
+
+  prefix "mc-pim_dr-priority";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pim/dr-priority.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dr-priority {
+    leaf dr-priority {
+      description
+        "
+        Designated router election priority
+        u32:1-4294967295
+        DR Priority
+        ";
+
+      type uint32 {
+        range "1..4294967295";
+      }
+
+    }
+  }
+}

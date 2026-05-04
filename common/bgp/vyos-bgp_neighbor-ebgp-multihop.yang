@@ -1,0 +1,40 @@
+module vyos-bgp_neighbor-ebgp-multihop {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-ebgp-multihop";
+
+  prefix "mc-bgp_neighbor-ebgp-multihop";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-ebgp-multihop.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-ebgp-multihop {
+    leaf ebgp-multihop {
+      description
+        "
+        Allow this EBGP neighbor to not be on a directly connected network
+        u32:1-255
+        Number of hops
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

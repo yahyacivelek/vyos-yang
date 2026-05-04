@@ -1,0 +1,158 @@
+module vyos-interface_vif {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/vif";
+
+  prefix "mc-interface_vif";
+
+  import vyos-interface_vrf { prefix mc-interface_vrf; }
+  import vyos-interface_redirect { prefix mc-interface_redirect; }
+  import vyos-interface_mtu-68-16000 { prefix mc-interface_mtu-68-16000; }
+  import vyos-interface_mirror { prefix mc-interface_mirror; }
+  import vyos-interface_mac { prefix mc-interface_mac; }
+  import vyos-interface_ipv6-options { prefix mc-interface_ipv6-options; }
+  import vyos-interface_ipv4-options { prefix mc-interface_ipv4-options; }
+  import vyos-interface_disable { prefix mc-interface_disable; }
+  import vyos-interface_disable-link-detect { prefix mc-interface_disable-link-detect; }
+  import vyos-interface_dhcpv6-options { prefix mc-interface_dhcpv6-options; }
+  import vyos-interface_dhcp-options { prefix mc-interface_dhcp-options; }
+  import vyos-interface_address-ipv4-ipv6-dhcp { prefix mc-interface_address-ipv4-ipv6-dhcp; }
+  import vyos-generic-description { prefix mc-generic-description; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/vif.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping vif {
+    list vif {
+      description
+        "
+        Virtual Local Area Network (VLAN) ID
+        u32:0-4094
+        Virtual Local Area Network (VLAN) ID
+        VLAN ID must be between 0 and 4094
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-generic-description:generic-description;
+
+      uses mc-interface_address-ipv4-ipv6-dhcp:address-ipv4-ipv6-dhcp;
+
+      container dhcp-options {
+        description
+          "
+          DHCP client settings/options
+          ";
+
+        uses mc-interface_dhcp-options:dhcp-options;
+
+      }
+      container dhcpv6-options {
+        description
+          "
+          DHCPv6 client settings/options
+          ";
+
+        uses mc-interface_dhcpv6-options:dhcpv6-options;
+
+      }
+      container disable-link-detect {
+        description
+          "
+          Ignore link state changes
+          ";
+
+        uses mc-interface_disable-link-detect:disable-link-detect;
+
+      }
+      container disable {
+        description
+          "
+          Administratively disable interface
+          ";
+
+        uses mc-interface_disable:disable;
+
+      }
+      leaf egress-qos {
+        description
+          "
+          VLAN egress QoS
+          txt
+          Format for qos mapping, e.g.: '0:1 1:6 7:6'
+          QoS mapping should be in the format of '0:7 2:3' with numbers 0-9
+          ";
+
+        type string {
+          pattern '[:0-7 ]+';
+        }
+
+      }
+      leaf ingress-qos {
+        description
+          "
+          VLAN ingress QoS
+          txt
+          Format for qos mapping, e.g.: '0:1 1:6 7:6'
+          QoS mapping should be in the format of '0:7 2:3' with numbers 0-9
+          ";
+
+        type string {
+          pattern '[:0-7 ]+';
+        }
+
+      }
+      container ip {
+        description
+          "
+          IPv4 routing parameters
+          ";
+
+        uses mc-interface_ipv4-options:ipv4-options;
+
+      }
+      container ipv6 {
+        description
+          "
+          IPv6 routing parameters
+          ";
+
+        uses mc-interface_ipv6-options:ipv6-options;
+
+      }
+      uses mc-interface_mac:mac;
+
+      container mirror {
+        description
+          "
+          Mirror ingress/egress packets
+          ";
+
+        uses mc-interface_mirror:mirror;
+
+      }
+      uses mc-interface_mtu-68-16000:mtu-68-16000;
+
+      uses mc-interface_redirect:redirect;
+
+      uses mc-interface_vrf:vrf;
+
+    }
+  }
+}

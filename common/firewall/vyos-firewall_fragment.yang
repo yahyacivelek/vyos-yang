@@ -1,0 +1,41 @@
+module vyos-firewall_fragment {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/fragment";
+
+  prefix "mc-firewall_fragment";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/fragment.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping fragment {
+    container match-frag {
+      description
+        "
+        Second and further fragments of fragmented packets
+        ";
+
+    }
+    container match-non-frag {
+      description
+        "
+        Head fragments or unfragmented packets
+        ";
+
+    }
+  }
+}

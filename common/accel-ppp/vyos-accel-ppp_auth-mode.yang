@@ -1,0 +1,45 @@
+module vyos-accel-ppp_auth-mode {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/auth-mode";
+
+  prefix "mc-accel-ppp_auth-mode";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/auth-mode.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping auth-mode {
+    leaf mode {
+      description
+        "
+        Authentication mode used by this server
+        local
+        Use local username/password configuration
+        radius
+        Use RADIUS server for user authentication
+        noauth
+        Authentication disabled
+        local radius noauth
+        ";
+
+      type string {
+        pattern '(local|radius|noauth)';
+      }
+
+    }
+  }
+}

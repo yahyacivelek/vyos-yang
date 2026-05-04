@@ -1,0 +1,70 @@
+module vyos-qos_class-match-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/class-match-ipv6";
+
+  prefix "mc-qos_class-match-ipv6";
+
+  import vyos-qos_tcp-flags { prefix mc-qos_tcp-flags; }
+  import vyos-port-number { prefix mc-port-number; }
+  import vyos-qos_class-match-ipv6-address { prefix mc-qos_class-match-ipv6-address; }
+  import vyos-ip-protocol { prefix mc-ip-protocol; }
+  import vyos-qos_max-length { prefix mc-qos_max-length; }
+  import vyos-qos_match-dscp { prefix mc-qos_match-dscp; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/class-match-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping class-match-ipv6 {
+    container destination {
+      description
+        "
+        Match on destination port or address
+        ";
+
+      uses mc-qos_class-match-ipv6-address:class-match-ipv6-address;
+
+      uses mc-port-number:port-number;
+
+    }
+    uses mc-qos_match-dscp:match-dscp;
+
+    uses mc-qos_max-length:max-length;
+
+    uses mc-ip-protocol:ip-protocol;
+
+    container source {
+      description
+        "
+        Match on source port or address
+        ";
+
+      uses mc-qos_class-match-ipv6-address:class-match-ipv6-address;
+
+      uses mc-port-number:port-number;
+
+    }
+    container tcp {
+      description
+        "
+        TCP Flags matching
+        ";
+
+      uses mc-qos_tcp-flags:tcp-flags;
+
+    }
+  }
+}

@@ -1,0 +1,51 @@
+module vyos-firewall_action {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/action";
+
+  prefix "mc-firewall_action";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/action.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping action {
+    leaf action {
+      description
+        "
+        Rule action
+        accept continue jump return drop queue
+        accept
+        Accept matching entries
+        continue
+        Continue parsing next rule
+        jump
+        Jump to another chain
+        return
+        Return from the current chain and continue at the next rule of the last chain
+        drop
+        Drop matching entries
+        queue
+        Enqueue packet to userspace
+        ";
+
+      type string {
+        pattern '(accept|continue|jump|return|drop|queue)';
+      }
+
+    }
+  }
+}

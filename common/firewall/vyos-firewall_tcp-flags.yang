@@ -1,0 +1,153 @@
+module vyos-firewall_tcp-flags {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/tcp-flags";
+
+  prefix "mc-firewall_tcp-flags";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/tcp-flags.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tcp-flags {
+    container flags {
+      description
+        "
+        TCP flags to match
+        ";
+
+      container syn {
+        description
+          "
+          Synchronise flag
+          ";
+
+      }
+      container ack {
+        description
+          "
+          Acknowledge flag
+          ";
+
+      }
+      container fin {
+        description
+          "
+          Finish flag
+          ";
+
+      }
+      container rst {
+        description
+          "
+          Reset flag
+          ";
+
+      }
+      container urg {
+        description
+          "
+          Urgent flag
+          ";
+
+      }
+      container psh {
+        description
+          "
+          Push flag
+          ";
+
+      }
+      container ecn {
+        description
+          "
+          Explicit Congestion Notification flag
+          ";
+
+      }
+      container cwr {
+        description
+          "
+          Congestion Window Reduced flag
+          ";
+
+      }
+      container not {
+        description
+          "
+          Match flags not set
+          ";
+
+        container syn {
+          description
+            "
+            Synchronise flag
+            ";
+
+        }
+        container ack {
+          description
+            "
+            Acknowledge flag
+            ";
+
+        }
+        container fin {
+          description
+            "
+            Finish flag
+            ";
+
+        }
+        container rst {
+          description
+            "
+            Reset flag
+            ";
+
+        }
+        container urg {
+          description
+            "
+            Urgent flag
+            ";
+
+        }
+        container psh {
+          description
+            "
+            Push flag
+            ";
+
+        }
+        container ecn {
+          description
+            "
+            Explicit Congestion Notification flag
+            ";
+
+        }
+        container cwr {
+          description
+            "
+            Congestion Window Reduced flag
+            ";
+
+        }
+      }
+    }
+  }
+}

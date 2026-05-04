@@ -1,0 +1,37 @@
+module vyos-ip-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ip-address";
+
+  prefix "mc-ip-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ip-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ip-address {
+    leaf ip-address {
+      description
+        "
+        Fixed IP address of static mapping
+        ipv4
+        IPv4 address used in static mapping
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

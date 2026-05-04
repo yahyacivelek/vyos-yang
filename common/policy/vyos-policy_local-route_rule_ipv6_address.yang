@@ -1,0 +1,39 @@
+module vyos-policy_local-route_rule_ipv6_address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/local-route_rule_ipv6_address";
+
+  prefix "mc-policy_local-route_rule_ipv6_address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/local-route_rule_ipv6_address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping local-route_rule_ipv6_address {
+    leaf-list address {
+      description
+        "
+        IPv6 address or prefix
+        ipv6
+        Address to match against
+        ipv6net
+        Prefix to match against
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+module vyos-bgp_route-distinguisher {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/route-distinguisher";
+
+  prefix "mc-bgp_route-distinguisher";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/route-distinguisher.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping route-distinguisher {
+    leaf rd {
+      description
+        "
+        Route Distinguisher
+        ASN:NN_OR_IP-ADDRESS:NN
+        Route Distinguisher, (x.x.x.x:yyy|xxxx:yyyy)
+        ";
+
+      type string;
+    }
+  }
+}

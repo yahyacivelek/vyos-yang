@@ -1,0 +1,27 @@
+module vyos-constraint_container-network {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/constraint/container-network";
+
+  prefix "mc-constraint_container-network";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    constraint/container-network.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping container-network {
+  }
+}

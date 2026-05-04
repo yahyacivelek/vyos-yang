@@ -1,0 +1,199 @@
+module vyos-babel_interface {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/babel/interface";
+
+  prefix "mc-babel_interface";
+
+  import vyos-constraint_interface-name { prefix mc-constraint_interface-name; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    babel/interface.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping interface {
+    list interface {
+      description
+        "
+        Interface name
+        ${vyos_completion_dir}/list_interfaces
+        txt
+        Interface name
+        include start from constraint/interface-name.xml.i
+        include end
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-constraint_interface-name:interface-name;
+
+      leaf type {
+        description
+          "
+          Interface type
+          auto wired wireless
+          auto
+          Automatically detect interface type
+          wired
+          Wired interface
+          wireless
+          Wireless interface
+          ";
+
+        type string {
+          pattern '(auto|wired|wireless)';
+        }
+
+      }
+      leaf split-horizon {
+        description
+          "
+          Split horizon parameters
+          default enable disable
+          default
+          Enable on wired interfaces, and disable on wireless interfaces
+          enable
+          Enable split horizon processing
+          disable
+          Disable split horizon processing
+          ";
+
+        type string {
+          pattern '(default|enable|disable)';
+        }
+
+      }
+      leaf hello-interval {
+        description
+          "
+          Time between scheduled hellos
+          u32:20-655340
+          Milliseconds
+          ";
+
+        type uint32 {
+          range "20..655340";
+        }
+
+      }
+      leaf update-interval {
+        description
+          "
+          Time between scheduled updates
+          u32:20-655340
+          Milliseconds
+          ";
+
+        type uint32 {
+          range "20..655340";
+        }
+
+      }
+      leaf rxcost {
+        description
+          "
+          Base receive cost for this interface
+          u32:1-65534
+          Base receive cost
+          ";
+
+        type uint32 {
+          range "1..65534";
+        }
+
+      }
+      leaf rtt-decay {
+        description
+          "
+          Decay factor for exponential moving average of RTT samples
+          u32:1-256
+          Decay factor, in units of 1/256
+          ";
+
+        type uint32 {
+          range "1..256";
+        }
+
+      }
+      leaf rtt-min {
+        description
+          "
+          Minimum RTT
+          u32:1-65535
+          Milliseconds
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+      leaf rtt-max {
+        description
+          "
+          Maximum RTT
+          u32:1-65535
+          Milliseconds
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+      leaf max-rtt-penalty {
+        description
+          "
+          Maximum additional cost due to RTT
+          u32:0-65535
+          Milliseconds (0 to disable the use of RTT-based cost)
+          ";
+
+        type uint32 {
+          range "0..65535";
+        }
+
+      }
+      container enable-timestamps {
+        description
+          "
+          Enable timestamps with each Hello and IHU message in order to compute RTT values
+          ";
+
+      }
+      leaf channel {
+        description
+          "
+          Channel number for diversity routing
+          interfering non-interfering
+          u32:1-254
+          Interfaces with a channel number interfere with interfering interfaces and interfaces with the same channel number
+          interfering
+          Interfering interfaces are assumed to interfere with all other channels except non-interfering channels
+          non-interfering
+          Non-interfering interfaces only interfere with themselves
+          ";
+
+        type uint32 {
+          range "1..254";
+        }
+
+      }
+    }
+  }
+}

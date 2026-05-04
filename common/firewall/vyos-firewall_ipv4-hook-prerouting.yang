@@ -1,0 +1,392 @@
+module vyos-firewall_ipv4-hook-prerouting {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/ipv4-hook-prerouting";
+
+  prefix "mc-firewall_ipv4-hook-prerouting";
+
+  import vyos-merged_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl { prefix mc-merged_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl; }
+  import vyos-firewall_inbound-interface { prefix mc-firewall_inbound-interface; }
+  import vyos-firewall_match-ipsec-in { prefix mc-firewall_match-ipsec-in; }
+  import vyos-firewall_source-destination-group-ipv4 { prefix mc-firewall_source-destination-group-ipv4; }
+  import vyos-firewall_port { prefix mc-firewall_port; }
+  import vyos-firewall_mac-address { prefix mc-firewall_mac-address; }
+  import vyos-firewall_geoip { prefix mc-firewall_geoip; }
+  import vyos-firewall_fqdn { prefix mc-firewall_fqdn; }
+  import vyos-firewall_address-mask { prefix mc-firewall_address-mask; }
+  import vyos-firewall_address { prefix mc-firewall_address; }
+  import vyos-firewall_ttl { prefix mc-firewall_ttl; }
+  import vyos-firewall_time { prefix mc-firewall_time; }
+  import vyos-merged_tcp-flags_and_tcp-mss { prefix mc-merged_tcp-flags_and_tcp-mss; }
+  import vyos-firewall_recent { prefix mc-firewall_recent; }
+  import vyos-firewall_nft-queue { prefix mc-firewall_nft-queue; }
+  import vyos-firewall_protocol { prefix mc-firewall_protocol; }
+  import vyos-firewall_rule-log-options { prefix mc-firewall_rule-log-options; }
+  import vyos-firewall_log { prefix mc-firewall_log; }
+  import vyos-firewall_limit { prefix mc-firewall_limit; }
+  import vyos-firewall_icmp { prefix mc-firewall_icmp; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-firewall_fragment { prefix mc-firewall_fragment; }
+  import vyos-firewall_dscp { prefix mc-firewall_dscp; }
+  import vyos-generic-description { prefix mc-generic-description; }
+  import vyos-firewall_action-and-notrack { prefix mc-firewall_action-and-notrack; }
+  import vyos-firewall_add-dynamic-address-groups { prefix mc-firewall_add-dynamic-address-groups; }
+  import vyos-firewall_common-rule-ipv4-raw { prefix mc-firewall_common-rule-ipv4-raw; }
+  import vyos-firewall_default-action-base-chains { prefix mc-firewall_default-action-base-chains; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/ipv4-hook-prerouting.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv4-hook-prerouting {
+    container raw {
+      description
+        "
+        IPv4 firewall prerouting raw
+        ";
+
+      uses mc-firewall_default-action-base-chains:default-action-base-chains;
+
+      uses mc-generic-description:generic-description;
+
+      leaf default-jump-target {
+        description
+          "
+          Set jump target. Action jump must be defined in default-action to use this setting
+          firewall ipv4 name
+          ";
+
+        type string;
+      }
+      list rule {
+        description
+          "
+          IPv4 Firewall prerouting raw rule number
+          u32:1-999999
+          Number for this firewall rule
+          Firewall rule number must be between 1 and 999999
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-firewall_common-rule-ipv4-raw:common-rule-ipv4-raw;
+
+        container add-address-to-group {
+          description
+            "
+            Add ip address to dynamic address-group
+            ";
+
+          container source-address {
+            description
+              "
+              Add source ip addresses to dynamic address-group
+              ";
+
+            uses mc-firewall_add-dynamic-address-groups:add-dynamic-address-groups;
+
+            leaf timeout {
+              description
+                "
+                Set timeout
+                <number>s
+                Timeout value in seconds
+                <number>m
+                Timeout value in minutes
+                <number>h
+                Timeout value in hours
+                <number>d
+                Timeout value in days
+                ";
+
+              type string {
+                pattern '\d+(s|m|h|d)';
+              }
+
+            }
+          }
+          container destination-address {
+            description
+              "
+              Add destination ip addresses to dynamic address-group
+              ";
+
+            uses mc-firewall_add-dynamic-address-groups:add-dynamic-address-groups;
+
+            leaf timeout {
+              description
+                "
+                Set timeout
+                <number>s
+                Timeout value in seconds
+                <number>m
+                Timeout value in minutes
+                <number>h
+                Timeout value in hours
+                <number>d
+                Timeout value in days
+                ";
+
+              type string {
+                pattern '\d+(s|m|h|d)';
+              }
+
+            }
+          }
+        }
+        uses mc-firewall_action-and-notrack:action-and-notrack;
+
+        uses mc-generic-description:generic-description;
+
+        uses mc-firewall_dscp:dscp;
+
+        leaf-list dscp-exclude {
+          description
+            "
+            DSCP value not to match
+            u32:0-63
+            DSCP value not to match
+            <start-end>
+            DSCP range not to match
+            ";
+
+          type uint32 {
+            range "0..63";
+          }
+
+        }
+        container fragment {
+          description
+            "
+            IP fragment match
+            ";
+
+          uses mc-firewall_fragment:fragment;
+
+        }
+        container disable {
+          description
+            "
+            Disable instance
+            ";
+
+          uses mc-generic-disable-node:generic-disable-node;
+
+        }
+        container icmp {
+          description
+            "
+            ICMP type and code information
+            ";
+
+          uses mc-firewall_icmp:icmp;
+
+        }
+        container limit {
+          description
+            "
+            Rate limit using a token bucket filter
+            ";
+
+          uses mc-firewall_limit:limit;
+
+        }
+        container log {
+          description
+            "
+            Log packets hitting this rule
+            ";
+
+          uses mc-firewall_log:log;
+
+        }
+        container log-options {
+          description
+            "
+            Log options
+            ";
+
+          uses mc-firewall_rule-log-options:rule-log-options;
+
+        }
+        uses mc-firewall_protocol:protocol;
+
+        uses mc-firewall_nft-queue:nft-queue;
+
+        leaf-list queue-options {
+          description
+            "
+            Options used for queue target. Action queue must be defined to use this setting
+            bypass fanout
+            bypass
+            Let packets go through if userspace application cannot back off
+            fanout
+            Distribute packets between several queues
+            ";
+
+          type string {
+            pattern '(bypass|fanout)';
+          }
+
+        }
+        container recent {
+          description
+            "
+            Parameters for matching recently seen sources
+            ";
+
+          uses mc-firewall_recent:recent;
+
+        }
+        container tcp {
+          description
+            "
+            TCP options to match
+            ";
+
+          uses mc-merged_tcp-flags_and_tcp-mss:tcp-flags_and_tcp-mss;
+
+        }
+        container time {
+          description
+            "
+            Time to match rule
+            ";
+
+          uses mc-firewall_time:time;
+
+        }
+        container ttl {
+          description
+            "
+            Time to live limit
+            ";
+
+          uses mc-firewall_ttl:ttl;
+
+        }
+        container destination {
+          description
+            "
+            Destination parameters
+            ";
+
+          uses mc-firewall_address:address;
+
+          uses mc-firewall_address-mask:address-mask;
+
+          uses mc-firewall_fqdn:fqdn;
+
+          container geoip {
+            description
+              "
+              GeoIP options - Data provided by DB-IP.com
+              ";
+
+            uses mc-firewall_geoip:geoip;
+
+          }
+          uses mc-firewall_mac-address:mac-address;
+
+          uses mc-firewall_port:port;
+
+          container group {
+            description
+              "
+              Group
+              ";
+
+            uses mc-firewall_source-destination-group-ipv4:source-destination-group-ipv4;
+
+          }
+        }
+        container source {
+          description
+            "
+            Source parameters
+            ";
+
+          uses mc-firewall_address:address;
+
+          uses mc-firewall_address-mask:address-mask;
+
+          uses mc-firewall_fqdn:fqdn;
+
+          container geoip {
+            description
+              "
+              GeoIP options - Data provided by DB-IP.com
+              ";
+
+            uses mc-firewall_geoip:geoip;
+
+          }
+          uses mc-firewall_mac-address:mac-address;
+
+          uses mc-firewall_port:port;
+
+          container group {
+            description
+              "
+              Group
+              ";
+
+            uses mc-firewall_source-destination-group-ipv4:source-destination-group-ipv4;
+
+          }
+        }
+        container ipsec {
+          description
+            "
+            Inbound IPsec packets
+            ";
+
+          uses mc-firewall_match-ipsec-in:match-ipsec-in;
+
+        }
+        container inbound-interface {
+          description
+            "
+            Match inbound-interface
+            ";
+
+          uses mc-firewall_inbound-interface:inbound-interface;
+
+        }
+        container set {
+          description
+            "
+            Packet modifications
+            ";
+
+          uses mc-merged_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl:set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-tcp-mss_and_set-packet-modifications-ttl;
+
+        }
+        leaf jump-target {
+          description
+            "
+            Set jump target. Action jump must be defined to use this setting
+            firewall ipv4 name
+            ";
+
+          type string;
+        }
+      }
+    }
+  }
+}

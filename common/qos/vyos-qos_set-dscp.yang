@@ -1,0 +1,103 @@
+module vyos-qos_set-dscp {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/set-dscp";
+
+  prefix "mc-qos_set-dscp";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/set-dscp.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping set-dscp {
+    leaf set-dscp {
+      description
+        "
+        Change the Differentiated Services (DiffServ) field in the IP header
+        default reliability throughput lowdelay priority immediate flash flash-override critical internet network AF11 AF12 AF13 AF21 AF22 AF23 AF31 AF32 AF33 AF41 AF42 AF43 CS1 CS2 CS3 CS4 CS5 CS6 CS7 EF
+        u32:0-63
+        Priority order for bandwidth pool
+        default
+        match DSCP (000000)
+        reliability
+        match DSCP (000001)
+        throughput
+        match DSCP (000010)
+        lowdelay
+        match DSCP (000100)
+        priority
+        match DSCP (001000)
+        immediate
+        match DSCP (010000)
+        flash
+        match DSCP (011000)
+        flash-override
+        match DSCP (100000)
+        critical
+        match DSCP (101000)
+        internet
+        match DSCP (110000)
+        network
+        match DSCP (111000)
+        AF11
+        High-throughput data
+        AF12
+        High-throughput data
+        AF13
+        High-throughput data
+        AF21
+        Low-latency data
+        AF22
+        Low-latency data
+        AF23
+        Low-latency data
+        AF31
+        Multimedia streaming
+        AF32
+        Multimedia streaming
+        AF33
+        Multimedia streaming
+        AF41
+        Multimedia conferencing
+        AF42
+        Multimedia conferencing
+        AF43
+        Multimedia conferencing
+        CS1
+        Low-priority data
+        CS2
+        OAM
+        CS3
+        Broadcast video
+        CS4
+        Real-time interactive
+        CS5
+        Signaling
+        CS6
+        Network control
+        CS7
+        EF
+        Expedited Forwarding
+        Priority must be between 0 and 63
+        ";
+
+      type uint32 {
+        range "0..63";
+      }
+
+    }
+  }
+}

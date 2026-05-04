@@ -1,0 +1,55 @@
+module vyos-haproxy_http-response-headers {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/http-response-headers";
+
+  prefix "mc-haproxy_http-response-headers";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/http-response-headers.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping http-response-headers {
+    list http-response-headers {
+      description
+        "
+        Headers to include in HTTP response
+        txt
+        HTTP header name
+        Header names must only include alphabetical characters and hyphens
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf value {
+        description
+          "
+          HTTP header value
+          txt
+          HTTP header value
+          ";
+
+        type string {
+          pattern '[\p{IsBasicLatin}]{1,256}';
+        }
+
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+module vyos-accel-ppp_log {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/log";
+
+  prefix "mc-accel-ppp_log";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/log.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping log {
+    leaf level {
+      description
+        "
+        Specifies log level
+        0
+        Turn off logging
+        1
+        Log only error messages
+        2
+        Log error and warning messages
+        3
+        Log error, warning and minimum information messages
+        4
+        Log error, warning and full information messages
+        5
+        Log all messages including debug messages
+        ";
+
+      type string;
+    }
+  }
+}

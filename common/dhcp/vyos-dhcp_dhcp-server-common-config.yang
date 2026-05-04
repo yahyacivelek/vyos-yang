@@ -1,0 +1,86 @@
+module vyos-dhcp_dhcp-server-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/dhcp-server-common-config";
+
+  prefix "mc-dhcp_dhcp-server-common-config";
+
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-constraint_alpha-numeric-hyphen-underscore-dot { prefix mc-constraint_alpha-numeric-hyphen-underscore-dot; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/dhcp-server-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dhcp-server-common-config {
+    list client-class {
+      description
+        "
+        Client class name
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        Client class name may only contain letters, numbers, dots, underscores, and hyphens
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-constraint_alpha-numeric-hyphen-underscore-dot:alpha-numeric-hyphen-underscore-dot;
+
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      container relay-agent-information {
+        description
+          "
+          Match DHCP Option 82 (relay agent information)
+          ";
+
+        leaf circuit-id {
+          description
+            "
+            Filters on the contents of the circuit-id sub option
+            hex
+            Values that start with 0x are interpreted as raw hex. This must only be hexadecimal characters e.g. 0x1234567890ABCDEF
+            txt
+            Any other text string is interpreted as ASCII text
+            ";
+
+          type string;
+        }
+        leaf remote-id {
+          description
+            "
+            Filters on the contents of the remote-id sub option
+            hex
+            Values that start with 0x are interpreted as raw hex. This must only be hexadecimal characters e.g. 0x1234567890ABCDEF
+            txt
+            Any other text string is interpreted as ASCII text
+            ";
+
+          type string;
+        }
+      }
+    }
+  }
+}

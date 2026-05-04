@@ -1,0 +1,44 @@
+module vyos-snmp_access-mode {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/snmp/access-mode";
+
+  prefix "mc-snmp_access-mode";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    snmp/access-mode.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping access-mode {
+    leaf mode {
+      description
+        "
+        Define access permission
+        ro rw
+        ro
+        Read-Only
+        rw
+        read write
+        Authorization type must be either 'rw' or 'ro'
+        ";
+
+      type string {
+        pattern '(ro|rw)';
+      }
+
+    }
+  }
+}

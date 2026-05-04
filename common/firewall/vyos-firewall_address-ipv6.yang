@@ -1,0 +1,47 @@
+module vyos-firewall_address-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/address-ipv6";
+
+  prefix "mc-firewall_address-ipv6";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/address-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping address-ipv6 {
+    leaf address {
+      description
+        "
+        IP address, subnet, or range
+        ipv6
+        IP address to match
+        ipv6net
+        Subnet to match
+        ipv6range
+        IP range to match
+        !ipv6
+        Match everything except the specified address
+        !ipv6net
+        Match everything except the specified prefix
+        !ipv6range
+        Match everything except the specified range
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+  }
+}

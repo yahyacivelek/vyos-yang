@@ -1,0 +1,55 @@
+module vyos-firewall_rule-log-level {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/rule-log-level";
+
+  prefix "mc-firewall_rule-log-level";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/rule-log-level.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping rule-log-level {
+    leaf log-level {
+      description
+        "
+        Set log-level. Log must be enable.
+        emerg alert crit err warn notice info debug
+        emerg
+        Emerg log level
+        alert
+        Alert log level
+        crit
+        Critical log level
+        err
+        Error log level
+        warn
+        Warning log level
+        notice
+        Notice log level
+        info
+        Info log level
+        debug
+        Debug log level
+        ";
+
+      type string {
+        pattern '(emerg|alert|crit|err|warn|notice|info|debug)';
+      }
+
+    }
+  }
+}

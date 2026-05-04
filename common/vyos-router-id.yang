@@ -1,0 +1,37 @@
+module vyos-router-id {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/router-id";
+
+  prefix "mc-router-id";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    router-id.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping router-id {
+    leaf router-id {
+      description
+        "
+        Override default router identifier
+        ipv4
+        Router-ID in IP address format
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

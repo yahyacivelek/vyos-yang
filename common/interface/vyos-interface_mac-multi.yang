@@ -1,0 +1,37 @@
+module vyos-interface_mac-multi {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/mac-multi";
+
+  prefix "mc-interface_mac-multi";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/mac-multi.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping mac-multi {
+    leaf-list mac {
+      description
+        "
+        Media Access Control (MAC) address
+        macaddr
+        Hardware (MAC) address
+        ";
+
+      type oc-yang:mac-address;
+    }
+  }
+}

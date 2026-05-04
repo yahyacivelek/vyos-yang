@@ -1,0 +1,56 @@
+module vyos-firewall_icmp {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/icmp";
+
+  prefix "mc-firewall_icmp";
+
+  import vyos-firewall_icmp-type-name { prefix mc-firewall_icmp-type-name; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/icmp.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping icmp {
+    leaf code {
+      description
+        "
+        ICMP code
+        u32:0-255
+        ICMP code (0-255)
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+    leaf type {
+      description
+        "
+        ICMP type
+        u32:0-255
+        ICMP type (0-255)
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+    uses mc-firewall_icmp-type-name:icmp-type-name;
+
+  }
+}

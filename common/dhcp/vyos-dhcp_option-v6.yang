@@ -1,0 +1,151 @@
+module vyos-dhcp_option-v6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/option-v6";
+
+  prefix "mc-dhcp_option-v6";
+
+  import vyos-name-server-ipv6 { prefix mc-name-server-ipv6; }
+  import vyos-dhcp_domain-search { prefix mc-dhcp_domain-search; }
+  import vyos-dhcp_captive-portal { prefix mc-dhcp_captive-portal; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/option-v6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping option-v6 {
+    uses mc-dhcp_captive-portal:captive-portal;
+
+    uses mc-dhcp_domain-search:domain-search;
+
+    uses mc-name-server-ipv6:name-server-ipv6;
+
+    leaf capwap-controller {
+      description
+        "
+        IP address of CAPWAP access controller (Option 52)
+        ipv6
+        CAPWAP AC controller
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+    leaf nis-domain {
+      description
+        "
+        NIS domain name for client to use
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        Invalid NIS domain name
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+      }
+
+    }
+    leaf-list nis-server {
+      description
+        "
+        IPv6 address of a NIS Server
+        ipv6
+        IPv6 address of NIS server
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+    leaf nisplus-domain {
+      description
+        "
+        NIS+ domain name for client to use
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        Invalid NIS+ domain name. May only contain letters, numbers and .-_
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+      }
+
+    }
+    leaf-list nisplus-server {
+      description
+        "
+        IPv6 address of a NIS+ Server
+        ipv6
+        IPv6 address of NIS+ server
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+    leaf-list sip-server {
+      description
+        "
+        IPv6 address of SIP server
+        ipv6
+        IPv6 address of SIP server
+        hostname
+        FQDN of SIP server
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+    leaf-list sntp-server {
+      description
+        "
+        IPv6 address of an SNTP server for client to use
+        ";
+
+      type string;
+    }
+    leaf info-refresh-time {
+      description
+        "
+        Time (in seconds) that stateless clients should wait between refreshing the information they were given
+        u32:1-4294967295
+        DHCPv6 information refresh time
+        ";
+
+      type uint32 {
+        range "1..4294967295";
+      }
+
+    }
+    container vendor-option {
+      description
+        "
+        Vendor Specific Options
+        ";
+
+      container cisco {
+        description
+          "
+          Cisco specific parameters
+          ";
+
+        leaf-list tftp-server {
+          description
+            "
+            TFTP server name
+            ipv6
+            TFTP server IPv6 address
+            ";
+
+          type oc-inet:ipv6-address;
+        }
+      }
+    }
+  }
+}

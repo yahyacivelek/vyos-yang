@@ -1,0 +1,45 @@
+module vyos-vpp_iface_rx_mode {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/iface_rx_mode";
+
+  prefix "mc-vpp_iface_rx_mode";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/iface_rx_mode.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping iface_rx_mode {
+    leaf interface-rx-mode {
+      description
+        "
+        Receive packet processing mode
+        polling interrupt adaptive
+        polling
+        Constantly check for new data
+        interrupt
+        Interrupt mode
+        adaptive
+        Adaptive mode
+        ";
+
+      type string {
+        pattern '(polling|interrupt|adaptive)';
+      }
+
+    }
+  }
+}

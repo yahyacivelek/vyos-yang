@@ -1,0 +1,131 @@
+module vyos-conntrack_timeout-custom-protocols {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/conntrack/timeout-custom-protocols";
+
+  prefix "mc-conntrack_timeout-custom-protocols";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    conntrack/timeout-custom-protocols.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timeout-custom-protocols {
+    leaf close-wait {
+      description
+        "
+        TCP CLOSE-WAIT timeout in seconds
+        u32:1-21474836
+        TCP CLOSE-WAIT timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf close {
+      description
+        "
+        TCP CLOSE timeout in seconds
+        u32:1-21474836
+        TCP CLOSE timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf established {
+      description
+        "
+        TCP ESTABLISHED timeout in seconds
+        u32:1-21474836
+        TCP ESTABLISHED timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf fin-wait {
+      description
+        "
+        TCP FIN-WAIT timeout in seconds
+        u32:1-21474836
+        TCP FIN-WAIT timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf last-ack {
+      description
+        "
+        TCP LAST-ACK timeout in seconds
+        u32:1-21474836
+        TCP LAST-ACK timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf syn-recv {
+      description
+        "
+        TCP SYN-RECEIVED timeout in seconds
+        u32:1-21474836
+        TCP SYN-RECEIVED timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf syn-sent {
+      description
+        "
+        TCP SYN-SENT timeout in seconds
+        u32:1-21474836
+        TCP SYN-SENT timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+    leaf time-wait {
+      description
+        "
+        TCP TIME-WAIT timeout in seconds
+        u32:1-21474836
+        TCP TIME-WAIT timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+  }
+}

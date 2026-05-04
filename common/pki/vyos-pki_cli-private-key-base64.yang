@@ -1,0 +1,36 @@
+module vyos-pki_cli-private-key-base64 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pki/cli-private-key-base64";
+
+  prefix "mc-pki_cli-private-key-base64";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pki/cli-private-key-base64.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping cli-private-key-base64 {
+    leaf key {
+      description
+        "
+        Private key in PEM format
+        Private key is not base64-encoded
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+module vyos-interface_ipv6-accept-dad {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv6-accept-dad";
+
+  prefix "mc-interface_ipv6-accept-dad";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv6-accept-dad.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv6-accept-dad {
+    leaf accept-dad {
+      description
+        "
+        Accept Duplicate Address Detection
+        0
+        Disable DAD
+        1
+        Enable DAD
+        2
+        Enable DAD - disable IPv6 if MAC-based duplicate link-local address found
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+module vyos-ipsec_replay-window {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/replay-window";
+
+  prefix "mc-ipsec_replay-window";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/replay-window.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping replay-window {
+    leaf replay-window {
+      description
+        "
+        IPsec replay window to configure for this CHILD_SA
+        u32:0
+        Disable IPsec replay protection
+        u32:1-2040
+        Replay window size in packets
+        ";
+
+      type string;
+    }
+  }
+}

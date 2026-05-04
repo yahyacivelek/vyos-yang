@@ -1,0 +1,27 @@
+module vyos-firewall_common-rule-ipv6-raw {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/common-rule-ipv6-raw";
+
+  prefix "mc-firewall_common-rule-ipv6-raw";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/common-rule-ipv6-raw.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping common-rule-ipv6-raw {
+  }
+}

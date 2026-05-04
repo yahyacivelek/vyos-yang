@@ -1,0 +1,58 @@
+module vyos-firewall_icmpv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/icmpv6";
+
+  prefix "mc-firewall_icmpv6";
+
+  import vyos-firewall_icmpv6-type-name { prefix mc-firewall_icmpv6-type-name; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/icmpv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping icmpv6 {
+    leaf code {
+      description
+        "
+        ICMPv6 code field - depends on the message type
+        u32:0-255
+        ICMPv6 code (0-255)
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+    leaf type {
+      description
+        "
+        ICMPv6 message type
+        u32:0-127
+        ICMPv6 error message
+        u32:128-255
+        ICMPv6 information message
+        ";
+
+      type uint32 {
+        range "0..127";
+      }
+
+    }
+    uses mc-firewall_icmpv6-type-name:icmpv6-type-name;
+
+  }
+}

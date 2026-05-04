@@ -1,0 +1,47 @@
+module vyos-vpp_nat_protocol {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/nat_protocol";
+
+  prefix "mc-vpp_nat_protocol";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/nat_protocol.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat_protocol {
+    leaf protocol {
+      description
+        "
+        Protocol
+        tcp udp icmp all
+        all
+        All protocols (TCP, UDP, and ICMP)
+        icmp
+        Internet Control Message Protocol (ICMP)
+        tcp
+        Transmission Control Protocol (TCP)
+        udp
+        User Datagram Protocol (UDP)
+        ";
+
+      type string {
+        pattern '(tcp|udp|icmp|all)';
+      }
+
+    }
+  }
+}

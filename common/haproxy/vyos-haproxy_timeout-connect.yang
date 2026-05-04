@@ -1,0 +1,40 @@
+module vyos-haproxy_timeout-connect {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/timeout-connect";
+
+  prefix "mc-haproxy_timeout-connect";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/timeout-connect.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timeout-connect {
+    leaf connect {
+      description
+        "
+        Set the maximum time to wait for a connection attempt to a server to succeed
+        u32:1-3600
+        Connect timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..3600";
+      }
+
+    }
+  }
+}

@@ -1,0 +1,136 @@
+module vyos-ospfv3_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospfv3/protocol-common-config";
+
+  prefix "mc-ospfv3_protocol-common-config";
+
+  import vyos-ospfv3_no-summary { prefix mc-ospfv3_no-summary; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospfv3/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    list area {
+      description
+        "
+        OSPFv3 Area
+        u32
+        Area ID as a decimal value
+        ipv4
+        Area ID in IP address forma
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container area-type {
+        description
+          "
+          OSPFv3 Area type
+          ";
+
+        container nssa {
+          description
+            "
+            NSSA OSPFv3 area
+            ";
+
+          container default-information-originate {
+            description
+              "
+              Originate Type 7 default into NSSA area
+              ";
+
+          }
+          container no-summary {
+            description
+              "
+              Do not inject inter-area routes into the stub
+              ";
+
+            uses mc-ospfv3_no-summary:no-summary;
+
+          }
+        }
+        container stub {
+          description
+            "
+            Stub OSPFv3 area
+            ";
+
+          container no-summary {
+            description
+              "
+              Do not inject inter-area routes into the stub
+              ";
+
+            uses mc-ospfv3_no-summary:no-summary;
+
+          }
+        }
+      }
+      leaf export-list {
+        description
+          "
+          Name of export-list
+          policy access-list6
+          ";
+
+        type string;
+      }
+      leaf import-list {
+        description
+          "
+          Name of import-list
+          policy access-list6
+          ";
+
+        type string;
+      }
+      list range {
+        description
+          "
+          Specify IPv6 prefix (border routers only)
+          ipv6net
+          Specify IPv6 prefix (border routers only)
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container advertise {
+          description
+            "
+            Advertise this range
+            ";
+
+        }
+        container not-advertise {
+          description
+            "
+            Do not advertise this range
+            ";
+
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+module vyos-radius-nas-ip-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/radius-nas-ip-address";
+
+  prefix "mc-radius-nas-ip-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    radius-nas-ip-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-nas-ip-address {
+    leaf nas-ip-address {
+      description
+        "
+        NAS-IP-Address attribute sent to RADIUS
+        ipv4
+        NAS-IP-Address attribute
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+module vyos-accel-ppp_client-ip-pool {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/client-ip-pool";
+
+  prefix "mc-accel-ppp_client-ip-pool";
+
+  import vyos-constraint_alpha-numeric-hyphen-underscore-dot { prefix mc-constraint_alpha-numeric-hyphen-underscore-dot; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/client-ip-pool.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping client-ip-pool {
+    list client-ip-pool {
+      description
+        "
+        Client IP pool
+        txt
+        Name of IP pool
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-constraint_alpha-numeric-hyphen-underscore-dot:alpha-numeric-hyphen-underscore-dot;
+
+      leaf-list range {
+        description
+          "
+          Range of IP addresses
+          ipv4net
+          IPv4 prefix
+          ipv4range
+          IPv4 address range inside /24 network
+          ";
+
+        type oc-inet:ipv4-prefix;
+      }
+      leaf next-pool {
+        description
+          "
+          Next pool name
+          ${COMP_WORDS[@]:1:${#COMP_WORDS[@]}-4}
+          txt
+          Name of IP pool
+          include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+          include end
+          ";
+
+        type string {
+          pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+        }
+
+      }
+    }
+  }
+}

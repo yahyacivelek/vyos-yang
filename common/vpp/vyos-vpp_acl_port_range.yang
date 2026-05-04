@@ -1,0 +1,43 @@
+module vyos-vpp_acl_port_range {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/acl_port_range";
+
+  prefix "mc-vpp_acl_port_range";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/acl_port_range.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping acl_port_range {
+    leaf port {
+      description
+        "
+        Port number or range
+        u32:1-65535
+        Numeric IP port
+        range
+        Numbered port range (e.g., 1001-1005)
+        Invalid port or port range
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

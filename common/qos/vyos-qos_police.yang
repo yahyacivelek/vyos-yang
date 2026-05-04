@@ -1,0 +1,49 @@
+module vyos-qos_police {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/police";
+
+  prefix "mc-qos_police";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/police.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping police {
+    leaf exceed {
+      description
+        "
+        Default action for packets exceeding the limiter
+        continue drop ok reclassify pipe
+        continue
+        Do not do anything, just continue with the next action in line
+        drop
+        Drop the packet immediately
+        ok
+        Accept the packet
+        reclassify
+        Treat the packet as non-matching to the filter this action is attached to and continue with the next filter in line (if any)
+        pipe
+        Pass the packet to the next action in line
+        ";
+
+      type string {
+        pattern '(continue|drop|ok|reclassify|pipe)';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,40 @@
+module vyos-isis_ldp-sync-holddown {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/ldp-sync-holddown";
+
+  prefix "mc-isis_ldp-sync-holddown";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/ldp-sync-holddown.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ldp-sync-holddown {
+    leaf holddown {
+      description
+        "
+        Hold down timer for LDP-IGP cost restoration
+        u32:0-10000
+        Time to wait in seconds for LDP-IGP synchronization to occur before restoring interface cost
+        ";
+
+      type uint32 {
+        range "0..10000";
+      }
+
+    }
+  }
+}

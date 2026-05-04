@@ -1,0 +1,45 @@
+module vyos-bgp_afi-filter-list {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-filter-list";
+
+  prefix "mc-bgp_afi-filter-list";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-filter-list.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-filter-list {
+    leaf export {
+      description
+        "
+        As-path-list to filter outgoing route updates to this peer
+        policy as-path-list
+        ";
+
+      type string;
+    }
+    leaf import {
+      description
+        "
+        As-path-list to filter incoming route updates from this peer
+        policy as-path-list
+        ";
+
+      type string;
+    }
+  }
+}

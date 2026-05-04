@@ -1,0 +1,53 @@
+module vyos-ipsec_authentication-rsa {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/authentication-rsa";
+
+  prefix "mc-ipsec_authentication-rsa";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/authentication-rsa.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping authentication-rsa {
+    leaf local-key {
+      description
+        "
+        Name of PKI key-pair with local private key
+        pki key-pair
+        ";
+
+      type string;
+    }
+    leaf passphrase {
+      description
+        "
+        Local private key passphrase
+        ";
+
+      type string;
+    }
+    leaf remote-key {
+      description
+        "
+        Name of PKI key-pair with remote public key
+        pki key-pair
+        ";
+
+      type string;
+    }
+  }
+}

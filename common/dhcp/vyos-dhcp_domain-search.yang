@@ -1,0 +1,36 @@
+module vyos-dhcp_domain-search {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/domain-search";
+
+  prefix "mc-dhcp_domain-search";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/domain-search.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping domain-search {
+    leaf-list domain-search {
+      description
+        "
+        Client Domain Name search list
+        Invalid domain name (RFC 1123 section 2).\nMay only contain letters, numbers, period, and underscore.
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+module vyos-firewall_fwmark {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/fwmark";
+
+  prefix "mc-firewall_fwmark";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/fwmark.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping fwmark {
+    leaf fwmark {
+      description
+        "
+        Match fwmark value
+        u32:1-2147483647
+        Match firewall mark value
+        ";
+
+      type uint32 {
+        range "1..2147483647";
+      }
+
+    }
+  }
+}

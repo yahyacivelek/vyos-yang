@@ -1,0 +1,41 @@
+module vyos-qos_class-match-vif {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/class-match-vif";
+
+  prefix "mc-qos_class-match-vif";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/class-match-vif.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping class-match-vif {
+    leaf vif {
+      description
+        "
+        Virtual Local Area Network (VLAN) ID for this match
+        u32:0-4095
+        Virtual Local Area Network (VLAN) tag
+        VLAN ID must be between 0 and 4095
+        ";
+
+      type uint32 {
+        range "0..4095";
+      }
+
+    }
+  }
+}

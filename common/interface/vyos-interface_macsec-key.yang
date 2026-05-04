@@ -1,0 +1,41 @@
+module vyos-interface_macsec-key {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/macsec-key";
+
+  prefix "mc-interface_macsec-key";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/macsec-key.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping macsec-key {
+    leaf key {
+      description
+        "
+        MACsec static key
+        txt
+        16-byte (128-bit) hex-string (32 hex-digits) for gcm-aes-128 or 32-byte (256-bit) hex-string (64 hex-digits) for gcm-aes-256
+        ";
+
+      type string {
+        pattern '[A-Fa-f0-9]{32}';
+        pattern '[A-Fa-f0-9]{64}';
+      }
+
+    }
+  }
+}

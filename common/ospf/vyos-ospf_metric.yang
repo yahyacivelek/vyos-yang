@@ -1,0 +1,40 @@
+module vyos-ospf_metric {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/metric";
+
+  prefix "mc-ospf_metric";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/metric.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping metric {
+    leaf metric {
+      description
+        "
+        OSPF default metric
+        u32:0-16777214
+        Default metric
+        ";
+
+      type uint32 {
+        range "0..16777214";
+      }
+
+    }
+  }
+}

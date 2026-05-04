@@ -1,0 +1,33 @@
+module vyos-interface_authentication {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/authentication";
+
+  prefix "mc-interface_authentication";
+
+  import vyos-generic-password { prefix mc-generic-password; }
+  import vyos-generic-username { prefix mc-generic-username; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/authentication.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping authentication {
+    uses mc-generic-username:generic-username;
+
+    uses mc-generic-password:generic-password;
+
+  }
+}

@@ -1,0 +1,157 @@
+module vyos-static_static-route {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/static/static-route";
+
+  prefix "mc-static_static-route";
+
+  import vyos-source-address-ipv4 { prefix mc-source-address-ipv4; }
+  import vyos-bfd_profile { prefix mc-bfd_profile; }
+  import vyos-static_static-route-vrf { prefix mc-static_static-route-vrf; }
+  import vyos-static_static-route-segments { prefix mc-static_static-route-segments; }
+  import vyos-generic-interface { prefix mc-generic-interface; }
+  import vyos-static_static-route-distance { prefix mc-static_static-route-distance; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-constraint_interface-name { prefix mc-constraint_interface-name; }
+  import vyos-generic-description { prefix mc-generic-description; }
+  import vyos-dhcp-interface-multi { prefix mc-dhcp-interface-multi; }
+  import vyos-static_static-route-blackhole { prefix mc-static_static-route-blackhole; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    static/static-route.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping static-route {
+    list route {
+      description
+        "
+        Static IPv4 route
+        ipv4net
+        IPv4 static route
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container blackhole {
+        description
+          "
+          Silently discard pkts when matched
+          ";
+
+        uses mc-static_static-route-blackhole:static-route-blackhole;
+
+      }
+      container reject {
+        description
+          "
+          Emit an ICMP unreachable when matched
+          ";
+
+        uses mc-static_static-route-blackhole:static-route-blackhole;
+
+      }
+      uses mc-dhcp-interface-multi:dhcp-interface-multi;
+
+      uses mc-generic-description:generic-description;
+
+      list interface {
+        description
+          "
+          Next-hop IPv4 router interface
+          ${vyos_completion_dir}/list_interfaces
+          txt
+          Gateway interface name
+          include start from constraint/interface-name.xml.i
+          include end
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-constraint_interface-name:interface-name;
+
+        container disable {
+          description
+            "
+            Disable instance
+            ";
+
+          uses mc-generic-disable-node:generic-disable-node;
+
+        }
+        uses mc-static_static-route-distance:static-route-distance;
+
+        uses mc-static_static-route-segments:static-route-segments;
+
+        uses mc-static_static-route-vrf:static-route-vrf;
+
+      }
+      list next-hop {
+        description
+          "
+          Next-hop IPv4 router address
+          ipv4
+          Next-hop router address
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container disable {
+          description
+            "
+            Disable instance
+            ";
+
+          uses mc-generic-disable-node:generic-disable-node;
+
+        }
+        uses mc-static_static-route-distance:static-route-distance;
+
+        uses mc-generic-interface:generic-interface;
+
+        uses mc-static_static-route-segments:static-route-segments;
+
+        uses mc-static_static-route-vrf:static-route-vrf;
+
+        container bfd {
+          description
+            "
+            BFD monitoring
+            ";
+
+          uses mc-bfd_profile:profile;
+
+          container multi-hop {
+            description
+              "
+              Configure BFD multi-hop session
+              ";
+
+            uses mc-source-address-ipv4:source-address-ipv4;
+
+          }
+        }
+      }
+    }
+  }
+}

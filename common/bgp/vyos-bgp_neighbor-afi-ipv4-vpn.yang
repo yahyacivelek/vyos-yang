@@ -1,0 +1,325 @@
+module vyos-bgp_neighbor-afi-ipv4-vpn {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-afi-ipv4-vpn";
+
+  prefix "mc-bgp_neighbor-afi-ipv4-vpn";
+
+  import vyos-bgp_afi-soft-reconfiguration { prefix mc-bgp_afi-soft-reconfiguration; }
+  import vyos-bgp_afi-route-server-client { prefix mc-bgp_afi-route-server-client; }
+  import vyos-bgp_afi-route-reflector-client { prefix mc-bgp_afi-route-reflector-client; }
+  import vyos-bgp_afi-route-map { prefix mc-bgp_afi-route-map; }
+  import vyos-bgp_afi-nexthop-self { prefix mc-bgp_afi-nexthop-self; }
+  import vyos-bgp_afi-filter-list { prefix mc-bgp_afi-filter-list; }
+  import vyos-bgp_afi-attribute-unchanged { prefix mc-bgp_afi-attribute-unchanged; }
+  import vyos-bgp_afi-allowas-in { prefix mc-bgp_afi-allowas-in; }
+  import vyos-bgp_neighbor-afi-ipv4-ipv6-common { prefix mc-bgp_neighbor-afi-ipv4-ipv6-common; }
+  import vyos-bgp_afi-ipv4-prefix-list { prefix mc-bgp_afi-ipv4-prefix-list; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-afi-ipv4-vpn.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-afi-ipv4-vpn {
+    container prefix-list {
+      description
+        "
+        IPv4-Prefix-list to filter route updates to/from this peer
+        ";
+
+      uses mc-bgp_afi-ipv4-prefix-list:afi-ipv4-prefix-list;
+
+    }
+    container addpath-tx-all {
+      description
+        "
+        Use addpath to advertise all paths to a neighbor
+        ";
+
+      uses mc-bgp_neighbor-afi-ipv4-ipv6-common:neighbor-afi-ipv4-ipv6-common;
+
+    }
+    container addpath-tx-per-as {
+      description
+        "
+        Use addpath to advertise the bestpath per each neighboring AS
+        ";
+
+    }
+    container conditionally-advertise {
+      description
+        "
+        Use route-map to conditionally advertise routes
+        ";
+
+      leaf advertise-map {
+        description
+          "
+          Route-map to conditionally advertise routes
+          policy route-map
+          txt
+          Route map name
+          include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+          include end
+          Name of route-map can only contain alpha-numeric letters, hyphen and underscores
+          ";
+
+        type string {
+          pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+        }
+
+      }
+      leaf exist-map {
+        description
+          "
+          Advertise routes only if prefixes in exist-map are installed in BGP table
+          policy route-map
+          txt
+          Route map name
+          include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+          include end
+          Name of route-map can only contain alpha-numeric letters, hyphen and underscores
+          ";
+
+        type string {
+          pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+        }
+
+      }
+      leaf non-exist-map {
+        description
+          "
+          Advertise routes only if prefixes in non-exist-map are not installed in BGP table
+          policy route-map
+          txt
+          Route map name
+          include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+          include end
+          Name of route-map can only contain alpha-numeric letters, hyphen and underscores
+          ";
+
+        type string {
+          pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+        }
+
+      }
+    }
+    container allowas-in {
+      description
+        "
+        Accept route that contains the local-as in the as-path
+        ";
+
+      uses mc-bgp_afi-allowas-in:afi-allowas-in;
+
+    }
+    container as-override {
+      description
+        "
+        Override ASN in outbound updates to configured neighbor local-as
+        ";
+
+    }
+    container attribute-unchanged {
+      description
+        "
+        BGP attributes are sent unchanged
+        ";
+
+      uses mc-bgp_afi-attribute-unchanged:afi-attribute-unchanged;
+
+    }
+    container disable-send-community {
+      description
+        "
+        Disable sending community attributes to this peer
+        ";
+
+      container extended {
+        description
+          "
+          Disable sending extended community attributes to this peer
+          ";
+
+      }
+      container standard {
+        description
+          "
+          Disable sending standard community attributes to this peer
+          ";
+
+      }
+    }
+    container distribute-list {
+      description
+        "
+        Access-list to filter route updates to/from this peer-group
+        ";
+
+      leaf export {
+        description
+          "
+          Access-list to filter outgoing route updates to this peer-group
+          policy access-list
+          u32:1-65535
+          Access-list to filter outgoing route updates to this peer-group
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+      leaf import {
+        description
+          "
+          Access-list to filter incoming route updates from this peer-group
+          policy access-list
+          u32:1-65535
+          Access-list to filter incoming route updates from this peer-group
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+    }
+    container filter-list {
+      description
+        "
+        as-path-list to filter route updates to/from this peer
+        ";
+
+      uses mc-bgp_afi-filter-list:afi-filter-list;
+
+    }
+    leaf maximum-prefix {
+      description
+        "
+        Maximum number of prefixes to accept from this peer
+        u32:1-4294967295
+        Prefix limit
+        ";
+
+      type uint32 {
+        range "1..4294967295";
+      }
+
+    }
+    leaf maximum-prefix-out {
+      description
+        "
+        Maximum number of prefixes to be sent to this peer
+        u32:1-4294967295
+        Prefix limit
+        ";
+
+      type uint32 {
+        range "1..4294967295";
+      }
+
+    }
+    container nexthop-self {
+      description
+        "
+        Disable the next hop calculation for this peer
+        ";
+
+      uses mc-bgp_afi-nexthop-self:afi-nexthop-self;
+
+    }
+    container remove-private-as {
+      description
+        "
+        Remove private AS numbers from AS path in outbound route updates
+        ";
+
+      container all {
+        description
+          "
+          Remove private AS numbers to all AS numbers in outbound route updates
+          ";
+
+      }
+    }
+    container route-map {
+      description
+        "
+        Route-map to filter route updates to/from this peer
+        ";
+
+      uses mc-bgp_afi-route-map:afi-route-map;
+
+    }
+    container route-reflector-client {
+      description
+        "
+        Peer is a route reflector client
+        ";
+
+      uses mc-bgp_afi-route-reflector-client:afi-route-reflector-client;
+
+    }
+    container route-server-client {
+      description
+        "
+        Peer is a route server client
+        ";
+
+      uses mc-bgp_afi-route-server-client:afi-route-server-client;
+
+    }
+    container soft-reconfiguration {
+      description
+        "
+        Soft reconfiguration for peer
+        ";
+
+      uses mc-bgp_afi-soft-reconfiguration:afi-soft-reconfiguration;
+
+    }
+    leaf unsuppress-map {
+      description
+        "
+        Route-map to selectively unsuppress suppressed routes
+        policy route-map
+        txt
+        Route map name
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        Name of route-map can only contain alpha-numeric letters, hyphen and underscores
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+      }
+
+    }
+    leaf weight {
+      description
+        "
+        Default weight for routes from this peer
+        u32:1-65535
+        Default weight
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

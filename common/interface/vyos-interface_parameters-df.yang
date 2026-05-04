@@ -1,0 +1,45 @@
+module vyos-interface_parameters-df {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/parameters-df";
+
+  prefix "mc-interface_parameters-df";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/parameters-df.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping parameters-df {
+    leaf df {
+      description
+        "
+        Usage of the DF (don't Fragment) bit in outgoing packets
+        set unset inherit
+        set
+        Always set DF (don't fragment) bit
+        unset
+        Always unset DF (don't fragment) bit
+        inherit
+        Copy from the original IP header
+        ";
+
+      type string {
+        pattern '(set|unset|inherit)';
+      }
+
+    }
+  }
+}

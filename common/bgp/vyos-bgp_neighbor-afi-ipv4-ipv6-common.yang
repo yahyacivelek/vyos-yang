@@ -1,0 +1,34 @@
+module vyos-bgp_neighbor-afi-ipv4-ipv6-common {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-afi-ipv4-ipv6-common";
+
+  prefix "mc-bgp_neighbor-afi-ipv4-ipv6-common";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-afi-ipv4-ipv6-common.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-afi-ipv4-ipv6-common {
+    container addpath-tx-all {
+      description
+        "
+        Use addpath to advertise all paths to a neighbor
+        ";
+
+    }
+  }
+}

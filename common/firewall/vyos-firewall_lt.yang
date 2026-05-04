@@ -1,0 +1,40 @@
+module vyos-firewall_lt {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/lt";
+
+  prefix "mc-firewall_lt";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/lt.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping lt {
+    leaf lt {
+      description
+        "
+        Match on less then value
+        u32:0-255
+        Less then value
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+  }
+}

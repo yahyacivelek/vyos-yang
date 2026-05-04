@@ -1,0 +1,36 @@
+module vyos-ipsec_esp-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/esp-group";
+
+  prefix "mc-ipsec_esp-group";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/esp-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping esp-group {
+    leaf esp-group {
+      description
+        "
+        Encapsulating Security Payloads (ESP) group name
+        vpn ipsec esp-group
+        ";
+
+      type string;
+    }
+  }
+}

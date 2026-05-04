@@ -1,0 +1,36 @@
+module vyos-dhcp_domain-name {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/domain-name";
+
+  prefix "mc-dhcp_domain-name";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/domain-name.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping domain-name {
+    leaf domain-name {
+      description
+        "
+        Client Domain Name
+        Invalid domain name (RFC 1123 section 2).\nMay only contain letters, numbers and .-_
+        ";
+
+      type string;
+    }
+  }
+}

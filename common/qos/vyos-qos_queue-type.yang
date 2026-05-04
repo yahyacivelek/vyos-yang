@@ -1,0 +1,49 @@
+module vyos-qos_queue-type {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/queue-type";
+
+  prefix "mc-qos_queue-type";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/queue-type.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-type {
+    leaf queue-type {
+      description
+        "
+        Queue type for default traffic
+        drop-tail fair-queue fq-codel priority random-detect
+        drop-tail
+        First-In-First-Out (FIFO)
+        fair-queue
+        Stochastic Fair Queue (SFQ)
+        fq-codel
+        Fair Queue Codel
+        priority
+        Priority queuing
+        random-detect
+        Random Early Detection (RED)
+        ";
+
+      type string {
+        pattern '(drop-tail|fair-queue|fq-codel|priority|random-detect)';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,1530 @@
+module vyos-bgp_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/protocol-common-config";
+
+  prefix "mc-bgp_protocol-common-config";
+
+  import vyos-bgp_route-distinguisher { prefix mc-bgp_route-distinguisher; }
+  import vyos-bgp_afi-l2vpn-common { prefix mc-bgp_afi-l2vpn-common; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-bgp_bgp-afi-l2vpn-advertise { prefix mc-bgp_bgp-afi-l2vpn-advertise; }
+  import vyos-bgp_afi-vpn-label { prefix mc-bgp_afi-vpn-label; }
+  import vyos-generic-interface-multi { prefix mc-generic-interface-multi; }
+  import vyos-route-map { prefix mc-route-map; }
+  import vyos-bgp_afi-aggregate-address { prefix mc-bgp_afi-aggregate-address; }
+  import vyos-bgp_afi-path-limit { prefix mc-bgp_afi-path-limit; }
+  import vyos-bgp_sid { prefix mc-bgp_sid; }
+  import vyos-bgp_afi-redistribute-metric-route-map { prefix mc-bgp_afi-redistribute-metric-route-map; }
+  import vyos-constraint_host-name { prefix mc-constraint_host-name; }
+  import vyos-bgp_afi-redistribute-common-protocols { prefix mc-bgp_afi-redistribute-common-protocols; }
+  import vyos-bgp_afi-nexthop-vpn-export { prefix mc-bgp_afi-nexthop-vpn-export; }
+  import vyos-bgp_route-target-both { prefix mc-bgp_route-target-both; }
+  import vyos-bgp_afi-route-map-vpn { prefix mc-bgp_afi-route-map-vpn; }
+  import vyos-bgp_afi-rd { prefix mc-bgp_afi-rd; }
+  import vyos-bgp_afi-maximum-paths { prefix mc-bgp_afi-maximum-paths; }
+  import vyos-bgp_afi-label { prefix mc-bgp_afi-label; }
+  import vyos-bgp_afi-export-import { prefix mc-bgp_afi-export-import; }
+  import vyos-merged_afi-route-map-vpn_and_afi-route-map-vrf { prefix mc-merged_afi-route-map-vpn_and_afi-route-map-vrf; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    container ipv4-unicast {
+      description
+        "
+        IPv4 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network
+          ipv4net
+          BGP aggregate network
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      container distance {
+        description
+          "
+          Administrative distances for BGP routes
+          ";
+
+        leaf external {
+          description
+            "
+            eBGP routes administrative distance
+            u32:1-255
+            eBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf internal {
+          description
+            "
+            iBGP routes administrative distance
+            u32:1-255
+            iBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf local {
+          description
+            "
+            Locally originated BGP routes administrative distance
+            u32:1-255
+            Locally originated BGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        list prefix {
+          description
+            "
+            Administrative distance for a specific BGP prefix
+            ipv4net
+            Administrative distance for a specific BGP prefix
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          leaf distance {
+            description
+              "
+              Administrative distance for prefix
+              u32:1-255
+              Administrative distance for external BGP routes
+              ";
+
+            type uint32 {
+              range "1..255";
+            }
+
+          }
+        }
+      }
+      container export {
+        description
+          "
+          Export routes from this address-family
+          ";
+
+        uses mc-bgp_afi-export-import:afi-export-import;
+
+      }
+      container import {
+        description
+          "
+          Import routes to this address-family
+          ";
+
+        container vpn {
+          description
+            "
+            to/from default instance VPN RIB
+            ";
+
+        }
+        leaf-list vrf {
+          description
+            "
+            VRF to import from
+            txt
+            VRF instance name
+            vrf name
+            default
+            ";
+
+          type string;
+        }
+      }
+      container label {
+        description
+          "
+          Label value for VRF
+          ";
+
+        uses mc-bgp_afi-label:afi-label;
+
+      }
+      container maximum-paths {
+        description
+          "
+          Forward packets over multiple paths
+          ";
+
+        uses mc-bgp_afi-maximum-paths:afi-maximum-paths;
+
+      }
+      list network {
+        description
+          "
+          BGP network
+          ipv4net
+          BGP network
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container backdoor {
+          description
+            "
+            Network as a backdoor route
+            ";
+
+        }
+        uses mc-route-map:route-map;
+
+      }
+      container rd {
+        description
+          "
+          Specify route distinguisher
+          ";
+
+        uses mc-bgp_afi-rd:afi-rd;
+
+      }
+      container route-map {
+        description
+          "
+          Route-map to filter route updates to/from this peer
+          ";
+
+        uses mc-merged_afi-route-map-vpn_and_afi-route-map-vrf:afi-route-map-vpn_and_afi-route-map-vrf;
+
+      }
+      container route-target {
+        description
+          "
+          Specify route target list
+          ";
+
+        uses mc-bgp_route-target-both:route-target-both;
+
+      }
+      container nexthop {
+        description
+          "
+          Specify next hop to use for VRF advertised prefixes
+          ";
+
+        uses mc-bgp_afi-nexthop-vpn-export:afi-nexthop-vpn-export;
+
+      }
+      container redistribute {
+        description
+          "
+          Redistribute routes from other protocols into BGP
+          ";
+
+        container babel {
+          description
+            "
+            Redistribute Babel routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-common-protocols:afi-redistribute-common-protocols;
+
+        }
+        container connected {
+          description
+            "
+            Redistribute connected routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container isis {
+          description
+            "
+            Redistribute IS-IS routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container kernel {
+          description
+            "
+            Redistribute kernel routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container nhrp {
+          description
+            "
+            Redistribute NHRP routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container static {
+          description
+            "
+            Redistribute static routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        list table {
+          description
+            "
+            Redistribute non-main Kernel Routing Table
+            protocols static table
+            include start from constraint/host-name.xml.i
+            u32:1-200
+            Policy route table number
+            include end
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          uses mc-constraint_host-name:host-name;
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container ospf {
+          description
+            "
+            Redistribute OSPF routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container rip {
+          description
+            "
+            Redistribute RIP routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+      }
+      container sid {
+        description
+          "
+          SID value for VRF
+          ";
+
+        uses mc-bgp_sid:sid;
+
+      }
+    }
+    container ipv4-multicast {
+      description
+        "
+        Multicast IPv4 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network/prefix
+          ipv4net
+          BGP aggregate network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      container distance {
+        description
+          "
+          Administrative distances for BGP routes
+          ";
+
+        leaf external {
+          description
+            "
+            eBGP routes administrative distance
+            u32:1-255
+            eBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf internal {
+          description
+            "
+            iBGP routes administrative distance
+            u32:1-255
+            iBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf local {
+          description
+            "
+            Locally originated BGP routes administrative distance
+            u32:1-255
+            Locally originated BGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        list prefix {
+          description
+            "
+            Administrative distance for a specific BGP prefix
+            ipv4net
+            Administrative distance for a specific BGP prefix
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          leaf distance {
+            description
+              "
+              Administrative distance for prefix
+              u32:1-255
+              Administrative distance for external BGP routes
+              ";
+
+            type uint32 {
+              range "1..255";
+            }
+
+          }
+        }
+      }
+      list network {
+        description
+          "
+          Import BGP network/prefix into multicast IPv4 RIB
+          ipv4net
+          Multicast IPv4 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container backdoor {
+          description
+            "
+            Use BGP network/prefix as a backdoor route
+            ";
+
+        }
+        uses mc-route-map:route-map;
+
+      }
+    }
+    container ipv4-labeled-unicast {
+      description
+        "
+        Labeled Unicast IPv4 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network/prefix
+          ipv4net
+          BGP aggregate network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      list network {
+        description
+          "
+          Import BGP network/prefix into labeled unicast IPv4 RIB
+          ipv4net
+          Labeled Unicast IPv4 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container backdoor {
+          description
+            "
+            Use BGP network/prefix as a backdoor route
+            ";
+
+        }
+        uses mc-route-map:route-map;
+
+      }
+      container maximum-paths {
+        description
+          "
+          Forward packets over multiple paths
+          ";
+
+        uses mc-bgp_afi-maximum-paths:afi-maximum-paths;
+
+      }
+    }
+    container ipv4-flowspec {
+      description
+        "
+        Flowspec IPv4 BGP settings
+        ";
+
+      container local-install {
+        description
+          "
+          Apply local policy routing to interface
+          ";
+
+        uses mc-generic-interface-multi:generic-interface-multi;
+
+      }
+    }
+    container ipv4-vpn {
+      description
+        "
+        Unicast VPN IPv4 BGP settings
+        ";
+
+      list network {
+        description
+          "
+          Import BGP network/prefix into unicast VPN IPv4 RIB
+          ipv4net
+          Unicast VPN IPv4 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-bgp_route-distinguisher:route-distinguisher;
+
+        uses mc-bgp_afi-vpn-label:afi-vpn-label;
+
+      }
+    }
+    container ipv6-unicast {
+      description
+        "
+        IPv6 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network
+          ipv6net
+          Aggregate network
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      container distance {
+        description
+          "
+          Administrative distances for BGP routes
+          ";
+
+        leaf external {
+          description
+            "
+            eBGP routes administrative distance
+            u32:1-255
+            eBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf internal {
+          description
+            "
+            iBGP routes administrative distance
+            u32:1-255
+            iBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf local {
+          description
+            "
+            Locally originated BGP routes administrative distance
+            u32:1-255
+            Locally originated BGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        list prefix {
+          description
+            "
+            Administrative distance for a specific BGP prefix
+            ipv6net
+            Administrative distance for a specific BGP prefix
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          leaf distance {
+            description
+              "
+              Administrative distance for prefix
+              u32:1-255
+              Administrative distance for external BGP routes
+              ";
+
+            type uint32 {
+              range "1..255";
+            }
+
+          }
+        }
+      }
+      container export {
+        description
+          "
+          Export routes from this address-family
+          ";
+
+        uses mc-bgp_afi-export-import:afi-export-import;
+
+      }
+      container import {
+        description
+          "
+          Import routes to this address-family
+          ";
+
+        container vpn {
+          description
+            "
+            to/from default instance VPN RIB
+            ";
+
+        }
+        leaf-list vrf {
+          description
+            "
+            VRF to import from
+            txt
+            VRF instance name
+            vrf name
+            default
+            ";
+
+          type string;
+        }
+      }
+      container label {
+        description
+          "
+          Label value for VRF
+          ";
+
+        uses mc-bgp_afi-label:afi-label;
+
+      }
+      container maximum-paths {
+        description
+          "
+          Forward packets over multiple paths
+          ";
+
+        uses mc-bgp_afi-maximum-paths:afi-maximum-paths;
+
+      }
+      list network {
+        description
+          "
+          BGP network
+          ipv6net
+          Aggregate network
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-bgp_afi-path-limit:afi-path-limit;
+
+        uses mc-route-map:route-map;
+
+      }
+      container rd {
+        description
+          "
+          Specify route distinguisher
+          ";
+
+        uses mc-bgp_afi-rd:afi-rd;
+
+      }
+      container route-map {
+        description
+          "
+          Route-map to filter route updates to/from this peer
+          ";
+
+        uses mc-bgp_afi-route-map-vpn:afi-route-map-vpn;
+
+      }
+      container route-target {
+        description
+          "
+          Specify route target list
+          ";
+
+        uses mc-bgp_route-target-both:route-target-both;
+
+      }
+      container nexthop {
+        description
+          "
+          Specify next hop to use for VRF advertised prefixes
+          ";
+
+        uses mc-bgp_afi-nexthop-vpn-export:afi-nexthop-vpn-export;
+
+      }
+      container redistribute {
+        description
+          "
+          Redistribute routes from other protocols into BGP
+          ";
+
+        container babel {
+          description
+            "
+            Redistribute Babel routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-common-protocols:afi-redistribute-common-protocols;
+
+        }
+        container connected {
+          description
+            "
+            Redistribute connected routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container isis {
+          description
+            "
+            Redistribute IS-IS routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container kernel {
+          description
+            "
+            Redistribute kernel routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container nhrp {
+          description
+            "
+            Redistribute NHRP routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container static {
+          description
+            "
+            Redistribute static routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        list table {
+          description
+            "
+            Redistribute non-main Kernel Routing Table
+            protocols static table
+            include start from constraint/host-name.xml.i
+            u32:1-200
+            Policy route table number
+            include end
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          uses mc-constraint_host-name:host-name;
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container ospfv3 {
+          description
+            "
+            Redistribute OSPFv3 routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+        container ripng {
+          description
+            "
+            Redistribute RIPng routes into BGP
+            ";
+
+          uses mc-bgp_afi-redistribute-metric-route-map:afi-redistribute-metric-route-map;
+
+          uses mc-route-map:route-map;
+
+        }
+      }
+      container sid {
+        description
+          "
+          SID value for VRF
+          ";
+
+        uses mc-bgp_sid:sid;
+
+      }
+    }
+    container ipv6-multicast {
+      description
+        "
+        Multicast IPv6 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network/prefix
+          ipv6net
+          BGP aggregate network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      container distance {
+        description
+          "
+          Administrative distances for BGP routes
+          ";
+
+        leaf external {
+          description
+            "
+            eBGP routes administrative distance
+            u32:1-255
+            eBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf internal {
+          description
+            "
+            iBGP routes administrative distance
+            u32:1-255
+            iBGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        leaf local {
+          description
+            "
+            Locally originated BGP routes administrative distance
+            u32:1-255
+            Locally originated BGP routes administrative distance
+            ";
+
+          type uint32 {
+            range "1..255";
+          }
+
+        }
+        list prefix {
+          description
+            "
+            Administrative distance for a specific BGP prefix
+            ipv6net
+            Administrative distance for a specific BGP prefix
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          leaf distance {
+            description
+              "
+              Administrative distance for prefix
+              u32:1-255
+              Administrative distance for external BGP routes
+              ";
+
+            type uint32 {
+              range "1..255";
+            }
+
+          }
+        }
+      }
+      list network {
+        description
+          "
+          Import BGP network/prefix into multicast IPv6 RIB
+          ipv6net
+          Multicast IPv6 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-bgp_afi-path-limit:afi-path-limit;
+
+        uses mc-route-map:route-map;
+
+      }
+    }
+    container ipv6-labeled-unicast {
+      description
+        "
+        Labeled Unicast IPv6 BGP settings
+        ";
+
+      list aggregate-address {
+        description
+          "
+          BGP aggregate network/prefix
+          ipv6net
+          BGP aggregate network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container as-set {
+          description
+            "
+            Generate AS-set path information for this aggregate address
+            ";
+
+          uses mc-bgp_afi-aggregate-address:afi-aggregate-address;
+
+        }
+        uses mc-route-map:route-map;
+
+        container summary-only {
+          description
+            "
+            Announce the aggregate summary network only
+            ";
+
+        }
+      }
+      list network {
+        description
+          "
+          Import BGP network/prefix into labeled unicast IPv6 RIB
+          ipv6net
+          Labeled Unicast IPv6 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container backdoor {
+          description
+            "
+            Use BGP network/prefix as a backdoor route
+            ";
+
+        }
+        uses mc-route-map:route-map;
+
+      }
+    }
+    container ipv6-flowspec {
+      description
+        "
+        Flowspec IPv6 BGP settings
+        ";
+
+      container local-install {
+        description
+          "
+          Apply local policy routing to interface
+          ";
+
+        uses mc-generic-interface-multi:generic-interface-multi;
+
+      }
+    }
+    container ipv6-vpn {
+      description
+        "
+        Unicast VPN IPv6 BGP settings
+        ";
+
+      list network {
+        description
+          "
+          Import BGP network/prefix into unicast VPN IPv6 RIB
+          ipv6net
+          Unicast VPN IPv6 BGP network/prefix
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-bgp_route-distinguisher:route-distinguisher;
+
+        uses mc-bgp_afi-vpn-label:afi-vpn-label;
+
+      }
+    }
+    container l2vpn-evpn {
+      description
+        "
+        L2VPN EVPN BGP settings
+        ";
+
+      container advertise {
+        description
+          "
+          Advertise prefix routes
+          ";
+
+        container ipv4 {
+          description
+            "
+            IPv4 address family
+            ";
+
+          container unicast {
+            description
+              "
+              IPv4 address family
+              ";
+
+            uses mc-bgp_bgp-afi-l2vpn-advertise:bgp-afi-l2vpn-advertise;
+
+          }
+        }
+        container ipv6 {
+          description
+            "
+            IPv6 address family
+            ";
+
+          container unicast {
+            description
+              "
+              IPv4 address family
+              ";
+
+            uses mc-bgp_bgp-afi-l2vpn-advertise:bgp-afi-l2vpn-advertise;
+
+          }
+        }
+      }
+      container advertise-all-vni {
+        description
+          "
+          Advertise All local VNIs
+          ";
+
+      }
+      container advertise-default-gw {
+        description
+          "
+          Advertise All default g/w mac-ip routes in EVPN
+          ";
+
+        uses mc-bgp_afi-l2vpn-common:afi-l2vpn-common;
+
+      }
+      container advertise-svi-ip {
+        description
+          "
+          Advertise svi mac-ip routes in EVPN
+          ";
+
+      }
+      uses mc-bgp_route-distinguisher:route-distinguisher;
+
+      container route-target {
+        description
+          "
+          Route Target
+          ";
+
+        leaf-list both {
+          description
+            "
+            Route Target both import and export
+            txt
+            Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+            ";
+
+          type string;
+        }
+        leaf-list import {
+          description
+            "
+            Route Target import
+            txt
+            Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+            ";
+
+          type string;
+        }
+        leaf-list export {
+          description
+            "
+            Route Target export
+            txt
+            Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+            ";
+
+          type string;
+        }
+      }
+      leaf advertise-pip {
+        description
+          "
+          EVPN system primary IP
+          ipv4
+          IP address
+          ";
+
+        type oc-inet:ipv4-address;
+      }
+      container rt-auto-derive {
+        description
+          "
+          Auto derivation of Route Target (RFC8365)
+          ";
+
+      }
+      container default-originate {
+        description
+          "
+          Originate a default route
+          ";
+
+        container ipv4 {
+          description
+            "
+            IPv4 address family
+            ";
+
+        }
+        container ipv6 {
+          description
+            "
+            IPv6 address family
+            ";
+
+        }
+      }
+      container disable-ead-evi-rx {
+        description
+          "
+          Activate PE on EAD-ES even if EAD-EVI is not received
+          ";
+
+      }
+      container disable-ead-evi-tx {
+        description
+          "
+          Do not advertise EAD-EVI for local ESs
+          ";
+
+      }
+      container ead-es-frag {
+        description
+          "
+          EAD ES fragment config
+          ";
+
+        leaf evi-limit {
+          description
+            "
+            EVIs per-fragment
+            u32:1-1000
+            limit
+            ";
+
+          type uint32 {
+            range "1..1000";
+          }
+
+        }
+      }
+      container ead-es-route-target {
+        description
+          "
+          EAD ES Route Target
+          ";
+
+        leaf-list export {
+          description
+            "
+            Route Target export
+            txt
+            Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+            ";
+
+          type string;
+        }
+      }
+      container flooding {
+        description
+          "
+          Specify handling for BUM packets
+          ";
+
+        container disable {
+          description
+            "
+            Disable instance
+            ";
+
+          uses mc-generic-disable-node:generic-disable-node;
+
+        }
+        container head-end-replication {
+          description
+            "
+            Flood BUM packets using head-end replication
+            ";
+
+        }
+      }
+      container mac-vrf {
+        description
+          "
+          EVPN MAC-VRF
+          ";
+
+        leaf soo {
+          description
+            "
+            Site-of-Origin extended community
+            ASN:NN
+            based on autonomous system number in format <0-65535:0-4294967295>
+            IP:NN
+            Based on a router-id IP address in format <IP:0-65535>
+            Should be in form: ASN:NN or IPADDR:NN where ASN is autonomous system number
+            ";
+
+          type string;
+        }
+      }
+      list vni {
+        description
+          "
+          VXLAN Network Identifier
+          u32:1-16777215
+          VNI number
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        container advertise-default-gw {
+          description
+            "
+            Advertise All default g/w mac-ip routes in EVPN
+            ";
+
+          uses mc-bgp_afi-l2vpn-common:afi-l2vpn-common;
+
+        }
+        container advertise-svi-ip {
+          description
+            "
+            Advertise svi mac-ip routes in EVPN
+            ";
+
+        }
+        uses mc-bgp_route-distinguisher:route-distinguisher;
+
+        container route-target {
+          description
+            "
+            Route Target
+            ";
+
+          leaf-list both {
+            description
+              "
+              Route Target both import and export
+              txt
+              Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+              ";
+
+            type string;
+          }
+          leaf-list import {
+            description
+              "
+              Route Target import
+              txt
+              Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+              ";
+
+            type string;
+          }
+          leaf-list export {
+            description
+              "
+              Route Target export
+              txt
+              Route target (A.B.C.D:MN|EF:OPQR|GHJK:MN)
+              ";
+
+            type string;
+          }
+        }
+      }
+    }
+  }
+}

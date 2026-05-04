@@ -1,0 +1,48 @@
+module vyos-accel-ppp_ppp-options-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/ppp-options-ipv6";
+
+  prefix "mc-accel-ppp_ppp-options-ipv6";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/ppp-options-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ppp-options-ipv6 {
+    leaf ipv6 {
+      description
+        "
+        IPv6 (IPCP6) negotiation algorithm
+        invalid value
+        deny
+        Do not negotiate IPv6
+        allow
+        Negotiate IPv6 only if client requests
+        prefer
+        Ask client for IPv6 negotiation, do not fail if it rejects
+        require
+        Require IPv6 negotiation
+        deny allow prefer require
+        ";
+
+      type string {
+        pattern '(deny|allow|prefer|require)';
+      }
+
+    }
+  }
+}

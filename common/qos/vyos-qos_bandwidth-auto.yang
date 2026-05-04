@@ -1,0 +1,55 @@
+module vyos-qos_bandwidth-auto {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/bandwidth-auto";
+
+  prefix "mc-qos_bandwidth-auto";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/bandwidth-auto.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping bandwidth-auto {
+    leaf bandwidth {
+      description
+        "
+        Available bandwidth for this policy
+        auto
+        auto
+        Bandwidth matches interface speed
+        <number>
+        Bits per second
+        <number>bit
+        Bits per second
+        <number>kbit
+        Kilobits per second
+        <number>mbit
+        Megabits per second
+        <number>gbit
+        Gigabits per second
+        <number>tbit
+        Terabits per second
+        <number>%%
+        Percentage of interface link speed
+        ";
+
+      type string {
+        pattern '(auto|\d+(bit|kbit|mbit|gbit|tbit)?|(100|\d(\d)?)%)';
+      }
+
+    }
+  }
+}

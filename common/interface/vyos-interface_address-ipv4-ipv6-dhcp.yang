@@ -1,0 +1,44 @@
+module vyos-interface_address-ipv4-ipv6-dhcp {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/address-ipv4-ipv6-dhcp";
+
+  prefix "mc-interface_address-ipv4-ipv6-dhcp";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/address-ipv4-ipv6-dhcp.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping address-ipv4-ipv6-dhcp {
+    leaf-list address {
+      description
+        "
+        IP address
+        dhcp dhcpv6
+        ipv4net
+        IPv4 address and prefix length
+        ipv6net
+        IPv6 address and prefix length
+        dhcp
+        Dynamic Host Configuration Protocol
+        dhcpv6
+        Dynamic Host Configuration Protocol for IPv6
+        ";
+
+      type oc-inet:ipv4-prefix;
+    }
+  }
+}

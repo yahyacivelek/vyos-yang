@@ -1,0 +1,61 @@
+module vyos-bgp_afi-ipv4-prefix-list {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-ipv4-prefix-list";
+
+  prefix "mc-bgp_afi-ipv4-prefix-list";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-ipv4-prefix-list.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-ipv4-prefix-list {
+    leaf export {
+      description
+        "
+        IPv4-Prefix-list to filter outgoing route updates to this peer
+        policy prefix-list
+        txt
+        Name of IPv4 prefix-list
+        include start from constraint/alpha-numeric-hyphen-underscore.xml.i
+        include end
+        Name of prefix-list can only contain alpha-numeric letters, hyphen and underscores
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9]+';
+      }
+
+    }
+    leaf import {
+      description
+        "
+        IPv4-Prefix-list to filter incoming route updates from this peer
+        policy prefix-list
+        txt
+        Name of IPv4 prefix-list
+        include start from constraint/alpha-numeric-hyphen-underscore.xml.i
+        include end
+        Name of prefix-list can only contain alpha-numeric letters, hyphen and underscores
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9]+';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,39 @@
+module vyos-interface_ipv6-dup-addr-detect-transmits {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv6-dup-addr-detect-transmits";
+
+  prefix "mc-interface_ipv6-dup-addr-detect-transmits";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv6-dup-addr-detect-transmits.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv6-dup-addr-detect-transmits {
+    leaf dup-addr-detect-transmits {
+      description
+        "
+        Number of NS messages to send while performing DAD
+        u32:0
+        Disable Duplicate Address Detection (DAD)
+        u32:1-n
+        Number of NS messages to send while performing DAD
+        ";
+
+      type string;
+    }
+  }
+}

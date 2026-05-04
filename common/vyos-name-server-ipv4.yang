@@ -1,0 +1,37 @@
+module vyos-name-server-ipv4 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/name-server-ipv4";
+
+  prefix "mc-name-server-ipv4";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    name-server-ipv4.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping name-server-ipv4 {
+    leaf-list name-server {
+      description
+        "
+        Domain Name Servers (DNS) addresses
+        ipv4
+        Domain Name Server (DNS) IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

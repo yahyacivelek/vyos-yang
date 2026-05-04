@@ -1,0 +1,41 @@
+module vyos-netlink_queue-size {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/netlink/queue-size";
+
+  prefix "mc-netlink_queue-size";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    netlink/queue-size.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-size {
+    leaf queue-size {
+      description
+        "
+        Internal message queue size
+        u32:100-2147483647
+        Queue size
+        Queue size must be between 100 and 2147483647
+        ";
+
+      type uint32 {
+        range "100..2147483647";
+      }
+
+    }
+  }
+}

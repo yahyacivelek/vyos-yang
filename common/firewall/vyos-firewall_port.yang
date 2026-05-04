@@ -1,0 +1,42 @@
+module vyos-firewall_port {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/port";
+
+  prefix "mc-firewall_port";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/port.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping port {
+    leaf port {
+      description
+        "
+        Port
+        txt
+        Named port (any name in /etc/services, e.g., http)
+        u32:1-65535
+        Numbered port
+        <start-end>
+        Numbered port range (e.g. 1001-1005)
+        \n\n  Multiple destination ports can be specified as a comma-separated list.\n  For example: 'telnet,http,123,1001-1005'
+        ";
+
+      type string;
+    }
+  }
+}

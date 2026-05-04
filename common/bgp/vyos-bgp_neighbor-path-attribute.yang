@@ -1,0 +1,53 @@
+module vyos-bgp_neighbor-path-attribute {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-path-attribute";
+
+  prefix "mc-bgp_neighbor-path-attribute";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-path-attribute.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-path-attribute {
+    leaf-list discard {
+      description
+        "
+        Drop specified attributes from incoming UPDATE messages
+        u32:1-255
+        Attribute number
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+    leaf treat-as-withdraw {
+      description
+        "
+        Treat-as-withdraw any incoming BGP UPDATE messages that contain the specified attribute
+        u32:1-255
+        Attribute number
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

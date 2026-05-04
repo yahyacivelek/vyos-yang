@@ -1,0 +1,45 @@
+module vyos-dhcp-interface-multi {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp-interface-multi";
+
+  prefix "mc-dhcp-interface-multi";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp-interface-multi.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dhcp-interface-multi {
+    leaf-list dhcp-interface {
+      description
+        "
+        include end
+        DHCP interface supplying next-hop IP address
+        ${vyos_completion_dir}/list_interfaces
+        txt
+        DHCP interface name
+        include start from constraint/interface-name.xml.i
+        include end
+        include end
+        ";
+
+      type string {
+        pattern '(bond|br|dum|en|ersp|eth|gnv|ifb|ipoe|lan|l2tp|l2tpeth|macsec|peth|ppp|pppoe|pptp|sstp|sstpc|tun|veth|vpptap|vpptun|vti|vtun|vxlan|wg|wlan|wwan)[0-9]+(.\d+)?|pod-[-_a-zA-Z0-9]{1,11}|lo';
+      }
+
+    }
+  }
+}

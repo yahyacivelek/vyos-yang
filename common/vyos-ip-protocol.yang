@@ -1,0 +1,38 @@
+module vyos-ip-protocol {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ip-protocol";
+
+  prefix "mc-ip-protocol";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ip-protocol.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ip-protocol {
+    leaf protocol {
+      description
+        "
+        Protocol
+        txt
+        Protocol name
+        ${vyos_completion_dir}/list_protocols.sh
+        ";
+
+      type string;
+    }
+  }
+}

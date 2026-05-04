@@ -1,0 +1,41 @@
+module vyos-interface_mtu-1200-16000 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/mtu-1200-16000";
+
+  prefix "mc-interface_mtu-1200-16000";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/mtu-1200-16000.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping mtu-1200-16000 {
+    leaf mtu {
+      description
+        "
+        Maximum Transmission Unit (MTU)
+        u32:1200-16000
+        Maximum Transmission Unit in byte
+        MTU must be between 1200 and 16000
+        ";
+
+      type uint32 {
+        range "1200..16000";
+      }
+
+    }
+  }
+}

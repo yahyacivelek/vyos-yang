@@ -1,0 +1,41 @@
+module vyos-interface_base-reachable-time {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/base-reachable-time";
+
+  prefix "mc-interface_base-reachable-time";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/base-reachable-time.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping base-reachable-time {
+    leaf base-reachable-time {
+      description
+        "
+        Base reachable time in seconds
+        u32:1-86400
+        Base reachable time in seconds
+        Base reachable time must be between 1 and 86400 seconds
+        ";
+
+      type uint32 {
+        range "1..86400";
+      }
+
+    }
+  }
+}

@@ -1,0 +1,38 @@
+module vyos-qos_queue-mark-probability {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/queue-mark-probability";
+
+  prefix "mc-qos_queue-mark-probability";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/queue-mark-probability.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-mark-probability {
+    leaf mark-probability {
+      description
+        "
+        Mark probability for random detection
+        u32
+        Numeric value (1/N)
+        Mark probability must be greater than 0
+        ";
+
+      type uint32;
+    }
+  }
+}

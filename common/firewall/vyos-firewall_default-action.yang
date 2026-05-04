@@ -1,0 +1,51 @@
+module vyos-firewall_default-action {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/default-action";
+
+  prefix "mc-firewall_default-action";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/default-action.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping default-action {
+    leaf default-action {
+      description
+        "
+        Default-action for rule-set
+        drop jump reject return accept continue
+        drop
+        Drop if no prior rules are hit
+        jump
+        Jump to another chain if no prior rules are hit
+        reject
+        Drop and notify source if no prior rules are hit
+        return
+        Return from the current chain and continue at the next rule of the last chain
+        accept
+        Accept if no prior rules are hit
+        continue
+        Continue parsing next rule
+        ";
+
+      type string {
+        pattern '(drop|jump|reject|return|accept|continue)';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,44 @@
+module vyos-haproxy_mode {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/mode";
+
+  prefix "mc-haproxy_mode";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/mode.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping mode {
+    leaf mode {
+      description
+        "
+        Proxy mode
+        http tcp
+        invalid value
+        http
+        HTTP proxy mode
+        tcp
+        TCP proxy mode
+        ";
+
+      type string {
+        pattern '(http|tcp)';
+      }
+
+    }
+  }
+}

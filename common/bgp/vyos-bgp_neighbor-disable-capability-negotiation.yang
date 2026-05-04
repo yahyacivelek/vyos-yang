@@ -1,0 +1,34 @@
+module vyos-bgp_neighbor-disable-capability-negotiation {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-disable-capability-negotiation";
+
+  prefix "mc-bgp_neighbor-disable-capability-negotiation";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-disable-capability-negotiation.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-disable-capability-negotiation {
+    container disable-capability-negotiation {
+      description
+        "
+        Disable capability negotiation with this neighbor
+        ";
+
+    }
+  }
+}

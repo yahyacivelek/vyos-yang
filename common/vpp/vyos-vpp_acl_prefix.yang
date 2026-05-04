@@ -1,0 +1,39 @@
+module vyos-vpp_acl_prefix {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/acl_prefix";
+
+  prefix "mc-vpp_acl_prefix";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/acl_prefix.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping acl_prefix {
+    leaf prefix {
+      description
+        "
+        IP prefix
+        ipv4net
+        IPv4 prefix
+        ipv6net
+        IPv6 prefix
+        ";
+
+      type oc-inet:ip-prefix;
+    }
+  }
+}

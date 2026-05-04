@@ -1,0 +1,35 @@
+module vyos-accel-ppp_lcp-echo-interval-failure {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/lcp-echo-interval-failure";
+
+  prefix "mc-accel-ppp_lcp-echo-interval-failure";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/lcp-echo-interval-failure.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping lcp-echo-interval-failure {
+    leaf lcp-echo-interval {
+      description
+        "
+        LCP echo-requests/sec
+        ";
+
+      type string;
+    }
+  }
+}

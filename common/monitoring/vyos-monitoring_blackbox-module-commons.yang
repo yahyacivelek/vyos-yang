@@ -1,0 +1,41 @@
+module vyos-monitoring_blackbox-module-commons {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/monitoring/blackbox-module-commons";
+
+  prefix "mc-monitoring_blackbox-module-commons";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    monitoring/blackbox-module-commons.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping blackbox-module-commons {
+    leaf timeout {
+      description
+        "
+        Timeout in seconds for the probe request
+        u32:1-60
+        Timeout in seconds
+        Timeout must be between 1 and 60 seconds
+        ";
+
+      type uint32 {
+        range "1..60";
+      }
+
+    }
+  }
+}

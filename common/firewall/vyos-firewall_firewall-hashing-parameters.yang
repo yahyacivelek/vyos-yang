@@ -1,0 +1,49 @@
+module vyos-firewall_firewall-hashing-parameters {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/firewall-hashing-parameters";
+
+  prefix "mc-firewall_firewall-hashing-parameters";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/firewall-hashing-parameters.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping firewall-hashing-parameters {
+    leaf-list hash {
+      description
+        "
+        Define the parameters of the packet header to apply the hashing
+        source-address destination-address source-port destination-port random
+        source-address
+        Use source IP address for hashing
+        destination-address
+        Use destination IP address for hashing
+        source-port
+        Use source port for hashing
+        destination-port
+        Use destination port for hashing
+        random
+        Do not use information from ip header. Use random value.
+        ";
+
+      type string {
+        pattern '(source-address|destination-address|source-port|destination-port|random)';
+      }
+
+    }
+  }
+}

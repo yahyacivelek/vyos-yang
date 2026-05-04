@@ -1,0 +1,59 @@
+module vyos-accel-ppp_extended-scripts {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/extended-scripts";
+
+  prefix "mc-accel-ppp_extended-scripts";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/extended-scripts.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping extended-scripts {
+    leaf on-pre-up {
+      description
+        "
+        Script to run before session interface comes up
+        ";
+
+      type string;
+    }
+    leaf on-up {
+      description
+        "
+        Script to run when session interface is completely configured and started
+        ";
+
+      type string;
+    }
+    leaf on-down {
+      description
+        "
+        Script to run when session interface going to terminate
+        ";
+
+      type string;
+    }
+    leaf on-change {
+      description
+        "
+        Script to run when session interface changed by RADIUS CoA handling
+        ";
+
+      type string;
+    }
+  }
+}

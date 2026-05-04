@@ -1,0 +1,43 @@
+module vyos-snmp_privacy-type {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/snmp/privacy-type";
+
+  prefix "mc-snmp_privacy-type";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    snmp/privacy-type.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping privacy-type {
+    leaf type {
+      description
+        "
+        Defines the protocol for privacy
+        des aes
+        des
+        Data Encryption Standard
+        aes
+        Advanced Encryption Standard
+        ";
+
+      type string {
+        pattern '(des|aes)';
+      }
+
+    }
+  }
+}

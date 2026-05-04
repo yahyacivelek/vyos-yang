@@ -1,0 +1,38 @@
+module vyos-qos_target {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/target";
+
+  prefix "mc-qos_target";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/target.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping target {
+    leaf target {
+      description
+        "
+        Acceptable minimum standing/persistent queue delay
+        u32
+        Queue delay in milliseconds
+        Delay must be in range 0 to 4294967295
+        ";
+
+      type uint32;
+    }
+  }
+}

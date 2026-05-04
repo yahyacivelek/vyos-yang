@@ -1,0 +1,37 @@
+module vyos-qos_class-match-ipv6-address {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/class-match-ipv6-address";
+
+  prefix "mc-qos_class-match-ipv6-address";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/class-match-ipv6-address.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping class-match-ipv6-address {
+    leaf address {
+      description
+        "
+        IPv6 destination address for this match
+        ipv6net
+        IPv6 address and prefix length
+        ";
+
+      type oc-inet:ipv6-prefix;
+    }
+  }
+}

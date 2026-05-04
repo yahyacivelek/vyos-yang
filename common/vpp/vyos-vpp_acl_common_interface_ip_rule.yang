@@ -1,0 +1,51 @@
+module vyos-vpp_acl_common_interface_ip_rule {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vpp/acl_common_interface_ip_rule";
+
+  prefix "mc-vpp_acl_common_interface_ip_rule";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vpp/acl_common_interface_ip_rule.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping acl_common_interface_ip_rule {
+    list acl-tag {
+      description
+        "
+        ACL rule (tag) number
+        u32
+        Number
+        Number must be between 1 and 4294967295
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf tag-name {
+        description
+          "
+          ACL tag name
+          vpp acl ip tag-name
+          ";
+
+        type string;
+      }
+    }
+  }
+}

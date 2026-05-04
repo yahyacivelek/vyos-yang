@@ -1,0 +1,36 @@
+module vyos-interface_inbound-interface {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/inbound-interface";
+
+  prefix "mc-interface_inbound-interface";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/inbound-interface.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping inbound-interface {
+    leaf inbound-interface {
+      description
+        "
+        Inbound Interface
+        ${vyos_completion_dir}/list_interfaces
+        ";
+
+      type string;
+    }
+  }
+}

@@ -1,0 +1,118 @@
+module vyos-interface_dhcp-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/dhcp-options";
+
+  prefix "mc-interface_dhcp-options";
+
+  import vyos-interface_default-route-distance { prefix mc-interface_default-route-distance; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/dhcp-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dhcp-options {
+    leaf client-id {
+      description
+        "
+        Identifier used by client to identify itself to the DHCP server
+        txt
+        DHCP option string
+        include start from constraint/dhcp-client-string-option.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9.\s]+';
+        pattern '([a-fA-F0-9][a-fA-F0-9]:){2,}[a-fA-F0-9][a-fA-F0-9]';
+      }
+
+    }
+    leaf host-name {
+      description
+        "
+        Override system host-name sent to DHCP server
+        include start from constraint/host-name.xml.i
+        include end
+        Host-name must be alphanumeric and can contain hyphens
+        ";
+
+      type string {
+        pattern '[A-Za-z0-9][-.A-Za-z0-9]*[A-Za-z0-9]';
+      }
+
+    }
+    container mtu {
+      description
+        "
+        Use MTU value from DHCP server - ignore interface setting
+        ";
+
+    }
+    leaf vendor-class-id {
+      description
+        "
+        Identify the vendor client type to the DHCP server
+        txt
+        DHCP option string
+        include start from constraint/dhcp-client-string-option.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9.\s]+';
+        pattern '([a-fA-F0-9][a-fA-F0-9]:){2,}[a-fA-F0-9][a-fA-F0-9]';
+      }
+
+    }
+    leaf user-class {
+      description
+        "
+        Identify to the DHCP server, user configurable option
+        txt
+        DHCP option string
+        include start from constraint/dhcp-client-string-option.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9.\s]+';
+        pattern '([a-fA-F0-9][a-fA-F0-9]:){2,}[a-fA-F0-9][a-fA-F0-9]';
+      }
+
+    }
+    container no-default-route {
+      description
+        "
+        Do not install default route to system
+        ";
+
+    }
+    uses mc-interface_default-route-distance:default-route-distance;
+
+    leaf-list reject {
+      description
+        "
+        IP addresses or subnets from which to reject DHCP leases
+        ipv4
+        IPv4 address to match
+        ipv4net
+        IPv4 prefix to match
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+module vyos-policy_network {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/network";
+
+  prefix "mc-policy_network";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/network.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping network {
+    leaf network {
+      description
+        "
+        Network/netmask to match (requires inverse-mask be defined)
+        ipv4net
+        Inverse-mask to match
+        ";
+
+      type oc-inet:ipv4-prefix;
+    }
+  }
+}

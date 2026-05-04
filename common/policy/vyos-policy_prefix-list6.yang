@@ -1,0 +1,38 @@
+module vyos-policy_prefix-list6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/prefix-list6";
+
+  prefix "mc-policy_prefix-list6";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/prefix-list6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping prefix-list6 {
+    leaf prefix-list6 {
+      description
+        "
+        Prefix-list to use
+        txt
+        Prefix-list to apply (IPv6)
+        policy prefix-list6
+        ";
+
+      type string;
+    }
+  }
+}

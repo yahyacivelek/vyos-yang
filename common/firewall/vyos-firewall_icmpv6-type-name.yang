@@ -1,0 +1,75 @@
+module vyos-firewall_icmpv6-type-name {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/icmpv6-type-name";
+
+  prefix "mc-firewall_icmpv6-type-name";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/icmpv6-type-name.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping icmpv6-type-name {
+    leaf type-name {
+      description
+        "
+        ICMPv6 type-name
+        destination-unreachable packet-too-big time-exceeded echo-request echo-reply mld-listener-query mld-listener-report mld-listener-reduction nd-router-solicit nd-router-advert nd-neighbor-solicit nd-neighbor-advert nd-redirect parameter-problem router-renumbering ind-neighbor-solicit ind-neighbor-advert mld2-listener-report
+        destination-unreachable
+        ICMPv6 type 1: destination-unreachable
+        packet-too-big
+        ICMPv6 type 2: packet-too-big
+        time-exceeded
+        ICMPv6 type 3: time-exceeded
+        echo-request
+        ICMPv6 type 128: echo-request
+        echo-reply
+        ICMPv6 type 129: echo-reply
+        mld-listener-query
+        ICMPv6 type 130: mld-listener-query
+        mld-listener-report
+        ICMPv6 type 131: mld-listener-report
+        mld-listener-reduction
+        ICMPv6 type 132: mld-listener-reduction
+        nd-router-solicit
+        ICMPv6 type 133: nd-router-solicit
+        nd-router-advert
+        ICMPv6 type 134: nd-router-advert
+        nd-neighbor-solicit
+        ICMPv6 type 135: nd-neighbor-solicit
+        nd-neighbor-advert
+        ICMPv6 type 136: nd-neighbor-advert
+        nd-redirect
+        ICMPv6 type 137: nd-redirect
+        parameter-problem
+        ICMPv6 type 4: parameter-problem
+        router-renumbering
+        ICMPv6 type 138: router-renumbering
+        ind-neighbor-solicit
+        ICMPv6 type 141: ind-neighbor-solicit
+        ind-neighbor-advert
+        ICMPv6 type 142: ind-neighbor-advert
+        mld2-listener-report
+        ICMPv6 type 143: mld2-listener-report
+        ";
+
+      type string {
+        pattern '(destination-unreachable|packet-too-big|time-exceeded|echo-request|echo-reply|mld-listener-query|mld-listener-report|mld-listener-reduction|nd-router-solicit|nd-router-advert|nd-neighbor-solicit|nd-neighbor-advert|nd-redirect|parameter-problem|router-renumbering|ind-neighbor-solicit|ind-neighbor-advert|mld2-listener-report)';
+      }
+
+    }
+  }
+}

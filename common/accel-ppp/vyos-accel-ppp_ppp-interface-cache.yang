@@ -1,0 +1,40 @@
+module vyos-accel-ppp_ppp-interface-cache {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/ppp-interface-cache";
+
+  prefix "mc-accel-ppp_ppp-interface-cache";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/ppp-interface-cache.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ppp-interface-cache {
+    leaf interface-cache {
+      description
+        "
+        PPP interface cache
+        u32:1-256000
+        Count of interfaces to keep in cache
+        ";
+
+      type uint32 {
+        range "1..256000";
+      }
+
+    }
+  }
+}

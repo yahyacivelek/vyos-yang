@@ -1,0 +1,45 @@
+module vyos-firewall_action-accept-drop-reject {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/action-accept-drop-reject";
+
+  prefix "mc-firewall_action-accept-drop-reject";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/action-accept-drop-reject.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping action-accept-drop-reject {
+    leaf action {
+      description
+        "
+        Action for packets
+        accept drop reject
+        accept
+        Action to accept
+        drop
+        Action to drop
+        reject
+        Action to reject
+        ";
+
+      type string {
+        pattern '(accept|drop|reject)';
+      }
+
+    }
+  }
+}

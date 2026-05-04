@@ -1,0 +1,38 @@
+module vyos-source-address-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/source-address-ipv6";
+
+  prefix "mc-source-address-ipv6";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    source-address-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-address-ipv6 {
+    leaf source-address {
+      description
+        "
+        IPv6 address used to initiate connection
+        ${vyos_completion_dir}/list_local_ips.sh --ipv6
+        ipv6
+        IPv6 source address
+        ";
+
+      type oc-inet:ipv6-address;
+    }
+  }
+}

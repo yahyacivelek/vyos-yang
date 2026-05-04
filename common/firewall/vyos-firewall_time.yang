@@ -1,0 +1,91 @@
+module vyos-firewall_time {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/time";
+
+  prefix "mc-firewall_time";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/time.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping time {
+    leaf startdate {
+      description
+        "
+        Date to start matching rule
+        txt
+        Enter date using following notation - YYYY-MM-DD
+        ";
+
+      type string {
+        pattern '(\d{4}\-\d{2}\-\d{2})';
+      }
+
+    }
+    leaf starttime {
+      description
+        "
+        Time of day to start matching rule
+        txt
+        Enter time using using 24 hour notation - hh:mm:ss
+        ";
+
+      type string {
+        pattern '([0-2][0-9](\:[0-5][0-9]){1,2})';
+      }
+
+    }
+    leaf stopdate {
+      description
+        "
+        Date to stop matching rule
+        txt
+        Enter date using following notation - YYYY-MM-DD
+        ";
+
+      type string {
+        pattern '(\d{4}\-\d{2}\-\d{2})';
+      }
+
+    }
+    leaf stoptime {
+      description
+        "
+        Time of day to stop matching rule
+        txt
+        Enter time using using 24 hour notation - hh:mm:ss
+        ";
+
+      type string {
+        pattern '([0-2][0-9](\:[0-5][0-9]){1,2})';
+      }
+
+    }
+    leaf weekdays {
+      description
+        "
+        Comma separated weekdays to match rule on
+        txt
+        Name of day (Monday, Tuesday, Wednesday, Thursdays, Friday, Saturday, Sunday)
+        u32:0-6
+        Day number (0 = Sunday ... 6 = Saturday)
+        ";
+
+      type string;
+    }
+  }
+}

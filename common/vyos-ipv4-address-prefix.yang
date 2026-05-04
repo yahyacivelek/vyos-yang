@@ -1,0 +1,39 @@
+module vyos-ipv4-address-prefix {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipv4-address-prefix";
+
+  prefix "mc-ipv4-address-prefix";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipv4-address-prefix.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv4-address-prefix {
+    leaf address {
+      description
+        "
+        IP address, prefix
+        ipv4
+        IPv4 address to match
+        ipv4net
+        IPv4 prefix to match
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

@@ -1,0 +1,44 @@
+module vyos-bgp_afi-route-map-import {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-route-map-import";
+
+  prefix "mc-bgp_afi-route-map-import";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-route-map-import.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-route-map-import {
+    leaf import {
+      description
+        "
+        Route-map to filter incoming route updates
+        policy route-map
+        txt
+        Route map name
+        include start from constraint/alpha-numeric-hyphen-underscore-dot.xml.i
+        include end
+        Name of route-map can only contain alpha-numeric letters, hyphen and underscores
+        ";
+
+      type string {
+        pattern '[-_a-zA-Z0-9][\w\-\.\+]*';
+      }
+
+    }
+  }
+}

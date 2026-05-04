@@ -1,0 +1,99 @@
+module vyos-merged_set-packet-modifications-conn-mark_and_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-table-and-vrf_and_set-packet-modifications-tcp-mss {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/set-packet-modifications-conn-mark_and_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-table-and-vrf_and_set-packet-modifications-tcp-mss";
+
+  prefix "mc-merged_set-packet-modifications-conn-mark_and_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-table-and-vrf_and_set-packet-modifications-tcp-mss";
+
+  import vyos-firewall_vrf { prefix mc-firewall_vrf; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/set-packet-modifications-conn-mark_and_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-table-and-vrf_and_set-packet-modifications-tcp-mss.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping set-packet-modifications-conn-mark_and_set-packet-modifications-dscp_and_set-packet-modifications-mark_and_set-packet-modifications-table-and-vrf_and_set-packet-modifications-tcp-mss {
+    leaf connection-mark {
+      description
+        "
+        Set connection mark
+        u32:0-2147483647
+        Connection mark
+        ";
+
+      type uint32 {
+        range "0..2147483647";
+      }
+
+    }
+    leaf dscp {
+      description
+        "
+        Set DSCP (Packet Differentiated Services Codepoint) bits
+        u32:0-63
+        DSCP number
+        ";
+
+      type uint32 {
+        range "0..63";
+      }
+
+    }
+    leaf mark {
+      description
+        "
+        Set packet mark
+        u32:1-2147483647
+        Packet mark
+        ";
+
+      type uint32 {
+        range "1..2147483647";
+      }
+
+    }
+    leaf table {
+      description
+        "
+        Set the routing table for matched packets
+        u32:1-200
+        Table number
+        main
+        Main table
+        main
+        protocols static table
+        ";
+
+      type uint32 {
+        range "1..200";
+      }
+
+    }
+    uses mc-firewall_vrf:vrf;
+
+    leaf tcp-mss {
+      description
+        "
+        Set TCP Maximum Segment Size
+        u32:500-1460
+        Explicitly set TCP MSS value
+        ";
+
+      type uint32 {
+        range "500..1460";
+      }
+
+    }
+  }
+}

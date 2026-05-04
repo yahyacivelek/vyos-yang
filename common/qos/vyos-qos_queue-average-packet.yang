@@ -1,0 +1,41 @@
+module vyos-qos_queue-average-packet {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/queue-average-packet";
+
+  prefix "mc-qos_queue-average-packet";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/queue-average-packet.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-average-packet {
+    leaf average-packet {
+      description
+        "
+        Average packet size (bytes)
+        u32:16-10240
+        Average packet size in bytes
+        Average packet size must be between 16 and 10240
+        ";
+
+      type uint32 {
+        range "16..10240";
+      }
+
+    }
+  }
+}

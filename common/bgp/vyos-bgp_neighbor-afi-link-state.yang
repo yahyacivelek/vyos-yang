@@ -1,0 +1,37 @@
+module vyos-bgp_neighbor-afi-link-state {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-afi-link-state";
+
+  prefix "mc-bgp_neighbor-afi-link-state";
+
+  import vyos-bgp_afi-nexthop-self { prefix mc-bgp_afi-nexthop-self; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-afi-link-state.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-afi-link-state {
+    container nexthop-self {
+      description
+        "
+        Disable the next hop calculation for this peer
+        ";
+
+      uses mc-bgp_afi-nexthop-self:afi-nexthop-self;
+
+    }
+  }
+}

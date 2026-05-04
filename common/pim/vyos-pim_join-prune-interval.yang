@@ -1,0 +1,40 @@
+module vyos-pim_join-prune-interval {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/pim/join-prune-interval";
+
+  prefix "mc-pim_join-prune-interval";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    pim/join-prune-interval.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping join-prune-interval {
+    leaf join-prune-interval {
+      description
+        "
+        Join prune send interval
+        u32:1-65535
+        Interval in seconds
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

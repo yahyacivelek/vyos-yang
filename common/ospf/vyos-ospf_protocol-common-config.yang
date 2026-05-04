@@ -1,0 +1,40 @@
+module vyos-ospf_protocol-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/protocol-common-config";
+
+  prefix "mc-ospf_protocol-common-config";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/protocol-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-common-config {
+    leaf timer {
+      description
+        "
+        Delay timer
+        u32:5-1800
+        Timer interval in seconds
+        ";
+
+      type uint32 {
+        range "5..1800";
+      }
+
+    }
+  }
+}

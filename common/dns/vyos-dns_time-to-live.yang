@@ -1,0 +1,40 @@
+module vyos-dns_time-to-live {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dns/time-to-live";
+
+  prefix "mc-dns_time-to-live";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dns/time-to-live.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping time-to-live {
+    leaf ttl {
+      description
+        "
+        Time-to-live (TTL)
+        u32:0-2147483647
+        TTL in seconds
+        ";
+
+      type uint32 {
+        range "0..2147483647";
+      }
+
+    }
+  }
+}

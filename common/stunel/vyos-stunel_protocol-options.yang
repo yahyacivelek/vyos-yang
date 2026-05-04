@@ -1,0 +1,90 @@
+module vyos-stunel_protocol-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/stunel/protocol-options";
+
+  prefix "mc-stunel_protocol-options";
+
+  import vyos-port-number { prefix mc-port-number; }
+  import vyos-stunnel_address { prefix mc-stunnel_address; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    stunel/protocol-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping protocol-options {
+    leaf authentication {
+      description
+        "
+        Authentication type for the protocol negotiations
+        basic ntlm plain login
+        basic
+        The default 'connect' authentication type
+        ntlm
+        Supported authentication types for the 'connect' protocol
+        plain
+        The default 'smtp' authentication type
+        login
+        Supported authentication types for the 'smtp' protocol
+        ";
+
+      type string {
+        pattern '(basic|ntlm|plain|login)';
+      }
+
+    }
+    leaf domain {
+      description
+        "
+        Domain for the 'connect' protocol.
+        domain
+        domain
+        ";
+
+      type string;
+    }
+    container host {
+      description
+        "
+        Destination address for the 'connect' protocol
+        ";
+
+      uses mc-stunnel_address:address;
+
+      uses mc-port-number:port-number;
+
+    }
+    leaf password {
+      description
+        "
+        Password for the protocol negotiations
+        txt
+        Authentication password
+        ";
+
+      type string;
+    }
+    leaf username {
+      description
+        "
+        Username for the protocol negotiations
+        txt
+        Authentication username
+        ";
+
+      type string;
+    }
+  }
+}

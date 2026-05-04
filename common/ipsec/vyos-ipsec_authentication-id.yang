@@ -1,0 +1,37 @@
+module vyos-ipsec_authentication-id {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ipsec/authentication-id";
+
+  prefix "mc-ipsec_authentication-id";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ipsec/authentication-id.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping authentication-id {
+    leaf local-id {
+      description
+        "
+        Local ID for peer authentication
+        txt
+        Local ID used for peer authentication
+        ";
+
+      type string;
+    }
+  }
+}

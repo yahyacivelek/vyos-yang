@@ -1,0 +1,40 @@
+module vyos-static_static-route-distance {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/static/static-route-distance";
+
+  prefix "mc-static_static-route-distance";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    static/static-route-distance.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping static-route-distance {
+    leaf distance {
+      description
+        "
+        Distance for this route
+        u32:1-255
+        Distance for this route
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

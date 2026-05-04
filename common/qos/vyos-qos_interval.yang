@@ -1,0 +1,38 @@
+module vyos-qos_interval {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/interval";
+
+  prefix "mc-qos_interval";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/interval.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping interval {
+    leaf interval {
+      description
+        "
+        Interval used to measure the delay
+        u32
+        Interval in milliseconds
+        Interval must be in range 0 to 4294967295
+        ";
+
+      type uint32;
+    }
+  }
+}

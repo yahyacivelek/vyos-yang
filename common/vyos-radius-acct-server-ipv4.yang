@@ -1,0 +1,57 @@
+module vyos-radius-acct-server-ipv4 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/radius-acct-server-ipv4";
+
+  prefix "mc-radius-acct-server-ipv4";
+
+  import vyos-radius-server-acct-port { prefix mc-radius-server-acct-port; }
+  import vyos-radius-server-key { prefix mc-radius-server-key; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    radius-acct-server-ipv4.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-acct-server-ipv4 {
+    list server {
+      description
+        "
+        RADIUS server configuration
+        ipv4
+        RADIUS server IPv4 address
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      uses mc-radius-server-key:radius-server-key;
+
+      uses mc-radius-server-acct-port:radius-server-acct-port;
+
+    }
+  }
+}

@@ -1,0 +1,47 @@
+module vyos-accel-ppp_auth-protocols {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/auth-protocols";
+
+  prefix "mc-accel-ppp_auth-protocols";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/auth-protocols.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping auth-protocols {
+    leaf-list protocols {
+      description
+        "
+        Authentication protocol for remote access peer
+        pap chap mschap mschap-v2
+        pap
+        Authentication via PAP (Password Authentication Protocol)
+        chap
+        Authentication via CHAP (Challenge Handshake Authentication Protocol)
+        mschap
+        Authentication via MS-CHAP (Microsoft Challenge Handshake Authentication Protocol)
+        mschap-v2
+        Authentication via MS-CHAPv2 (Microsoft Challenge Handshake Authentication Protocol, version 2)
+        ";
+
+      type string {
+        pattern '(pap|chap|mschap|mschap-v2)';
+      }
+
+    }
+  }
+}

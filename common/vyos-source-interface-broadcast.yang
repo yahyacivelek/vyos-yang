@@ -1,0 +1,38 @@
+module vyos-source-interface-broadcast {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/source-interface-broadcast";
+
+  prefix "mc-source-interface-broadcast";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    source-interface-broadcast.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-interface-broadcast {
+    leaf source-interface {
+      description
+        "
+        Physical interface the traffic will go through
+        interface
+        Interface name
+        ${vyos_completion_dir}/list_interfaces --broadcast
+        ";
+
+      type string;
+    }
+  }
+}

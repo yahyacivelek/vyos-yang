@@ -1,0 +1,57 @@
+module vyos-merged_action-forward_and_action {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/action-forward_and_action";
+
+  prefix "mc-merged_action-forward_and_action";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/action-forward_and_action.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping action-forward_and_action {
+    leaf action {
+      description
+        "
+        Rule action
+        accept continue jump reject return drop queue offload synproxy
+        accept
+        Accept matching entries
+        continue
+        Continue parsing next rule
+        jump
+        Jump to another chain
+        reject
+        Reject matching entries
+        return
+        Return from the current chain and continue at the next rule of the last chain
+        drop
+        Drop matching entries
+        queue
+        Enqueue packet to userspace
+        offload
+        Offload packet via flowtable
+        synproxy
+        Synproxy connections
+        ";
+
+      type string {
+        pattern '(accept|continue|jump|reject|return|drop|queue|offload|synproxy)';
+      }
+
+    }
+  }
+}

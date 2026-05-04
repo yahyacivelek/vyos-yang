@@ -1,0 +1,606 @@
+module vyos-firewall_global-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/global-options";
+
+  prefix "mc-firewall_global-options";
+
+  import vyos-firewall_timeout-common-protocols { prefix mc-firewall_timeout-common-protocols; }
+  import vyos-firewall_rule-log-level { prefix mc-firewall_rule-log-level; }
+  import vyos-firewall_log { prefix mc-firewall_log; }
+  import vyos-firewall_action-accept-drop-reject { prefix mc-firewall_action-accept-drop-reject; }
+  import vyos-firewall_offload-target { prefix mc-firewall_offload-target; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/global-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping global-options {
+    leaf all-ping {
+      description
+        "
+        Policy for handling of all IPv4 ICMP echo requests
+        enable disable
+        enable
+        Enable processing of all IPv4 ICMP echo requests
+        disable
+        Disable processing of all IPv4 ICMP echo requests
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf broadcast-ping {
+      description
+        "
+        Policy for handling broadcast IPv4 ICMP echo and timestamp requests
+        enable disable
+        enable
+        Enable processing of broadcast IPv4 ICMP echo/timestamp requests
+        disable
+        Disable processing of broadcast IPv4 ICMP echo/timestamp requests
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    container apply-to-bridged-traffic {
+      description
+        "
+        Apply configured firewall rules to traffic switched by bridges
+        ";
+
+      container accept-invalid {
+        description
+          "
+          Accept connections despite they are marked as invalid
+          ";
+
+        leaf-list ethernet-type {
+          description
+            "
+            Ethernet type
+            arp dhcp pppoe 802.1q 802.1ad pppoe-discovery wol
+            arp
+            Address Resolution Protocol (ARP)
+            dhcp
+            Dynamic Host Configuration Protocol (DHCP)
+            pppoe
+            Point to Point over Ethernet (PPPoE) Session
+            pppoe-discovery
+            PPPoE Discovery
+            802.1q
+            Customer VLAN tag type (802.1Q)
+            802.1ad
+            Service VLAN tag type (802.1ad)
+            wol
+            Wake-on-LAN magic packet
+            ";
+
+          type string {
+            pattern '(arp|dhcp|pppoe|pppoe-discovery|802.1q|802.1ad|wol)';
+          }
+
+        }
+      }
+      container ipv4 {
+        description
+          "
+          Apply configured IPv4 firewall rules
+          ";
+
+      }
+      container ipv6 {
+        description
+          "
+          Apply configured IPv6 firewall rules
+          ";
+
+      }
+    }
+    leaf directed-broadcast {
+      description
+        "
+        Policy for handling IPv4 directed broadcast forwarding on all interfaces
+        enable disable
+        enable
+        Enable IPv4 directed broadcast forwarding on all interfaces
+        disable
+        Disable IPv4 directed broadcast forwarding on all interfaces
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    container geoip {
+      description
+        "
+        GeoIP options
+        ";
+
+      leaf provider {
+        description
+          "
+          GeoIP database provider
+          db-ip maxmind
+          db-ip
+          Use GeoIP database by DB-IP.com
+          maxmind
+          Use GeoIP database by MaxMind (Requires API key)
+          ";
+
+        type string {
+          pattern '(db-ip|maxmind)';
+        }
+
+      }
+      leaf maxmind-account-id {
+        description
+          "
+          Account ID for MaxMind GeoIP database
+          ";
+
+        type string;
+      }
+      leaf maxmind-license-key {
+        description
+          "
+          License key for MaxMind GeoIP database
+          ";
+
+        type string;
+      }
+      container maxmind-lite {
+        description
+          "
+          Use MaxMind GeoLite2 database
+          ";
+
+      }
+    }
+    leaf ip-src-route {
+      description
+        "
+        Policy for handling IPv4 packets with source route option
+        enable disable
+        enable
+        Enable processing of IPv4 packets with source route option
+        disable
+        Disable processing of IPv4 packets with source route option
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf log-martians {
+      description
+        "
+        Policy for logging IPv4 packets with invalid addresses
+        enable disable
+        enable
+        Enable logging of IPv4 packets with invalid addresses
+        disable
+        Disable logging of Ipv4 packets with invalid addresses
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf receive-redirects {
+      description
+        "
+        Policy for handling received IPv4 ICMP redirect messages
+        enable disable
+        enable
+        Enable processing of received IPv4 ICMP redirect messages
+        disable
+        Disable processing of received IPv4 ICMP redirect messages
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    container resolver-cache {
+      description
+        "
+        Retains last successful value if domain resolution fails
+        ";
+
+    }
+    leaf resolver-interval {
+      description
+        "
+        Domain resolver update interval
+        u32:10-3600
+        Interval (seconds)
+        ";
+
+      type uint32 {
+        range "10..3600";
+      }
+
+    }
+    leaf send-redirects {
+      description
+        "
+        Policy for sending IPv4 ICMP redirect messages
+        enable disable
+        enable
+        Enable sending IPv4 ICMP redirect messages
+        disable
+        Disable sending IPv4 ICMP redirect messages
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf source-validation {
+      description
+        "
+        Policy for IPv4 source validation by reversed path, as specified in RFC3704
+        strict loose disable
+        strict
+        Enable IPv4 Strict Reverse Path Forwarding as defined in RFC3704
+        loose
+        Enable IPv4 Loose Reverse Path Forwarding as defined in RFC3704
+        disable
+        No IPv4 source validation
+        ";
+
+      type string {
+        pattern '(strict|loose|disable)';
+      }
+
+    }
+    container state-policy {
+      description
+        "
+        Global firewall state-policy
+        ";
+
+      container offload {
+        description
+          "
+          All stateful forward traffic is offloaded to a flowtable
+          ";
+
+        uses mc-firewall_offload-target:offload-target;
+
+      }
+      container established {
+        description
+          "
+          Global firewall policy for packets part of an established connection
+          ";
+
+        uses mc-firewall_action-accept-drop-reject:action-accept-drop-reject;
+
+        container log {
+          description
+            "
+            Log packets hitting this rule
+            ";
+
+          uses mc-firewall_log:log;
+
+        }
+        uses mc-firewall_rule-log-level:rule-log-level;
+
+      }
+      container invalid {
+        description
+          "
+          Global firewall policy for packets part of an invalid connection
+          ";
+
+        uses mc-firewall_action-accept-drop-reject:action-accept-drop-reject;
+
+        container log {
+          description
+            "
+            Log packets hitting this rule
+            ";
+
+          uses mc-firewall_log:log;
+
+        }
+        uses mc-firewall_rule-log-level:rule-log-level;
+
+      }
+      container related {
+        description
+          "
+          Global firewall policy for packets part of a related connection
+          ";
+
+        uses mc-firewall_action-accept-drop-reject:action-accept-drop-reject;
+
+        container log {
+          description
+            "
+            Log packets hitting this rule
+            ";
+
+          uses mc-firewall_log:log;
+
+        }
+        uses mc-firewall_rule-log-level:rule-log-level;
+
+      }
+    }
+    leaf syn-cookies {
+      description
+        "
+        Policy for using TCP SYN cookies with IPv4
+        enable disable
+        enable
+        Enable use of TCP SYN cookies with IPv4
+        disable
+        Disable use of TCP SYN cookies with IPv4
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    container timeout {
+      description
+        "
+        Connection timeout options
+        ";
+
+      uses mc-firewall_timeout-common-protocols:timeout-common-protocols;
+
+      leaf other {
+        description
+          "
+          Generic connection timeout in seconds
+          u32:1-21474836
+          Generic connection timeout in seconds
+          ";
+
+        type uint32 {
+          range "1..21474836";
+        }
+
+      }
+      container tcp {
+        description
+          "
+          TCP connection timeout options
+          ";
+
+        leaf close-wait {
+          description
+            "
+            TCP CLOSE-WAIT timeout in seconds
+            u32:1-21474836
+            TCP CLOSE-WAIT timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf close {
+          description
+            "
+            TCP CLOSE timeout in seconds
+            u32:1-21474836
+            TCP CLOSE timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf established {
+          description
+            "
+            TCP ESTABLISHED timeout in seconds
+            u32:1-21474836
+            TCP ESTABLISHED timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf fin-wait {
+          description
+            "
+            TCP FIN-WAIT timeout in seconds
+            u32:1-21474836
+            TCP FIN-WAIT timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf last-ack {
+          description
+            "
+            TCP LAST-ACK timeout in seconds
+            u32:1-21474836
+            TCP LAST-ACK timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf syn-recv {
+          description
+            "
+            TCP SYN-RECEIVED timeout in seconds
+            u32:1-21474836
+            TCP SYN-RECEIVED timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf syn-sent {
+          description
+            "
+            TCP SYN-SENT timeout in seconds
+            u32:1-21474836
+            TCP SYN-SENT timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf time-wait {
+          description
+            "
+            TCP TIME-WAIT timeout in seconds
+            u32:1-21474836
+            TCP TIME-WAIT timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+      }
+      container udp {
+        description
+          "
+          UDP timeout options
+          ";
+
+        leaf other {
+          description
+            "
+            UDP generic timeout in seconds
+            u32:1-21474836
+            UDP generic timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+        leaf stream {
+          description
+            "
+            UDP stream timeout in seconds
+            u32:1-21474836
+            UDP stream timeout in seconds
+            ";
+
+          type uint32 {
+            range "1..21474836";
+          }
+
+        }
+      }
+    }
+    leaf twa-hazards-protection {
+      description
+        "
+        RFC1337 TCP TIME-WAIT assassination hazards protection
+        enable disable
+        enable
+        Enable RFC1337 TIME-WAIT hazards protection
+        disable
+        Disable RFC1337 TIME-WAIT hazards protection
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf ipv6-receive-redirects {
+      description
+        "
+        Policy for handling received ICMPv6 redirect messages
+        enable disable
+        enable
+        Enable processing of received ICMPv6 redirect messages
+        disable
+        Disable processing of received ICMPv6 redirect messages
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+    leaf ipv6-source-validation {
+      description
+        "
+        Policy for IPv6 source validation by reversed path, as specified in RFC3704
+        strict loose disable
+        strict
+        Enable IPv6 Strict Reverse Path Forwarding as defined in RFC3704
+        loose
+        Enable IPv6 Loose Reverse Path Forwarding as defined in RFC3704
+        disable
+        No IPv6 source validation
+        ";
+
+      type string {
+        pattern '(strict|loose|disable)';
+      }
+
+    }
+    leaf ipv6-src-route {
+      description
+        "
+        Policy for handling IPv6 packets with routing extension header
+        enable disable
+        enable
+        Enable processing of IPv6 packets with routing header type 2
+        disable
+        Disable processing of IPv6 packets with routing header
+        ";
+
+      type string {
+        pattern '(enable|disable)';
+      }
+
+    }
+  }
+}

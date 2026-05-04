@@ -1,0 +1,34 @@
+module vyos-bgp_bmp-monitor-afi-policy {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/bmp-monitor-afi-policy";
+
+  prefix "mc-bgp_bmp-monitor-afi-policy";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/bmp-monitor-afi-policy.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping bmp-monitor-afi-policy {
+    container local-rib {
+      description
+        "
+        Enable BMP monitoring of local RIB
+        ";
+
+    }
+  }
+}

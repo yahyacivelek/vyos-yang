@@ -1,0 +1,59 @@
+module vyos-nat-translation-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/nat-translation-options";
+
+  prefix "mc-nat-translation-options";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    nat-translation-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat-translation-options {
+    leaf address-mapping {
+      description
+        "
+        Address mapping options
+        persistent random
+        persistent
+        Gives a client the same source or destination-address for each connection
+        random
+        Random source or destination address allocation for each connection
+        ";
+
+      type string {
+        pattern '(persistent|random)';
+      }
+
+    }
+    leaf port-mapping {
+      description
+        "
+        Port mapping options
+        random none
+        random
+        Randomize source port mapping
+        none
+        Do not apply port randomization
+        ";
+
+      type string {
+        pattern '(random|none)';
+      }
+
+    }
+  }
+}

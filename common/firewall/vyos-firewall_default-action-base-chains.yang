@@ -1,0 +1,43 @@
+module vyos-firewall_default-action-base-chains {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/default-action-base-chains";
+
+  prefix "mc-firewall_default-action-base-chains";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/default-action-base-chains.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping default-action-base-chains {
+    leaf default-action {
+      description
+        "
+        Default-action for rule-set
+        drop accept
+        drop
+        Drop if no prior rules are hit
+        accept
+        Accept if no prior rules are hit
+        ";
+
+      type string {
+        pattern '(drop|accept)';
+      }
+
+    }
+  }
+}

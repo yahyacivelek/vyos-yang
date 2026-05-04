@@ -1,0 +1,98 @@
+module vyos-interface_ipv6-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv6-options";
+
+  prefix "mc-interface_ipv6-options";
+
+  import vyos-interface_ipv6-address-no-default-link-local { prefix mc-interface_ipv6-address-no-default-link-local; }
+  import vyos-interface_ipv6-address-eui64 { prefix mc-interface_ipv6-address-eui64; }
+  import vyos-interface_ipv6-address-autoconf { prefix mc-interface_ipv6-address-autoconf; }
+  import vyos-interface_source-validation { prefix mc-interface_source-validation; }
+  import vyos-interface_ipv6-dup-addr-detect-transmits { prefix mc-interface_ipv6-dup-addr-detect-transmits; }
+  import vyos-interface_ipv6-accept-dad { prefix mc-interface_ipv6-accept-dad; }
+  import vyos-interface_disable-forwarding { prefix mc-interface_disable-forwarding; }
+  import vyos-interface_base-reachable-time { prefix mc-interface_base-reachable-time; }
+  import vyos-interface_adjust-mss { prefix mc-interface_adjust-mss; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv6-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv6-options {
+    uses mc-interface_adjust-mss:adjust-mss;
+
+    leaf adjust-mss {
+      description
+        "
+        Adjust TCP MSS value
+        clamp-mss-to-pmtu
+        clamp-mss-to-pmtu
+        Automatically sets the MSS to the proper value
+        u32:536-65535
+        TCP Maximum segment size in bytes
+        ";
+
+      type string {
+        pattern '(clamp-mss-to-pmtu)';
+      }
+
+    }
+    uses mc-interface_base-reachable-time:base-reachable-time;
+
+    container disable-forwarding {
+      description
+        "
+        Disable IP forwarding on this interface
+        ";
+
+      uses mc-interface_disable-forwarding:disable-forwarding;
+
+    }
+    uses mc-interface_ipv6-accept-dad:ipv6-accept-dad;
+
+    uses mc-interface_ipv6-dup-addr-detect-transmits:ipv6-dup-addr-detect-transmits;
+
+    uses mc-interface_source-validation:source-validation;
+
+    container address {
+      description
+        "
+        IPv6 address configuration modes
+        ";
+
+      container autoconf {
+        description
+          "
+          Enable acquisition of IPv6 address using stateless autoconfig (SLAAC)
+          ";
+
+        uses mc-interface_ipv6-address-autoconf:ipv6-address-autoconf;
+
+      }
+      uses mc-interface_ipv6-address-eui64:ipv6-address-eui64;
+
+      container no-default-link-local {
+        description
+          "
+          Remove the default link-local address from the interface
+          ";
+
+        uses mc-interface_ipv6-address-no-default-link-local:ipv6-address-no-default-link-local;
+
+      }
+    }
+  }
+}

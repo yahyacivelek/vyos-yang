@@ -1,0 +1,283 @@
+module vyos-nat-rule {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/nat-rule";
+
+  prefix "mc-nat-rule";
+
+  import vyos-firewall_source-destination-group-ipv4 { prefix mc-firewall_source-destination-group-ipv4; }
+  import vyos-nat-port { prefix mc-nat-port; }
+  import vyos-nat-address { prefix mc-nat-address; }
+  import vyos-firewall_fqdn { prefix mc-firewall_fqdn; }
+  import vyos-firewall_log { prefix mc-firewall_log; }
+  import vyos-firewall_nat-balance { prefix mc-firewall_nat-balance; }
+  import vyos-firewall_firewall-hashing-parameters { prefix mc-firewall_firewall-hashing-parameters; }
+  import vyos-nat-exclude { prefix mc-nat-exclude; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import vyos-generic-description { prefix mc-generic-description; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    nat-rule.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping nat-rule {
+    list rule {
+      description
+        "
+        Rule number for NAT
+        u32:1-999999
+        Number of NAT rule
+        NAT rule number must be between 1 and 999999
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      uses mc-generic-description:generic-description;
+
+      container destination {
+        description
+          "
+          NAT destination parameters
+          ";
+
+        uses mc-firewall_fqdn:fqdn;
+
+        uses mc-nat-address:nat-address;
+
+        uses mc-nat-port:nat-port;
+
+        container group {
+          description
+            "
+            Group
+            ";
+
+          uses mc-firewall_source-destination-group-ipv4:source-destination-group-ipv4;
+
+        }
+      }
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      container exclude {
+        description
+          "
+          Exclude packets matching this rule from NAT
+          ";
+
+        uses mc-nat-exclude:nat-exclude;
+
+      }
+      container load-balance {
+        description
+          "
+          Apply NAT load balance
+          ";
+
+        uses mc-firewall_firewall-hashing-parameters:firewall-hashing-parameters;
+
+        uses mc-firewall_nat-balance:nat-balance;
+
+      }
+      container log {
+        description
+          "
+          Log packets hitting this rule
+          ";
+
+        uses mc-firewall_log:log;
+
+      }
+      leaf packet-type {
+        description
+          "
+          Packet type
+          broadcast host multicast other
+          broadcast
+          Match broadcast packet type
+          host
+          Match host packet type, addressed to local host
+          multicast
+          Match multicast packet type
+          other
+          Match packet addressed to another host
+          ";
+
+        type string {
+          pattern '(broadcast|host|multicast|other)';
+        }
+
+      }
+      leaf protocol {
+        description
+          "
+          Protocol to NAT
+          all ip hopopt icmp igmp ggp ipencap st tcp egp igp pup udp tcp_udp hmp xns-idp rdp iso-tp4 dccp xtp ddp idpr-cmtp ipv6 ipv6-route ipv6-frag idrp rsvp gre esp ah skip ipv6-icmp ipv6-nonxt ipv6-opts rspf vmtp eigrp ospf ax.25 ipip etherip encap 99 pim ipcomp vrrp l2tp isis sctp fc mobility-header udplite mpls-in-ip manet hip shim6 wesp rohc
+          all
+          All IP protocols
+          ip
+          Internet Protocol, pseudo protocol number
+          hopopt
+          IPv6 Hop-by-Hop Option [RFC1883]
+          icmp
+          internet control message protocol
+          igmp
+          Internet Group Management
+          ggp
+          gateway-gateway protocol
+          ipencap
+          IP encapsulated in IP (officially IP)
+          st
+          ST datagram mode
+          tcp
+          transmission control protocol
+          egp
+          exterior gateway protocol
+          igp
+          any private interior gateway (Cisco)
+          pup
+          PARC universal packet protocol
+          udp
+          user datagram protocol
+          tcp_udp
+          Both TCP and UDP
+          hmp
+          host monitoring protocol
+          xns-idp
+          Xerox NS IDP
+          rdp
+          'reliable datagram' protocol
+          iso-tp4
+          ISO Transport Protocol class 4 [RFC905]
+          dccp
+          Datagram Congestion Control Prot. [RFC4340]
+          xtp
+          Xpress Transfer Protocol
+          ddp
+          Datagram Delivery Protocol
+          idpr-cmtp
+          IDPR Control Message Transport
+          Ipv6
+          Internet Protocol, version 6
+          ipv6-route
+          Routing Header for IPv6
+          ipv6-frag
+          Fragment Header for IPv6
+          idrp
+          Inter-Domain Routing Protocol
+          rsvp
+          Reservation Protocol
+          gre
+          General Routing Encapsulation
+          esp
+          Encap Security Payload [RFC2406]
+          ah
+          Authentication Header [RFC2402]
+          skip
+          SKIP
+          ipv6-icmp
+          ICMP for IPv6
+          ipv6-nonxt
+          No Next Header for IPv6
+          ipv6-opts
+          Destination Options for IPv6
+          rspf
+          Radio Shortest Path First (officially CPHB)
+          vmtp
+          Versatile Message Transport
+          eigrp
+          Enhanced Interior Routing Protocol (Cisco)
+          ospf
+          Open Shortest Path First IGP
+          ax.25
+          AX.25 frames
+          ipip
+          IP-within-IP Encapsulation Protocol
+          etherip
+          Ethernet-within-IP Encapsulation [RFC3378]
+          encap
+          Yet Another IP encapsulation [RFC1241]
+          99
+          Any private encryption scheme
+          pim
+          Protocol Independent Multicast
+          ipcomp
+          IP Payload Compression Protocol
+          vrrp
+          Virtual Router Redundancy Protocol [RFC5798]
+          l2tp
+          Layer Two Tunneling Protocol [RFC2661]
+          isis
+          IS-IS over IPv4
+          sctp
+          Stream Control Transmission Protocol
+          fc
+          Fibre Channel
+          mobility-header
+          Mobility Support for IPv6 [RFC3775]
+          udplite
+          UDP-Lite [RFC3828]
+          mpls-in-ip
+          MPLS-in-IP [RFC4023]
+          manet
+          MANET Protocols [RFC5498]
+          hip
+          Host Identity Protocol
+          shim6
+          Shim6 Protocol
+          wesp
+          Wrapped Encapsulating Security Payload
+          rohc
+          Robust Header Compression
+          u32:0-255
+          IP protocol number
+          ";
+
+        type string;
+      }
+      container source {
+        description
+          "
+          NAT source parameters
+          ";
+
+        uses mc-firewall_fqdn:fqdn;
+
+        uses mc-nat-address:nat-address;
+
+        uses mc-nat-port:nat-port;
+
+        container group {
+          description
+            "
+            Group
+            ";
+
+          uses mc-firewall_source-destination-group-ipv4:source-destination-group-ipv4;
+
+        }
+      }
+    }
+  }
+}

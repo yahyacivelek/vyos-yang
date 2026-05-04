@@ -1,0 +1,41 @@
+module vyos-interface_duid {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/duid";
+
+  prefix "mc-interface_duid";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/duid.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping duid {
+    leaf duid {
+      description
+        "
+        DHCP unique identifier (DUID) to be sent by client
+        duid
+        DHCP unique identifier
+        Invalid DUID, must be in the format h[[:h]...]
+        ";
+
+      type string {
+        pattern '([0-9A-Fa-f]{2}:){0,127}([0-9A-Fa-f]{2})';
+      }
+
+    }
+  }
+}

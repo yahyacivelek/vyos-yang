@@ -1,0 +1,132 @@
+module vyos-interface_ipv4-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv4-options";
+
+  prefix "mc-interface_ipv4-options";
+
+  import vyos-interface_source-validation { prefix mc-interface_source-validation; }
+  import vyos-interface_proxy-arp-pvlan { prefix mc-interface_proxy-arp-pvlan; }
+  import vyos-interface_enable-proxy-arp { prefix mc-interface_enable-proxy-arp; }
+  import vyos-interface_enable-arp-ignore { prefix mc-interface_enable-arp-ignore; }
+  import vyos-interface_enable-arp-announce { prefix mc-interface_enable-arp-announce; }
+  import vyos-interface_enable-arp-accept { prefix mc-interface_enable-arp-accept; }
+  import vyos-interface_enable-directed-broadcast { prefix mc-interface_enable-directed-broadcast; }
+  import vyos-interface_disable-forwarding { prefix mc-interface_disable-forwarding; }
+  import vyos-interface_disable-arp-filter { prefix mc-interface_disable-arp-filter; }
+  import vyos-interface_arp-cache-timeout { prefix mc-interface_arp-cache-timeout; }
+  import vyos-interface_adjust-mss { prefix mc-interface_adjust-mss; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv4-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv4-options {
+    uses mc-interface_adjust-mss:adjust-mss;
+
+    leaf adjust-mss {
+      description
+        "
+        Adjust TCP MSS value
+        clamp-mss-to-pmtu
+        clamp-mss-to-pmtu
+        Automatically sets the MSS to the proper value
+        u32:536-65535
+        TCP Maximum segment size in bytes
+        ";
+
+      type string {
+        pattern '(clamp-mss-to-pmtu)';
+      }
+
+    }
+    uses mc-interface_arp-cache-timeout:arp-cache-timeout;
+
+    container disable-arp-filter {
+      description
+        "
+        Disable ARP filter on this interface
+        ";
+
+      uses mc-interface_disable-arp-filter:disable-arp-filter;
+
+    }
+    container disable-forwarding {
+      description
+        "
+        Disable IP forwarding on this interface
+        ";
+
+      uses mc-interface_disable-forwarding:disable-forwarding;
+
+    }
+    container enable-directed-broadcast {
+      description
+        "
+        Enable directed broadcast forwarding on this interface
+        ";
+
+      uses mc-interface_enable-directed-broadcast:enable-directed-broadcast;
+
+    }
+    container enable-arp-accept {
+      description
+        "
+        Enable ARP accept on this interface
+        ";
+
+      uses mc-interface_enable-arp-accept:enable-arp-accept;
+
+    }
+    container enable-arp-announce {
+      description
+        "
+        Enable ARP announce on this interface
+        ";
+
+      uses mc-interface_enable-arp-announce:enable-arp-announce;
+
+    }
+    container enable-arp-ignore {
+      description
+        "
+        Enable ARP ignore on this interface
+        ";
+
+      uses mc-interface_enable-arp-ignore:enable-arp-ignore;
+
+    }
+    container enable-proxy-arp {
+      description
+        "
+        Enable proxy-arp on this interface
+        ";
+
+      uses mc-interface_enable-proxy-arp:enable-proxy-arp;
+
+    }
+    container proxy-arp-pvlan {
+      description
+        "
+        Enable private VLAN proxy ARP on this interface
+        ";
+
+      uses mc-interface_proxy-arp-pvlan:proxy-arp-pvlan;
+
+    }
+    uses mc-interface_source-validation:source-validation;
+
+  }
+}

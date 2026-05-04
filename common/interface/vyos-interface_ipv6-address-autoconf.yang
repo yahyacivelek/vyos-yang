@@ -1,0 +1,34 @@
+module vyos-interface_ipv6-address-autoconf {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/ipv6-address-autoconf";
+
+  prefix "mc-interface_ipv6-address-autoconf";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/ipv6-address-autoconf.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping ipv6-address-autoconf {
+    container autoconf {
+      description
+        "
+        Enable acquisition of IPv6 address using stateless autoconfig (SLAAC)
+        ";
+
+    }
+  }
+}

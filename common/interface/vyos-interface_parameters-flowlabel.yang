@@ -1,0 +1,44 @@
+module vyos-interface_parameters-flowlabel {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/parameters-flowlabel";
+
+  prefix "mc-interface_parameters-flowlabel";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/parameters-flowlabel.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping parameters-flowlabel {
+    leaf flowlabel {
+      description
+        "
+        Specifies the flow label to use in outgoing packets
+        inherit
+        inherit
+        Copy field from original header
+        0x0-0x0fffff
+        Tunnel key, or hex value
+        Must be 'inherit' or a number
+        ";
+
+      type string {
+        pattern '((0x){0,1}(0?[0-9A-Fa-f]{1,5})|inherit)';
+      }
+
+    }
+  }
+}

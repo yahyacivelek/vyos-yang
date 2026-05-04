@@ -1,0 +1,252 @@
+module vyos-isis_lfa-local {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/lfa-local";
+
+  prefix "mc-isis_lfa-local";
+
+  import vyos-isis_level-1-2-leaf { prefix mc-isis_level-1-2-leaf; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/lfa-local.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping lfa-local {
+    container load-sharing {
+      description
+        "
+        Load share prefixes across multiple backups
+        ";
+
+      container disable {
+        description
+          "
+          Disable load sharing
+          ";
+
+        container level-1 {
+          description
+            "
+            Match on IS-IS level-1 routes
+            ";
+
+          uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+        }
+        container level-2 {
+          description
+            "
+            Match on IS-IS level-2 routes
+            ";
+
+        }
+      }
+    }
+    container priority-limit {
+      description
+        "
+        Limit backup computation up to the prefix priority
+        ";
+
+      container medium {
+        description
+          "
+          Compute for critical, high, and medium priority prefixes
+          ";
+
+        container level-1 {
+          description
+            "
+            Match on IS-IS level-1 routes
+            ";
+
+          uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+        }
+        container level-2 {
+          description
+            "
+            Match on IS-IS level-2 routes
+            ";
+
+        }
+      }
+      container high {
+        description
+          "
+          Compute for critical, and high priority prefixes
+          ";
+
+        container level-1 {
+          description
+            "
+            Match on IS-IS level-1 routes
+            ";
+
+          uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+        }
+        container level-2 {
+          description
+            "
+            Match on IS-IS level-2 routes
+            ";
+
+        }
+      }
+      container critical {
+        description
+          "
+          Compute for critical priority prefixes only
+          ";
+
+        container level-1 {
+          description
+            "
+            Match on IS-IS level-1 routes
+            ";
+
+          uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+        }
+        container level-2 {
+          description
+            "
+            Match on IS-IS level-2 routes
+            ";
+
+        }
+      }
+    }
+    container tiebreaker {
+      description
+        "
+        Configure tiebreaker for multiple backups
+        ";
+
+      container downstream {
+        description
+          "
+          Prefer backup path via downstream node
+          ";
+
+        list index {
+          description
+            "
+            Set preference order among tiebreakers
+            u32:1-255
+            The index integer value
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          container level-1 {
+            description
+              "
+              Match on IS-IS level-1 routes
+              ";
+
+            uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+          }
+          container level-2 {
+            description
+              "
+              Match on IS-IS level-2 routes
+              ";
+
+          }
+        }
+      }
+      container lowest-backup-metric {
+        description
+          "
+          Prefer backup path with lowest total metric
+          ";
+
+        list index {
+          description
+            "
+            Set preference order among tiebreakers
+            u32:1-255
+            The index integer value
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          container level-1 {
+            description
+              "
+              Match on IS-IS level-1 routes
+              ";
+
+            uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+          }
+          container level-2 {
+            description
+              "
+              Match on IS-IS level-2 routes
+              ";
+
+          }
+        }
+      }
+      container node-protecting {
+        description
+          "
+          Prefer node protecting backup path
+          ";
+
+        list index {
+          description
+            "
+            Set preference order among tiebreakers
+            u32:1-255
+            The index integer value
+            ";
+
+          key "name";
+
+          leaf name {
+            type string;
+          }
+          container level-1 {
+            description
+              "
+              Match on IS-IS level-1 routes
+              ";
+
+            uses mc-isis_level-1-2-leaf:level-1-2-leaf;
+
+          }
+          container level-2 {
+            description
+              "
+              Match on IS-IS level-2 routes
+              ";
+
+          }
+        }
+      }
+    }
+  }
+}

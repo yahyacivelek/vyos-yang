@@ -1,0 +1,40 @@
+module vyos-bgp_neighbor-ttl-security {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/neighbor-ttl-security";
+
+  prefix "mc-bgp_neighbor-ttl-security";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/neighbor-ttl-security.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping neighbor-ttl-security {
+    leaf hops {
+      description
+        "
+        Number of the maximum number of hops to the BGP peer
+        u32:1-254
+        Number of hops
+        ";
+
+      type uint32 {
+        range "1..254";
+      }
+
+    }
+  }
+}

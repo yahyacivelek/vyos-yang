@@ -1,0 +1,41 @@
+module vyos-qos_queue-maximum-threshold {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/queue-maximum-threshold";
+
+  prefix "mc-qos_queue-maximum-threshold";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/queue-maximum-threshold.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-maximum-threshold {
+    leaf maximum-threshold {
+      description
+        "
+        Maximum threshold for random detection
+        u32:0-4096
+        Maximum threshold in packets
+        Threshold must be between 0 and 4096
+        ";
+
+      type uint32 {
+        range "0..4096";
+      }
+
+    }
+  }
+}

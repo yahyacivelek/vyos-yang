@@ -1,0 +1,47 @@
+module vyos-routing-passive-interface {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/routing-passive-interface";
+
+  prefix "mc-routing-passive-interface";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    routing-passive-interface.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping routing-passive-interface {
+    leaf-list passive-interface {
+      description
+        "
+        Suppress routing updates on an interface
+        default
+        ${vyos_completion_dir}/list_interfaces
+        txt
+        Interface to be passive (i.e. suppress routing updates)
+        default
+        Default to suppress routing updates on all interfaces
+        include start from constraint/interface-name.xml.i
+        include end
+        ";
+
+      type string {
+        pattern '(default)';
+        pattern '(bond|br|dum|en|ersp|eth|gnv|ifb|ipoe|lan|l2tp|l2tpeth|macsec|peth|ppp|pppoe|pptp|sstp|sstpc|tun|veth|vpptap|vpptun|vti|vtun|vxlan|wg|wlan|wwan)[0-9]+(.\d+)?|pod-[-_a-zA-Z0-9]{1,11}|lo';
+      }
+
+    }
+  }
+}

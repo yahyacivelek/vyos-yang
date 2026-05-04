@@ -1,0 +1,61 @@
+module vyos-accel-ppp_radius-additions-rate-limit {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/radius-additions-rate-limit";
+
+  prefix "mc-accel-ppp_radius-additions-rate-limit";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/radius-additions-rate-limit.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-additions-rate-limit {
+    leaf attribute {
+      description
+        "
+        RADIUS attribute that contains rate information
+        ";
+
+      type string;
+    }
+    leaf vendor {
+      description
+        "
+        Vendor dictionary
+        ";
+
+      type string;
+    }
+    container enable {
+      description
+        "
+        Enable bandwidth shaping via RADIUS
+        ";
+
+    }
+    leaf multiplier {
+      description
+        "
+        Shaper multiplier
+        <0.001-1000>
+        Shaper multiplier
+        Multiplier needs to be between 0.001 and 1000
+        ";
+
+      type string;
+    }
+  }
+}

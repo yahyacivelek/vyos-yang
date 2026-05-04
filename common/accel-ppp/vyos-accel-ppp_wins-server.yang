@@ -1,0 +1,37 @@
+module vyos-accel-ppp_wins-server {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/wins-server";
+
+  prefix "mc-accel-ppp_wins-server";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/wins-server.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping wins-server {
+    leaf-list wins-server {
+      description
+        "
+        Windows Internet Name Service (WINS) servers propagated to client
+        ipv4
+        Domain Name Server (DNS) IPv4 address
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

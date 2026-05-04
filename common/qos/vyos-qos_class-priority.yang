@@ -1,0 +1,41 @@
+module vyos-qos_class-priority {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/class-priority";
+
+  prefix "mc-qos_class-priority";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/class-priority.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping class-priority {
+    leaf priority {
+      description
+        "
+        Priority for rule evaluation
+        u32:0-20
+        Priority for match rule evaluation
+        Priority must be between 0 and 20
+        ";
+
+      type uint32 {
+        range "0..20";
+      }
+
+    }
+  }
+}

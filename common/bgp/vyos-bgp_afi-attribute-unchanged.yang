@@ -1,0 +1,48 @@
+module vyos-bgp_afi-attribute-unchanged {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-attribute-unchanged";
+
+  prefix "mc-bgp_afi-attribute-unchanged";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-attribute-unchanged.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-attribute-unchanged {
+    container as-path {
+      description
+        "
+        Send AS path unchanged
+        ";
+
+    }
+    container med {
+      description
+        "
+        Send multi-exit discriminator unchanged
+        ";
+
+    }
+    container next-hop {
+      description
+        "
+        Send nexthop unchanged
+        ";
+
+    }
+  }
+}

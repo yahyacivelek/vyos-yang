@@ -1,0 +1,40 @@
+module vyos-isis_frr-maxmetric {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/isis/frr-maxmetric";
+
+  prefix "mc-isis_frr-maxmetric";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    isis/frr-maxmetric.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping frr-maxmetric {
+    leaf maximum-metric {
+      description
+        "
+        Limit remote LFA node selection within the metric
+        u32:1-16777215
+        Metric value
+        ";
+
+      type uint32 {
+        range "1..16777215";
+      }
+
+    }
+  }
+}

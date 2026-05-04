@@ -1,0 +1,53 @@
+module vyos-firewall_limit {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/limit";
+
+  prefix "mc-firewall_limit";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/limit.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping limit {
+    leaf burst {
+      description
+        "
+        Maximum number of packets to allow in excess of rate
+        u32:0-4294967295
+        Maximum number of packets to allow in excess of rate
+        ";
+
+      type uint32 {
+        range "0..4294967295";
+      }
+
+    }
+    leaf rate {
+      description
+        "
+        Maximum average matching rate
+        txt
+        integer/unit (Example: 5/minute)
+        ";
+
+      type string {
+        pattern '\d+/(second|minute|hour|day)';
+      }
+
+    }
+  }
+}

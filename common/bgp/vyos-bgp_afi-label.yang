@@ -1,0 +1,64 @@
+module vyos-bgp_afi-label {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-label";
+
+  prefix "mc-bgp_afi-label";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-label.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-label {
+    container vpn {
+      description
+        "
+        Between current address-family and VPN
+        ";
+
+      leaf export {
+        description
+          "
+          For routes leaked from current address-family to VPN
+          auto
+          auto
+          Automatically assign a label
+          u32:0-1048575
+          Label Value
+          ";
+
+        type string {
+          pattern '(auto)';
+        }
+
+      }
+      container allocation-mode {
+        description
+          "
+          Label allocation mode
+          ";
+
+        container per-nexthop {
+          description
+            "
+            Allocate a label per connected next-hop in the VRF
+            ";
+
+        }
+      }
+    }
+  }
+}

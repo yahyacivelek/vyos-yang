@@ -1,0 +1,40 @@
+module vyos-firewall_gt {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/gt";
+
+  prefix "mc-firewall_gt";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/gt.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping gt {
+    leaf gt {
+      description
+        "
+        Match on greater then value
+        u32:0-255
+        Greater then value
+        ";
+
+      type uint32 {
+        range "0..255";
+      }
+
+    }
+  }
+}

@@ -1,0 +1,43 @@
+module vyos-firewall_connection-status {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/connection-status";
+
+  prefix "mc-firewall_connection-status";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/connection-status.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping connection-status {
+    leaf nat {
+      description
+        "
+        NAT connection status
+        destination source
+        destination
+        Match connections that are subject to destination NAT
+        source
+        Match connections that are subject to source NAT
+        ";
+
+      type string {
+        pattern '(destination|source)';
+      }
+
+    }
+  }
+}

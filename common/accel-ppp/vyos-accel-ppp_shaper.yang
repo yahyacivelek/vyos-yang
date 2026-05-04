@@ -1,0 +1,40 @@
+module vyos-accel-ppp_shaper {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/shaper";
+
+  prefix "mc-accel-ppp_shaper";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/shaper.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping shaper {
+    leaf fwmark {
+      description
+        "
+        Firewall mark value for traffic that excludes from shaping
+        u32:1-2147483647
+        Match firewall mark value
+        ";
+
+      type uint32 {
+        range "1..2147483647";
+      }
+
+    }
+  }
+}

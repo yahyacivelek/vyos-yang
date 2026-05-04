@@ -1,0 +1,41 @@
+module vyos-qos_tcp-flags {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/tcp-flags";
+
+  prefix "mc-qos_tcp-flags";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/tcp-flags.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tcp-flags {
+    container ack {
+      description
+        "
+        Match TCP ACK
+        ";
+
+    }
+    container syn {
+      description
+        "
+        Match TCP SYN
+        ";
+
+    }
+  }
+}

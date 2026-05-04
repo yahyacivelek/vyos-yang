@@ -1,0 +1,152 @@
+module vyos-haproxy_rule {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/rule";
+
+  prefix "mc-haproxy_rule";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/rule.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping rule {
+    list rule {
+      description
+        "
+        Proxy rule number
+        u32:1-10000
+        Number for this proxy rule
+        Proxy rule number must be between 1 and 10000
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf-list domain-name {
+        description
+          "
+          Domain name to match
+          txt
+          Domain address to match
+          ";
+
+        type string;
+      }
+      container set {
+        description
+          "
+          Proxy modifications
+          ";
+
+        leaf redirect-location {
+          description
+            "
+            Set URL location
+            url
+            Set URL location
+            Incorrect URL format
+            ";
+
+          type string {
+            pattern '/[\w\-./]+';
+          }
+
+        }
+        leaf backend {
+          description
+            "
+            Backend name
+            Server name must be alphanumeric and can contain hyphen and underscores
+            ";
+
+          type string {
+            pattern '[-_a-zA-Z0-9]+';
+          }
+
+        }
+      }
+      leaf ssl {
+        description
+          "
+          SSL match options
+          req-ssl-sni ssl-fc-sni
+          req-ssl-sni
+          SSL Server Name Indication (SNI) request match
+          ssl-fc-sni
+          SSL frontend connection Server Name Indication match
+          ssl-fc-sni-end
+          SSL frontend match end of connection Server Name Indication
+          ";
+
+        type string {
+          pattern '(req-ssl-sni|ssl-fc-sni|ssl-fc-sni-end)';
+        }
+
+      }
+      container url-path {
+        description
+          "
+          URL path match
+          ";
+
+        leaf-list begin {
+          description
+            "
+            Begin URL match
+            url
+            Begin URL
+            Incorrect URL format
+            ";
+
+          type string {
+            pattern '/[\w\-./]+';
+          }
+
+        }
+        leaf-list end {
+          description
+            "
+            End URL match
+            url
+            End URL
+            Incorrect URL format
+            ";
+
+          type string {
+            pattern '/[\w\-./]+';
+          }
+
+        }
+        leaf-list exact {
+          description
+            "
+            Exactly URL match
+            url
+            Exactly URL
+            Incorrect URL format
+            ";
+
+          type string {
+            pattern '/[\w\-./]+';
+          }
+
+        }
+      }
+    }
+  }
+}

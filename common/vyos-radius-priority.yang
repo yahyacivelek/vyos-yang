@@ -1,0 +1,40 @@
+module vyos-radius-priority {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/radius-priority";
+
+  prefix "mc-radius-priority";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    radius-priority.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-priority {
+    leaf priority {
+      description
+        "
+        Server priority
+        u32:1-255
+        Server priority
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

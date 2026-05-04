@@ -1,0 +1,41 @@
+module vyos-haproxy_tcp-request {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/haproxy/tcp-request";
+
+  prefix "mc-haproxy_tcp-request";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    haproxy/tcp-request.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tcp-request {
+    leaf inspect-delay {
+      description
+        "
+        Set the maximum allowed time to wait for data during content inspection
+        u32:1-65535
+        The timeout value specified in milliseconds
+        The timeout value must be in range 1 to 65535 milliseconds
+        ";
+
+      type uint32 {
+        range "1..65535";
+      }
+
+    }
+  }
+}

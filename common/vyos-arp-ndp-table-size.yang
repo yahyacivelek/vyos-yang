@@ -1,0 +1,39 @@
+module vyos-arp-ndp-table-size {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/arp-ndp-table-size";
+
+  prefix "mc-arp-ndp-table-size";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    arp-ndp-table-size.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping arp-ndp-table-size {
+    leaf table-size {
+      description
+        "
+        Maximum number of entries to keep in the cache
+        1024 2048 4096 8192 16384 32768
+        ";
+
+      type string {
+        pattern '(1024|2048|4096|8192|16384|32768)';
+      }
+
+    }
+  }
+}

@@ -1,0 +1,47 @@
+module vyos-qos_hfsc-m1 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/hfsc-m1";
+
+  prefix "mc-qos_hfsc-m1";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/hfsc-m1.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping hfsc-m1 {
+    leaf m1 {
+      description
+        "
+        Linkshare m1 parameter for class traffic
+        <number>
+        Rate in kbit (kilobit per second)
+        <number>%%
+        Percentage of overall rate
+        <number>bit
+        bit(1), kbit(10^3), mbit(10^6), gbit, tbit
+        <number>ibit
+        kibit(1024), mibit(1024^2), gibit(1024^3), tbit(1024^4)
+        <number>ibps
+        kibps(1024*8), mibps(1024^2*8), gibps, tibps - Byte/sec
+        <number>bps
+        bps(8),kbps(8*10^3),mbps(8*10^6), gbps, tbps - Byte/sec
+        ";
+
+      type string;
+    }
+  }
+}

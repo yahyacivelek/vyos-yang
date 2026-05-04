@@ -1,0 +1,42 @@
+module vyos-firewall_dscp {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/dscp";
+
+  prefix "mc-firewall_dscp";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/dscp.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dscp {
+    leaf-list dscp {
+      description
+        "
+        DSCP value
+        u32:0-63
+        DSCP value to match
+        <start-end>
+        DSCP range to match
+        ";
+
+      type uint32 {
+        range "0..63";
+      }
+
+    }
+  }
+}

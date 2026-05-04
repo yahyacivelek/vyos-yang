@@ -1,0 +1,142 @@
+module vyos-interface_dhcpv6-options {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/dhcpv6-options";
+
+  prefix "mc-interface_dhcpv6-options";
+
+  import vyos-constraint_interface-name { prefix mc-constraint_interface-name; }
+  import vyos-interface_duid { prefix mc-interface_duid; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/dhcpv6-options.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dhcpv6-options {
+    uses mc-interface_duid:duid;
+
+    container parameters-only {
+      description
+        "
+        Acquire only config parameters, no address
+        ";
+
+    }
+    container no-request-domain-name {
+      description
+        "
+        Do not request domain name
+        ";
+
+    }
+    container no-request-dns {
+      description
+        "
+        Do not request DNS servers
+        ";
+
+    }
+    list pd {
+      description
+        "
+        DHCPv6 prefix delegation interface statement
+        instance number
+        Prefix delegation instance (>= 0)
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      leaf length {
+        description
+          "
+          Request IPv6 prefix length from peer
+          u32:32-64
+          Length of delegated prefix
+          ";
+
+        type uint32 {
+          range "32..64";
+        }
+
+      }
+      list interface {
+        description
+          "
+          Delegate IPv6 prefix from provider to this interface
+          ${vyos_completion_dir}/list_interfaces --broadcast
+          txt
+          Interface name
+          include start from constraint/interface-name.xml.i
+          include end
+          ";
+
+        key "name";
+
+        leaf name {
+          type string;
+        }
+        uses mc-constraint_interface-name:interface-name;
+
+        leaf address {
+          description
+            "
+            Local interface address assigned to interface (default: EUI-64)
+            >0
+            Used to form IPv6 interface address
+            ";
+
+          type string;
+        }
+        leaf sla-id {
+          description
+            "
+            Interface site-Level aggregator (SLA)
+            u32:0-65535
+            Decimal integer which fits in the length of SLA IDs
+            ";
+
+          type uint32 {
+            range "0..65535";
+          }
+
+        }
+      }
+    }
+    container rapid-commit {
+      description
+        "
+        Wait for immediate reply instead of advertisements
+        ";
+
+    }
+    container temporary {
+      description
+        "
+        IPv6 temporary address
+        ";
+
+    }
+    container no-release {
+      description
+        "
+        Do not send a release message on client exit
+        ";
+
+    }
+  }
+}

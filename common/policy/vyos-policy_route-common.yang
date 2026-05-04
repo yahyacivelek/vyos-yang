@@ -1,0 +1,27 @@
+module vyos-policy_route-common {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/route-common";
+
+  prefix "mc-policy_route-common";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/route-common.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping route-common {
+  }
+}

@@ -1,0 +1,40 @@
+module vyos-interface_default-route-distance {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/default-route-distance";
+
+  prefix "mc-interface_default-route-distance";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/default-route-distance.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping default-route-distance {
+    leaf default-route-distance {
+      description
+        "
+        Distance for installed default route
+        u32:1-255
+        Distance for the default route received from the server
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

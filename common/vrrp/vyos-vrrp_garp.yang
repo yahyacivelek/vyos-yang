@@ -1,0 +1,88 @@
+module vyos-vrrp_garp {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/vrrp/garp";
+
+  prefix "mc-vrrp_garp";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    vrrp/garp.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping garp {
+    leaf interval {
+      description
+        "
+        Interval between Gratuitous ARP
+        <0.000-1000>
+        Interval in seconds, resolution microseconds
+        ";
+
+      type string;
+    }
+    leaf master-delay {
+      description
+        "
+        Delay for second set of gratuitous ARPs after transition to master
+        u32:1-1000
+        Delay in seconds
+        ";
+
+      type uint32 {
+        range "1..1000";
+      }
+
+    }
+    leaf master-refresh {
+      description
+        "
+        Minimum time interval for refreshing gratuitous ARPs while being master
+        u32:0
+        No refresh
+        u32:1-255
+        Interval in seconds
+        ";
+
+      type string;
+    }
+    leaf master-refresh-repeat {
+      description
+        "
+        Number of gratuitous ARP messages to send at a time while being master
+        u32:1-255
+        Number of gratuitous ARP messages
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+    leaf master-repeat {
+      description
+        "
+        Number of gratuitous ARP messages to send at a time after transition to master
+        u32:1-255
+        Number of gratuitous ARP messages
+        ";
+
+      type uint32 {
+        range "1..255";
+      }
+
+    }
+  }
+}

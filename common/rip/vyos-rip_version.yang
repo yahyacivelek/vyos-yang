@@ -1,0 +1,39 @@
+module vyos-rip_version {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/rip/version";
+
+  prefix "mc-rip_version";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    rip/version.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping version {
+    leaf version {
+      description
+        "
+        Limit RIP protocol version
+        1
+        Allow RIPv1 only
+        2
+        Allow RIPv2 only
+        ";
+
+      type string;
+    }
+  }
+}

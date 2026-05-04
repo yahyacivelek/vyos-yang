@@ -1,0 +1,43 @@
+module vyos-firewall_outbound-interface {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/outbound-interface";
+
+  prefix "mc-firewall_outbound-interface";
+
+  import vyos-firewall_match-interface { prefix mc-firewall_match-interface; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/outbound-interface.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping outbound-interface {
+    uses mc-firewall_match-interface:match-interface;
+
+    leaf group {
+      description
+        "
+        Match interface-group
+        firewall group interface-group
+        txt
+        Interface-group name to match
+        !txt
+        Inverted interface-group name to match
+        ";
+
+      type string;
+    }
+  }
+}

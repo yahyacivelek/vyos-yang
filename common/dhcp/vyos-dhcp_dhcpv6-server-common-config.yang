@@ -1,0 +1,27 @@
+module vyos-dhcp_dhcpv6-server-common-config {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/dhcp/dhcpv6-server-common-config";
+
+  prefix "mc-dhcp_dhcpv6-server-common-config";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    dhcp/dhcpv6-server-common-config.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping dhcpv6-server-common-config {
+  }
+}

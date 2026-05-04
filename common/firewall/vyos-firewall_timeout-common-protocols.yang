@@ -1,0 +1,40 @@
+module vyos-firewall_timeout-common-protocols {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/timeout-common-protocols";
+
+  prefix "mc-firewall_timeout-common-protocols";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/timeout-common-protocols.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping timeout-common-protocols {
+    leaf icmp {
+      description
+        "
+        ICMP timeout in seconds
+        u32:1-21474836
+        ICMP timeout in seconds
+        ";
+
+      type uint32 {
+        range "1..21474836";
+      }
+
+    }
+  }
+}

@@ -1,0 +1,92 @@
+module vyos-radius-server-ipv4-ipv6 {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/radius-server-ipv4-ipv6";
+
+  prefix "mc-radius-server-ipv4-ipv6";
+
+  import vyos-source-address-ipv4-ipv6-multi { prefix mc-source-address-ipv4-ipv6-multi; }
+  import vyos-radius-server-auth-port { prefix mc-radius-server-auth-port; }
+  import vyos-radius-server-key { prefix mc-radius-server-key; }
+  import vyos-generic-disable-node { prefix mc-generic-disable-node; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    radius-server-ipv4-ipv6.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping radius-server-ipv4-ipv6 {
+    list server {
+      description
+        "
+        RADIUS server configuration
+        ipv4
+        RADIUS server IPv4 address
+        ipv6
+        RADIUS server IPv6 address
+        ";
+
+      key "name";
+
+      leaf name {
+        type string;
+      }
+      container disable {
+        description
+          "
+          Disable instance
+          ";
+
+        uses mc-generic-disable-node:generic-disable-node;
+
+      }
+      uses mc-radius-server-key:radius-server-key;
+
+      uses mc-radius-server-auth-port:radius-server-auth-port;
+
+      leaf port {
+        description
+          "
+          Port number used by connection
+          u32:1-65535
+          Numeric IP port
+          Port number must be in range 1 to 65535
+          ";
+
+        type uint32 {
+          range "1..65535";
+        }
+
+      }
+    }
+    uses mc-source-address-ipv4-ipv6-multi:source-address-ipv4-ipv6-multi;
+
+    leaf security-mode {
+      description
+        "
+        Security mode for RADIUS authentication
+        mandatory optional
+        mandatory
+        Deny access immediately if RADIUS answers with Access-Reject
+        optional
+        Pass to the next authentication method if RADIUS answers with Access-Reject
+        ";
+
+      type string {
+        pattern '(mandatory|optional)';
+      }
+
+    }
+  }
+}

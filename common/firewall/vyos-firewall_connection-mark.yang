@@ -1,0 +1,40 @@
+module vyos-firewall_connection-mark {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/connection-mark";
+
+  prefix "mc-firewall_connection-mark";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/connection-mark.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping connection-mark {
+    leaf-list connection-mark {
+      description
+        "
+        Connection mark
+        u32:0-2147483647
+        Connection-mark to match
+        ";
+
+      type uint32 {
+        range "0..2147483647";
+      }
+
+    }
+  }
+}

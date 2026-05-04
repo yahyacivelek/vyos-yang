@@ -1,0 +1,41 @@
+module vyos-qos_queue-limit {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/qos/queue-limit";
+
+  prefix "mc-qos_queue-limit";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    qos/queue-limit.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping queue-limit {
+    leaf queue-limit {
+      description
+        "
+        Upper limit of the queue
+        u32:2-10999
+        Queue size in packets
+        Queue limit must greater than 1 and less than 11000
+        ";
+
+      type uint32 {
+        range "2..10999";
+      }
+
+    }
+  }
+}

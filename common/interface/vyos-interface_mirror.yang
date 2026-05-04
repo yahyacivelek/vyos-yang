@@ -1,0 +1,49 @@
+module vyos-interface_mirror {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/interface/mirror";
+
+  prefix "mc-interface_mirror";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    interface/mirror.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping mirror {
+    leaf ingress {
+      description
+        "
+        Mirror ingress traffic to destination interface
+        ${vyos_completion_dir}/list_interfaces
+        txt
+        Destination interface name
+        ";
+
+      type string;
+    }
+    leaf egress {
+      description
+        "
+        Mirror egress traffic to destination interface
+        ${vyos_completion_dir}/list_interfaces
+        txt
+        Destination interface name
+        ";
+
+      type string;
+    }
+  }
+}

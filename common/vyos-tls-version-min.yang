@@ -1,0 +1,47 @@
+module vyos-tls-version-min {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/tls-version-min";
+
+  prefix "mc-tls-version-min";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    tls-version-min.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping tls-version-min {
+    leaf tls-version-min {
+      description
+        "
+        Specify the minimum required TLS version
+        1.0 1.1 1.2 1.3
+        1.0
+        TLS v1.0
+        1.1
+        TLS v1.1
+        1.2
+        TLS v1.2
+        1.3
+        TLS v1.3
+        ";
+
+      type string {
+        pattern '(1.0|1.1|1.2|1.3)';
+      }
+
+    }
+  }
+}

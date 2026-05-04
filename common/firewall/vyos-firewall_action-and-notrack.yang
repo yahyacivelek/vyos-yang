@@ -1,0 +1,55 @@
+module vyos-firewall_action-and-notrack {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/action-and-notrack";
+
+  prefix "mc-firewall_action-and-notrack";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/action-and-notrack.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping action-and-notrack {
+    leaf action {
+      description
+        "
+        Rule action
+        accept continue jump notrack reject return drop queue
+        accept
+        Accept matching entries
+        continue
+        Continue parsing next rule
+        jump
+        Jump to another chain
+        reject
+        Reject matching entries
+        return
+        Return from the current chain and continue at the next rule of the last chain
+        drop
+        Drop matching entries
+        queue
+        Enqueue packet to userspace
+        notrack
+        Ignore connection tracking
+        ";
+
+      type string {
+        pattern '(accept|continue|jump|notrack|reject|return|drop|queue)';
+      }
+
+    }
+  }
+}

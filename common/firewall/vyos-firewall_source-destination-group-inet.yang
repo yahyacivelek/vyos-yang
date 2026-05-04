@@ -1,0 +1,75 @@
+module vyos-firewall_source-destination-group-inet {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/source-destination-group-inet";
+
+  prefix "mc-firewall_source-destination-group-inet";
+
+  import vyos-firewall_mac-group { prefix mc-firewall_mac-group; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/source-destination-group-inet.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-destination-group-inet {
+    leaf ipv4-address-group {
+      description
+        "
+        Group of IPv4 addresses
+        firewall group address-group
+        ";
+
+      type string;
+    }
+    leaf ipv6-address-group {
+      description
+        "
+        Group of IPv6 addresses
+        firewall group ipv6-address-group
+        ";
+
+      type string;
+    }
+    leaf ipv4-network-group {
+      description
+        "
+        Group of IPv4 networks
+        firewall group network-group
+        ";
+
+      type string;
+    }
+    leaf ipv6-network-group {
+      description
+        "
+        Group of IPv6 networks
+        firewall group ipv6-network-group
+        ";
+
+      type string;
+    }
+    uses mc-firewall_mac-group:mac-group;
+
+    leaf port-group {
+      description
+        "
+        Group of ports
+        firewall group port-group
+        ";
+
+      type string;
+    }
+  }
+}

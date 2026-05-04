@@ -1,0 +1,48 @@
+module vyos-bgp_afi-capability-orf {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-capability-orf";
+
+  prefix "mc-bgp_afi-capability-orf";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-capability-orf.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-capability-orf {
+    container prefix-list {
+      description
+        "
+        Advertise prefix-list ORF capability to this peer
+        ";
+
+      container receive {
+        description
+          "
+          Capability to receive the ORF
+          ";
+
+      }
+      container send {
+        description
+          "
+          Capability to send the ORF
+          ";
+
+      }
+    }
+  }
+}

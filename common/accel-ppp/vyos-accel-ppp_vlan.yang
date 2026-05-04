@@ -1,0 +1,43 @@
+module vyos-accel-ppp_vlan {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/accel-ppp/vlan";
+
+  prefix "mc-accel-ppp_vlan";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    accel-ppp/vlan.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping vlan {
+    leaf-list vlan {
+      description
+        "
+        VLAN monitor for automatic creation of VLAN interfaces
+        u32:1-4094
+        VLAN for automatic creation
+        start-end
+        VLAN range for automatic creation (e.g. 1-4094)
+        VLAN IDs need to be in range 1-4094
+        ";
+
+      type uint32 {
+        range "1..4094";
+      }
+
+    }
+  }
+}

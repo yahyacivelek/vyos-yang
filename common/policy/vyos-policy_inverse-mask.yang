@@ -1,0 +1,37 @@
+module vyos-policy_inverse-mask {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/policy/inverse-mask";
+
+  prefix "mc-policy_inverse-mask";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    policy/inverse-mask.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping inverse-mask {
+    leaf inverse-mask {
+      description
+        "
+        Network/netmask to match (requires network be defined)
+        ipv4
+        Inverse-mask to match
+        ";
+
+      type oc-inet:ipv4-address;
+    }
+  }
+}

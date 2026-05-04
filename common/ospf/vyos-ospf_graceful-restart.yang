@@ -1,0 +1,84 @@
+module vyos-ospf_graceful-restart {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/ospf/graceful-restart";
+
+  prefix "mc-ospf_graceful-restart";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    ospf/graceful-restart.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping graceful-restart {
+    leaf grace-period {
+      description
+        "
+        Maximum length of the grace period
+        u32:1-1800
+        Maximum length of the grace period in seconds
+        ";
+
+      type uint32 {
+        range "1..1800";
+      }
+
+    }
+    container helper {
+      description
+        "
+        OSPF graceful-restart helpers
+        ";
+
+      container enable {
+        description
+          "
+          Enable helper support
+          ";
+
+        leaf-list router-id {
+          description
+            "
+            Advertising Router-ID
+            ipv4
+            Router-ID in IP address format
+            ";
+
+          type oc-inet:ipv4-address;
+        }
+      }
+      container planned-only {
+        description
+          "
+          Supported only planned restart
+          ";
+
+      }
+      leaf supported-grace-time {
+        description
+          "
+          Supported grace timer
+          u32:10-1800
+          Grace interval in seconds
+          ";
+
+        type uint32 {
+          range "10..1800";
+        }
+
+      }
+    }
+  }
+}

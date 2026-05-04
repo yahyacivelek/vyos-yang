@@ -1,0 +1,46 @@
+module vyos-firewall_match-ether-type {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/firewall/match-ether-type";
+
+  prefix "mc-firewall_match-ether-type";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    firewall/match-ether-type.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping match-ether-type {
+    leaf ethernet-type {
+      description
+        "
+        Ethernet type
+        802.1q 802.1ad arp ipv4 ipv6
+        802.1q
+        Customer VLAN tag type
+        802.1ad
+        Service VLAN tag type
+        arp
+        Address Resolution Protocol
+        _ipv4
+        Internet Protocol version 4
+        _ipv6
+        Internet Protocol version 6
+        ";
+
+      type string;
+    }
+  }
+}

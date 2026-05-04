@@ -1,0 +1,69 @@
+module vyos-merged_source-destination-group-ipv4_and_source-destination-dynamic-group_and_source-destination-remote-group {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/merged/source-destination-group-ipv4_and_source-destination-dynamic-group_and_source-destination-remote-group";
+
+  prefix "mc-merged_source-destination-group-ipv4_and_source-destination-dynamic-group_and_source-destination-remote-group";
+
+  import vyos-firewall_port-group { prefix mc-firewall_port-group; }
+  import vyos-firewall_domain-group { prefix mc-firewall_domain-group; }
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    merged/source-destination-group-ipv4_and_source-destination-dynamic-group_and_source-destination-remote-group.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping source-destination-group-ipv4_and_source-destination-dynamic-group_and_source-destination-remote-group {
+    leaf address-group {
+      description
+        "
+        Group of addresses
+        firewall group address-group
+        ";
+
+      type string;
+    }
+    leaf network-group {
+      description
+        "
+        Group of networks
+        firewall group network-group
+        ";
+
+      type string;
+    }
+    uses mc-firewall_domain-group:domain-group;
+
+    uses mc-firewall_port-group:port-group;
+
+    leaf dynamic-address-group {
+      description
+        "
+        Group of dynamic addresses
+        firewall group dynamic-group address-group
+        ";
+
+      type string;
+    }
+    leaf remote-group {
+      description
+        "
+        Group of remote addresses
+        firewall group remote-group
+        ";
+
+      type string;
+    }
+  }
+}

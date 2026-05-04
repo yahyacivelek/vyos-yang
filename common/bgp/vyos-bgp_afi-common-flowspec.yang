@@ -1,0 +1,27 @@
+module vyos-bgp_afi-common-flowspec {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/bgp/afi-common-flowspec";
+
+  prefix "mc-bgp_afi-common-flowspec";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    bgp/afi-common-flowspec.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping afi-common-flowspec {
+  }
+}

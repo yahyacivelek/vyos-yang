@@ -1,0 +1,41 @@
+module vyos-port-number-start-zero {
+
+  yang-version "1";
+
+  namespace "http://vyos.net/yang/common/port-number-start-zero";
+
+  prefix "mc-port-number-start-zero";
+
+  import openconfig-inet-types { prefix oc-inet; }
+  import openconfig-yang-types { prefix oc-yang; }
+  
+  organization "Vyos Project";
+
+  description
+    "
+    port-number-start-zero.xml.i
+    ";
+  revision "2022-12-03" {
+    description
+      "initial revision";
+
+    reference "0.0.1";
+  }
+
+  grouping port-number-start-zero {
+    leaf port {
+      description
+        "
+        Port number used by connection
+        u32:0-65535
+        Numeric IP port
+        Port number must be in range 0 to 65535
+        ";
+
+      type uint32 {
+        range "0..65535";
+      }
+
+    }
+  }
+}
